@@ -1,0 +1,327 @@
+[
+  {
+    "arxiv_id": "2602.04605",
+    "title": "RexBERT: Domain Adapted Encoders for Product Understanding and Relevance Ranking in E-commerce",
+    "authors": [
+      "Rahul Bajaj",
+      "Anuj Garg",
+      "Jaya Nupur",
+      "Qixin Wang"
+    ],
+    "summary": "E-commerce retrieval and recommendation re- quire encoders that preserve product specific distinctions, including substitutes versus com- plements, attribute equivalence, brand/category constraints, and query product intent. General purpose encoders trained on broad web text often underrepresent these fine grained compatibility and specification signals. We intro- duce RexBERT, a family of encoder models with 17M to 400M parameters for e-commerce product understanding. Starting from the public Ettin long context encoder, RexBERT is domain annealed on Ecom-niverse, a 350B token e-commerce domain language corpus, while retaining an 8,192-token context window. We further introduce Guided MLM, a masking strategy that preferentially selects salient product spans without changing the masked language modeling objective. We evaluate RexBERT on e-commerce domain language modeling, ESCI graded query product similarity, WANDS relevance ranking, and GLUE retention checks. Domain annealing substantially improves held out e-commerce modeling: at Base scale, perplexity drops from 6.04 to 3.99 after Phase 3 training with Guided MLM. On Amazon ESCI, RexBERT-base already matches E5-large with fewer than half the parameters, while RexBERT-large reaches 0.457 Spearman correlation, outperforming E5-large and BGE-large under the same graded similarity protocol. On WANDS, RexBERT-large achieves 0.924 NDCG@5, 0.933 NDCG@10, and 0.977 MAP, while maintaining competitive GLUE retention. These results show that targeted domain annealing and guided span masking can deliver stronger e-commerce relevance than general purpose encoders at compact encoder scales.",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2602.04605",
+    "pdf_url": "https://arxiv.org/pdf/2602.04605.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon"
+    ],
+    "prerank_score": 10,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对电商搜索与推荐中的产品理解及相关性排序问题，提出了领域自适应编码器 RexBERT，属于核心业务场景的高优先级研究。",
+    "translation": "RexBERT：用于电商产品理解与相关性排序的领域自适应编码器",
+    "summary_zh": "提出一种面向电商领域的自适应编码器架构，通过领域退火训练和引导式掩码策略，增强模型对产品属性、替代互补关系及查询意图的细粒度理解能力。",
+    "key_points": [
+      "提出一种面向电商领域的自适应编码器架构，通过领域退火训练和引导式掩码策略，增强模型对产品属性、替代互补关系及查询意图的细粒度理解能力"
+    ]
+  },
+  {
+    "arxiv_id": "2606.07995",
+    "title": "Customer-Agent: Overcoming Context Limitations in Ultra-Long Shopping Trajectories via Tool-Augmented Agents and RLVR",
+    "authors": [
+      "Hongye Liu",
+      "Rongmei Lin",
+      "Zhongruo Wang",
+      "Anurag Kashyap",
+      "Hejie Cui",
+      "Ricardo Henao",
+      "Besnik Fetahu",
+      "Bing Yin"
+    ],
+    "summary": "Understanding customer shopping trajectories is essential for enabling personalized shopping experiences. However, shopping records (i.e., customer's search, clicks, purchases, etc.) often span long time horizons over multiple years, resulting in extremely long trajectories that pose significant challenges for existing large language models (LLMs). Despite the importance of this problem, existing benchmarks are limited to short customer trajectories, while real-world trajectories from large e-commerce platforms are rarely accessible due to data privacy constraints. To address this gap, we introduce ShopTrajQA, a long-context evaluation benchmark constructed from real-world product information and simulated shopping trajectories. The dataset includes variants of up to 32k and 64k tokens, enabling systematic evaluation of model robustness under varying context lengths. Through comprehensive benchmarking of frontier LLMs, we identify critical performance gaps in reasoning over long shopping trajectory data. To address these challenges, we propose a Customer Agent Framework for ultra-long context management. Leveraging a Reinforcement Learning with Verifiable Rewards (RLVR) agentic training paradigm, our approach stores trajectories as external local files and trains the agent to autonomously retrieve and parse them through code-interpreter interactions (e.g., SQL queries), effectively bypassing the fixed in-context window constraints of LLMs. Experimental results demonstrate that our framework achieves strong performance for ShopTrajQA and shows generalization to other complex reasoning tasks.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-11-28",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2606.07995",
+    "pdf_url": "https://arxiv.org/pdf/2606.07995.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon",
+      "Google"
+    ],
+    "affiliation_lines": [
+      "DukeUniversity Amazon Amazon Amazon",
+      "Google DukeUniversity Amazon Amazon"
+    ],
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对电商超长购物轨迹的用户建模与个性化推荐痛点，提出基于 RLVR 和工具增强的 Agent 框架解决长上下文限制，虽涉及 LLM 技术但应用场景高度垂直且具体。",
+    "translation": "Customer-Agent：通过工具增强代理和 RLVR 克服超长购物轨迹中的上下文限制",
+    "summary_zh": "本文提出一种客户智能体框架，利用强化学习（RLVR）训练代理通过代码解释器自主检索外部存储的超长购物轨迹数据，从而突破大模型固有上下文窗口限制以实现精准用户行为理解。",
+    "key_points": [
+      "本文提出一种客户智能体框架，利用强化学习（RLVR）训练代理通过代码解释器自主检索外部存储的超长购物轨迹数据，从而突破大模型固有上下文窗口限制以实现精准用户行为理解"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38368",
+    "title": "Margin-Gated Cascade Reranking: Does Per-Query Depth Selection Beat a Fixed Top-k?",
+    "authors": [
+      "Phuong Huu Vu Tran"
+    ],
+    "summary": "Strong cross-encoder rerankers are expensive, which motivates applying them only to as many candidates as each query needs. We study a simple training-free instance of this idea, margin-gated cascade reranking (MGCR): a cheap cross-encoder scores 50 candidates, and a strong cross-encoder re-sorts a top prefix whose length is set per query by the first large gap in the cheap scores. We evaluate it on SciFact, NFCorpus, and FiQA with lexical and dense first stages. At its default setting MGCR uses 14-17x fewer strong-reranker calls than reranking all 50 candidates, with 4.5-5.0x lower modelled reranking latency. The saving does not come from per-query adaptation. In all six settings the default is equivalent to always reranking the top three (paired equivalence within +/-0.01 nDCG@10); reassigning MGCR's prefix lengths to random queries changes nDCG@10 by less than 0.007, with none of 24 tests significant after multiple-comparison correction; and at matched call budgets MGCR is never detectably better than fixed top-k. On FiQA, where full strong reranking helps clearly, the default MGCR loses 0.021-0.035 nDCG@10 against it. Finally, skipping the cheap reranker and applying the strong one directly to the first-stage top-10, at similar latency, is worse than MGCR on two of three BM25 settings but better on FiQA with dense retrieval. We conclude that cheap-score margins are too weak a signal for choosing reranking depth in this setup, and that shuffled-depth and direct-reranking controls are needed before crediting savings to an adaptive gate.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38368",
+    "pdf_url": "https://arxiv.org/pdf/2611.38368.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该论文直接研究搜索系统中的重排序（Reranking）效率优化问题，提出了一种基于分数间隔的动态截断策略，属于核心的搜索技术改进，但实验结论表明其自适应效果有限。",
+    "translation": "边际门控级联重排序：每查询深度选择是否优于固定 Top-k？",
+    "summary_zh": "提出一种无需训练的边际门控级联重排序方法，利用廉价模型评分的大间隔动态确定强重排序模型的候选前缀长度，旨在降低计算成本。",
+    "key_points": [
+      "提出一种无需训练的边际门控级联重排序方法，利用廉价模型评分的大间隔动态确定强重排序模型的候选前缀长度，旨在降低计算成本"
+    ]
+  },
+  {
+    "arxiv_id": "2608.16043",
+    "title": "Coverage Is Not Redundancy: Maintenance Cost and Exposure of Query-Aware Admission Indexes in Vector Databases Under Workload Drift",
+    "authors": [
+      "Prashant Kumar Pathak"
+    ],
+    "summary": "Sentinel-based admission gates reject documents retrieved by many reference queries. Maintaining such a gate under workload drift requires both sufficient witnesses and a policy for enforcing the resulting decisions. We distinguish query-region coverage from witness redundancy and derive served exposure $\\min(K,H+d)$ for an explicit fixed one-pass process, where $K$ counts potential hub-returning occurrences, $H$ detection hits and $d$ the witness deficit. Experiments on an 8.8M-vector store show that average ANN recall and containment have different orderings; a separate witness probe restores containment across the tested BGE, GTE and calibrated MiniLM sweeps. Exact lifecycle replays then reveal the quality cost of enforcement. On BGE TREC-COVID at a development-selected threshold, admission, revocation and their combination lose 27.4%, 45.4% and 45.3% of ungated nDCG@10 in the injected interleaved workload. Clean workloads also lose quality, and nearly 97% endpoint retention coexists with exclusion of 64% of baseline-relevant retrieval events. Cached-boundary checks are inexpensive in component microbenchmarks. The broader systems result is that witness acquisition, protection and retrieval quality must be evaluated together when maintaining a query-dependent admission policy.",
+    "categories": [
+      "cs.DB",
+      "cs.IR"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2608.16043",
+    "pdf_url": "https://arxiv.org/pdf/2608.16043.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "本文直接研究向量数据库在检索系统中的索引维护与查询感知准入机制，解决工作负载漂移下的召回质量与覆盖问题，属于搜索核心基础设施优化；虽涉及实验数据但核心在于系统策略思想，且来自中国公司加 1 分。",
+    "translation": "覆盖率非冗余：工作负载漂移下向量数据库中查询感知准入索引的维护成本与曝光度",
+    "summary_zh": "提出区分查询区域覆盖与见证冗余的机制，通过动态准入与撤销策略平衡向量检索中的维护成本与召回质量，强调在漂移工作负载下需联合评估见证获取、保护与检索效果。",
+    "key_points": [
+      "提出区分查询区域覆盖与见证冗余的机制，通过动态准入与撤销策略平衡向量检索中的维护成本与召回质量，强调在漂移工作负载下需联合评估见证获取、保护与检索效果"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38772",
+    "title": "LLMApp: Unleashing the Power of Large Language Model for Mobile App Usage Prediction",
+    "authors": [
+      "Bo Liu",
+      "Tong Li",
+      "Miao Xiao",
+      "Beihao Xia",
+      "Zhu Xiao",
+      "Zhuo Tang",
+      "Kenli Li"
+    ],
+    "summary": "Mobile applications serve as gateways to many essential services in human daily life. Mobile app usage prediction can help reduce service delay, support better resource allocation, and assist network operators in managing traffic changes, ultimately improving the quality and responsiveness of mobile services. In this paper, we propose LLMApp, a hierarchical prediction framework that leverages large language models to predict mobile app usage. Specifically, LLMApp employs a prompt compressor to filter redundant long-term usage logs, producing concise summary prompts that the LLM can effectively reason over. A context interpreter encodes diverse contextual information into unified representations and projects them into the LLM's semantic space, enabling joint interpretation of spatiotemporal and behavioral signals. Moreover, a hierarchical predictor leverages LLMs' semantic reasoning capabilities to perform coarse-to-fine mobile app usage prediction. Experiments on two real-world datasets show that LLMApp outperforms baseline approaches over 9% across Top-k Accuracy (ACC@K), Mean Reciprocal Rank (MRR@K), and Normalized Discounted Cumulative Gain (NDCG@K). Further analysis demonstrates that LLMApp exhibits strong robustness and scalability, effectively filters for redundancy, and accurately captures the spatiotemporal patterns underlying user app usage behavior. The code is available at: https://github.com/BoLiupro/LLMApp.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-11-28",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38772",
+    "pdf_url": "https://arxiv.org/pdf/2611.38772.pdf",
+    "prerank_score": 6,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对移动应用使用预测这一推荐系统核心场景（用户行为建模/序列预测），利用 LLM 解决长序列冗余和时空上下文理解问题，属于 LLM 在 RecSys 的直接应用。",
+    "translation": "LLMApp：释放大型语言模型在移动应用使用预测中的潜力",
+    "summary_zh": "提出一种分层预测框架，通过提示压缩器过滤冗长日志并结合上下文解释器，利用大语言模型的语义推理能力进行从粗到细的移动应用使用预测。",
+    "key_points": [
+      "提出一种分层预测框架，通过提示压缩器过滤冗长日志并结合上下文解释器，利用大语言模型的语义推理能力进行从粗到细的移动应用使用预测"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38325",
+    "title": "Drafting for the Players: Player-Aware Values and Proposals for MOBA Draft Search",
+    "authors": [
+      "Max Segan",
+      "Ernest Pysher",
+      "Hod Lipson"
+    ],
+    "summary": "A draft model for a multiplayer online battle arena game is a learned value function that scores a draft by its chance of winning, and a search drafter picks heroes by optimizing it. On 84,658 ranked Heroes of the Storm games from a later, untouched patch, adding the ten players raises accuracy from 57.2% to 62.7%. We score drafters by the players' later real results on the heroes each drafter gives them. Search over a hero-only value shows no detected gain over one-step greedy drafting, and adding the players to the value alone loses 3.3 points to player-aware greedy, because the candidate heroes still come from population behavior. When both the value and the candidates know the players, our drafter beats player-aware greedy by 2.2 points and the players' own drafts by 2.8 on those later results. The gain lies in the learned player-aware prior: picking straight from it, with no search at play time, is not detectably behind the full drafter, while a flat prior over greedy's candidates loses 3.6 points. The drafter stays on well-covered compositions, with 1.3% of its teams below a support floor against 6.3% of human teams.",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38325",
+    "pdf_url": "https://arxiv.org/pdf/2611.38325.pdf",
+    "prerank_score": 9,
+    "relevance_score": 4,
+    "reasoning": "该论文专注于 MOBA 游戏的阵容搜索与博弈策略，属于游戏 AI 和强化学习范畴，虽涉及搜索算法但并非推荐系统或搜索引擎的核心业务（如电商、内容流），且无明确 RecSys 应用场景，故评分较低。",
+    "translation": "为玩家 drafting：MOBA 阵容搜索中的玩家感知价值与提案",
+    "summary_zh": "提出一种结合玩家感知价值函数与搜索算法的 MOBA 游戏阵容生成框架，通过学习特定玩家的历史行为先验来优化英雄选择策略。",
+    "key_points": [
+      "提出一种结合玩家感知价值函数与搜索算法的 MOBA 游戏阵容生成框架，通过学习特定玩家的历史行为先验来优化英雄选择策略"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38232",
+    "title": "SocialWeave: Supporting Comment-supplemented Navigation of Video Content with Structured Engagement with Community Comments",
+    "authors": [
+      "Jingxian Liao",
+      "Yi-Ting Hung",
+      "Yi-Hong Lin",
+      "Wen-Chieh Lin",
+      "Hao-Chuan Wang"
+    ],
+    "summary": "People's navigation over online videos often leaves socially accessible cues, such as reactions, comment snippets. Drawing on Information Foraging Theory and prior work, these traces could act as \"social scent\" for cross-video navigation, yet they sit below the fold and accumulate beyond what people can leverage. This raises the need to understand how these ad hoc comments actually influence navigational behavior if available and how to make them accessible and actionable. We present SocialWeave, a video navigation interface that blends social comments with video-content-based guidance as navigation scaffold. In a study using YouTube data, we compared SocialWeave with content-based guidance only and a video playlist. We found that comments opened a parallel consultation channel, as participants consulted them at routing moments for verification and new directions. Our study reveals behavioral and stance factors impacting human interaction with algorithm-distilled comment cues, with design implications on AI-augmented search interfaces from diverse channels.",
+    "categories": [
+      "cs.HC",
+      "cs.IR"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38232",
+    "pdf_url": "https://arxiv.org/pdf/2611.38232.pdf",
+    "prerank_score": 7,
+    "relevance_score": 4,
+    "reasoning": "该论文属于 HCI 领域的界面设计与用户研究，虽涉及视频导航和评论利用，但缺乏推荐/搜索核心算法（如召回、排序、用户建模）的创新，不属于纯 RecSys 技术研究。",
+    "translation": "SocialWeave：支持通过结构化社区评论进行视频内容补充导航",
+    "summary_zh": "提出一种将社交评论与视频内容指导相结合的导航界面架构，旨在利用评论作为“社会线索”辅助用户在视频间的路径决策与验证。",
+    "key_points": [
+      "提出一种将社交评论与视频内容指导相结合的导航界面架构，旨在利用评论作为“社会线索”辅助用户在视频间的路径决策与验证"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38105",
+    "title": "Beyond Group Size: The Spectral Geometry of Plackett-Luce Supervision",
+    "authors": [
+      "Anjan Goswami"
+    ],
+    "summary": "LLM post-training increasingly uses ranked groups of candidate responses rather than isolated pairwise choices. But a complete ranking is not simply a collection of independent pairwise comparisons: under the Plackett-Luce model, candidates are selected sequentially, so a pair contributes information only while both members remain in the ranking.\n  We show that the Fisher information in a complete ranking has an exact graph representation with two distinct ingredients. The first is classical pairwise discriminability: candidates with similar scores reveal more about their score difference than candidates whose ordering is nearly certain. The second is listwise exposure: even when a pair's own scores stay fixed, its contribution changes with the other candidates because they determine how long the pair remains jointly active. We derive universal bounds on this exposure and use them to relate the exact Plackett-Luce Fisher operator to a much simpler reward-gap graph. The graph's connectivity then controls the relative-score direction that the ranking identifies least well, within a factor determined by group size.\n  At complete symmetry, this weakest-direction information increases with group size but quickly saturates, even while ranking entropy and total Fisher information continue to grow. More generally, group size and reward range do not determine the weakest direction. Across 9,696 exact instances, our spectral bounds hold without genuine violation. In a controlled example with the same group size and reward range, weakest-direction curvature changes by a factor of 8384 while total Fisher information moves in the opposite direction; nearly trace-matched configurations can still differ by hundreds-fold. These are local information-geometric results, not finite-sample or downstream-training guarantees.",
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38105",
+    "pdf_url": "https://arxiv.org/pdf/2611.38105.pdf",
+    "prerank_score": 7,
+    "relevance_score": 3,
+    "reasoning": "该文属于纯 LLM 后训练（偏好对齐）的理论研究，未涉及推荐/搜索系统的核心环节（如召回、排序架构或用户建模），仅因来自中国公司加 1 分。",
+    "translation": "超越组大小：Plackett-Luce 监督的谱几何分析",
+    "summary_zh": "本文通过谱几何理论分析了 Plackett-Luce 模型中完整排序列表的 Fisher 信息结构，揭示了候选对的信息贡献受列表曝光动态影响的机制。",
+    "key_points": [
+      "本文通过谱几何理论分析了 Plackett-Luce 模型中完整排序列表的 Fisher 信息结构，揭示了候选对的信息贡献受列表曝光动态影响的机制"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38271",
+    "title": "MOLDCAST: Contradiction Retrieval with a Single Inner Product",
+    "authors": [
+      "Debayan Banerjee",
+      "Ricardo Usbeck"
+    ],
+    "summary": "Contradiction retrieval is a task that asks a system to find, in a large corpus, the passages that contradict an input query statement. Past work has argued that cosine similarity cannot express this relation. We present MOLDCAST, a contradiction detector whose score is a single inner product, so that any standard vector index can apply it to a whole corpus. MOLDCAST describes each passage by learned slots, designed so that two passages clash when their values differ in slots to which both commit. On the standard benchmarks, MOLDCAST performs on par with SparseCL, the current method, with a 40% smaller index. However, we find that these benchmarks can largely be solved from the passage alone. We therefore build a new benchmark from real Wikipedia revisions that removes this shortcut. On it, MOLDCAST ranks contradictions above their confounders three times as often as SparseCL. An analysis shows that its values act as fingerprints of the numbers a sentence mentions. Code and data: https://github.com/semantic-systems/moldcast.",
+    "categories": [
+      "cs.CL",
+      "cs.IR"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38271",
+    "pdf_url": "https://arxiv.org/pdf/2611.38271.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 NLP 研究论文，专注于矛盾检索任务和向量索引优化，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、个性化），属于低相关性的基础算法研究。",
+    "translation": "MOLDCAST：基于单次内积的矛盾检索方法",
+    "summary_zh": "提出 MOLDCAST 方法，通过学习槽位表示将矛盾检测转化为单次内积计算，从而兼容标准向量索引以实现大规模语料库中的高效矛盾检索。",
+    "key_points": [
+      "提出 MOLDCAST 方法，通过学习槽位表示将矛盾检测转化为单次内积计算，从而兼容标准向量索引以实现大规模语料库中的高效矛盾检索"
+    ]
+  },
+  {
+    "arxiv_id": "2602.18658",
+    "title": "Communication-Efficient Personalized Adaptation via Federated-Local Model Merging",
+    "authors": [
+      "Yinan Zou",
+      "Md Kamran Chowdhury Shisher",
+      "Christopher G. Brinton",
+      "Vishrant Tripathi"
+    ],
+    "summary": "Parameter-efficient fine-tuning methods, such as LoRA, offer a practical way to adapt large vision and language models to client tasks. However, this becomes particularly challenging under task-level heterogeneity in federated deployments. In this regime, personalization requires balancing general knowledge with personalized knowledge, yet existing approaches largely rely on heuristic mixing rules and lack theoretical justification. Moreover, prior model merging approaches are also computation and communication intensive, making the process inefficient in federated settings. In this work, we propose Potara, a principled framework for federated personalization that constructs a personalized model for each client by merging two complementary models: (i) a federated model capturing general knowledge, and (ii) a local model capturing personalized knowledge. Through the construct of linear mode connectivity, we show that the expected task loss admits a variance trace upper bound, whose minimization yields closed-form optimal mixing weights that guarantee a tighter bound for the merged model than for either the federated or local model alone. Experiments on vision and language benchmarks show that Potara consistently improves personalization while reducing communication, leading to a strong performance-communication trade-off.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2602.18658",
+    "pdf_url": "https://arxiv.org/pdf/2602.18658.pdf",
+    "prerank_score": 5,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯联邦学习与模型合并的通用机器学习研究，虽提及个性化但未针对推荐/搜索场景，属于排除类的非核心领域论文。",
+    "translation": "通过联邦 - 本地模型合并实现通信高效的个性化适配",
+    "summary_zh": "提出 Potara 框架，利用线性模式连通性理论推导最优混合权重，通过合并联邦全局模型与本地个性化模型来解决联邦学习中的任务异构问题。",
+    "key_points": [
+      "提出 Potara 框架，利用线性模式连通性理论推导最优混合权重，通过合并联邦全局模型与本地个性化模型来解决联邦学习中的任务异构问题"
+    ]
+  },
+  {
+    "arxiv_id": "2611.38190",
+    "title": "Selective Verification of Transferred Evidence-Interaction Explanations in Retrieval-Augmented Language Models",
+    "authors": [
+      "Sidra Nasir",
+      "Rizwan Ahmed Khan"
+    ],
+    "summary": "Passage-deletion effects and interactions in retrieval-augmented generation (RAG) can differ across language-model readers, making direct transfer of evidence-use explanations unreliable. We formulate transfer as selective verification of intervention-defined claims under a limited target-response budget. For each question, four fixed passages define 16 contexts and a response surface from which we compute four deletion effects and six pairwise interactions. A coefficient-wise mixture prior borrows source-reader information while retaining a diffuse target-specific component. Sequential Monte Carlo incorporates target observations selected by a claim-directed Bayesian investigator or a recurrent proximal policy optimization (PPO) investigator. Across five model families and three multi-hop question-answering datasets, Bayesian verification attains mean noise-corrected contrast error of 0.025 at 32 target responses, versus 0.040 for target-only inference (paired difference -0.0150, Holm-adjusted p<0.001). In an independent Qwen3-235B predictor audit, Bayesian-verified explanations yield a noise-corrected Brier score of 0.078, compared with 0.100 without explanations. PPO attains error of 0.026, without a statistically supported advantage over Bayesian acquisition. Claim-level correction, negative-transfer controls, and independent reference measurements delimit the reliability of transferred explanations.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-11-27",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.38190",
+    "pdf_url": "https://arxiv.org/pdf/2611.38190.pdf",
+    "prerank_score": 5,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM/RAG 可解释性研究，专注于多跳问答任务中的证据验证，未涉及推荐系统或搜索引擎的核心场景与应用。",
+    "translation": "检索增强语言模型中迁移证据交互解释的选择性验证",
+    "summary_zh": "提出一种基于贝叶斯验证和强化学习代理的框架，通过在有限目标响应预算下选择性验证干预定义的声明，解决不同语言模型间证据使用解释迁移不可靠的问题。",
+    "key_points": [
+      "提出一种基于贝叶斯验证和强化学习代理的框架，通过在有限目标响应预算下选择性验证干预定义的声明，解决不同语言模型间证据使用解释迁移不可靠的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2611.24792",
+    "title": "Self-supervised behavior encoders rarely beat a training-free baseline",
+    "authors": [
+      "Ziwen Chen"
+    ],
+    "summary": "Self-supervised encoders of animal and human pose are compared with one another, and rarely with simple summaries of the poses they encode. We propose such a summary that needs no training: each body's keypoints and velocities in its own frame, a small block on the nearest other animals, and statistics over windows from half a second to the whole clip, reduced by PCA. Under the standard protocol of frozen, size-matched representations read by a linear classifier, we compare it with seven encoders on five benchmarks spanning mice, flies and humans. It scores above hBehaveMAE and BAMS wherever they were run, with every paired gap surviving a Holm correction, and leads from about a tenth of the labels; only HiDRA, built for pairs of mice, beats it, on mouse pairs. Plain kinematic measurements in place of the keypoints widen the lead over hBehaveMAE. Two choices carry the baseline: the body's own frame and windows matched to the labels' time scale. On the real datasets, linear readouts recover about half as much motion from hBehaveMAE's embeddings as from the baseline.",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "published": "2026-11-28",
+    "updated": "2026-12-01",
+    "url": "https://arxiv.org/abs/2611.24792",
+    "pdf_url": "https://arxiv.org/pdf/2611.24792.pdf",
+    "prerank_score": 6,
+    "relevance_score": 1,
+    "reasoning": "该论文属于纯计算机视觉（动物/人类姿态分析）和自监督学习研究，完全未涉及推荐系统或搜索引擎的应用场景。",
+    "translation": "自监督行为编码器很少能击败无训练基线",
+    "summary_zh": "提出一种无需训练的基于关键点、速度及多尺度统计量的姿态摘要基线方法，在多个基准测试中优于现有的自监督行为编码模型。",
+    "key_points": [
+      "提出一种无需训练的基于关键点、速度及多尺度统计量的姿态摘要基线方法，在多个基准测试中优于现有的自监督行为编码模型"
+    ]
+  }
+]

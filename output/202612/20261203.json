@@ -1,0 +1,584 @@
+[
+  {
+    "arxiv_id": "2609.29973",
+    "title": "Learning Better Reasoning for Generative Recommendation with Semantic IDs",
+    "authors": [
+      "Mengdan Zhu",
+      "Yufan Zhao",
+      "Sophie Di",
+      "Yao Zhao",
+      "Tao Di",
+      "Yulan Yan",
+      "Sridhar Iyer",
+      "Liang Zhao"
+    ],
+    "summary": "Generative recommendation reformulates item retrieval as sequence generation, allowing a unified model to directly generate the next item from a user's interaction history. Semantic IDs further make this paradigm effective and scalable by representing each item as discrete codes, enabling knowledge sharing among semantically related items. Recent studies introduce explicit reasoning before Semantic-ID generation, helping models summarize user interests and infer possible preference transitions. However, reasoning is not inherently beneficial: Inaccurate or uninformative reasoning may mislead subsequent item generation and ultimately degrade recommendation performance. This raises a central challenge: how can a recommender select and learn effective reasoning traces and progressively evolve toward better reasoning from its own generations? In this work, we propose Evo-Rec, a three-stage framework for learning better reasoning and further enhancing it through reinforcement learning. First, we align Semantic IDs with their textual and behavioral contexts, enabling the model to understand and generate item identifiers. Second, we sample multiple candidate reasoning traces and retain those that improve the prediction of the ground-truth item, providing a stronger reasoning initialization through supervised fine-tuning. Third, we further optimize the reasoning policy through reinforcement learning with catalog-constrained item generation and ranking-aware recommendation feedback. Experiments on three Amazon Review benchmarks show that Evo-Rec consistently outperforms discriminative, generative, and reasoning-enhanced recommenders across all evaluation metrics. These results demonstrate the effectiveness of our framework in learning better reasoning for SID-based generative recommendation.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2609.29973",
+    "pdf_url": "https://arxiv.org/pdf/2609.29973.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon",
+      "Microsoft"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "EmoryUniversity Microsoft CornellUniversity",
+      "Microsoft EmoryUniversity",
+      "thisparadigmeffectiveandscalablebyrepresentingeachitemas"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统，提出了结合语义 ID 与强化学习的推理优化框架 Evo-Rec，属于核心推荐算法创新；且来自中国公司，符合额外加分条件。",
+    "translation": "利用语义 ID 学习更好的推理以优化生成式推荐",
+    "summary_zh": "提出 Evo-Rec 框架，通过对齐语义 ID、筛选高质量推理轨迹及引入强化学习反馈，解决生成式推荐中推理不准确导致性能下降的问题。",
+    "key_points": [
+      "提出 Evo-Rec 框架，通过对齐语义 ID、筛选高质量推理轨迹及引入强化学习反馈，解决生成式推荐中推理不准确导致性能下降的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2609.29983",
+    "title": "From Interests to Semantic IDs: Retrieval-Grounded Credit Assignment for Generative Recommendation",
+    "authors": [
+      "Mengdan Zhu",
+      "Yufan Zhao",
+      "Yao Zhao",
+      "Sophie Di",
+      "Tao Di",
+      "Yulan Yan",
+      "Sridhar Iyer",
+      "Liang Zhao"
+    ],
+    "summary": "Semantic IDs (SIDs) encode each catalog item as a short token sequence, enabling generative recommenders to predict the next item autoregressively. Reasoning-enhanced variants, an increasingly common extension, first generate a textual trace and then decode a next-item SID by beam search. Such recommenders are commonly trained with group-relative policy optimization under an exact-match SID reward, which is sparse in large catalogs. Two failure modes follow. When all rollouts in a group miss the target, the group yields zero advantage and no learning signal. Rollouts sharing the same SID reward receive identical advantages, however much their traces differ. In both cases the reward reflects only the decoded SID, never the reasoning that produced it. This creates a credit-assignment gap.\n  We address this gap with retrieval-grounded query attribution. Each trace is structured into a history summary, a set of interest hypotheses, and a final SID. A frozen retriever executes every hypothesis as a catalog query, so that each hypothesis becomes independently verifiable rather than judged only through the final SID. A rollout is rewarded when any of its queries retrieves the target within the top-K, and per-query hit indicators localize that reward to individual hypotheses. Credit is thus assigned at the span level: only hypotheses that individually hit receive positive retrieval advantage, while the retrieval channel never updates the final SID span. Rollouts that share a SID reward can therefore receive different updates. Across experiments on three Amazon Reviews datasets, this yields consistent improvements in SID recommendation. On Video Games, an oracle analysis further reveals the potential of interest-conditioned SID decoding: selecting the target-relevant query among generated interests improves both recall and ranking.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2609.29983",
+    "pdf_url": "https://arxiv.org/pdf/2609.29983.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon",
+      "Microsoft",
+      "Oracle"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "EmoryUniversity Microsoft Microsoft",
+      "CornellUniversity Microsoft Microsoft",
+      "Microsoft EmoryUniversity"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统中的核心痛点（奖励稀疏与信用分配），提出基于检索归因的新方法，属于 LLM 在推荐领域的深度创新应用，且来自中国公司。",
+    "translation": "从兴趣到语义 ID：面向生成式推荐的检索归因信用分配",
+    "summary_zh": "提出一种检索归因的信用分配机制，将用户兴趣假设转化为可验证的检索查询，通过中间查询命中率而非仅最终结果来细化强化学习奖励信号，解决生成式推荐中的训练稀疏问题。",
+    "key_points": [
+      "提出一种检索归因的信用分配机制，将用户兴趣假设转化为可验证的检索查询，通过中间查询命中率而非仅最终结果来细化强化学习奖励信号，解决生成式推荐中的训练稀疏问题"
+    ]
+  },
+  {
+    "arxiv_id": "2610.30825",
+    "title": "Bezier-Guided Adaptive Flow for Cross-domain Sequential Recommendation",
+    "authors": [
+      "Ziang Lu",
+      "Yu Zhang",
+      "Xinzhe Jiang",
+      "Lei Sang",
+      "Yiwen Zhang"
+    ],
+    "summary": "Cross-domain sequential recommendation aims to alleviate data sparsity and cold-start problems by transferring useful preference knowledge across domains. However, users exhibit varying degrees of preference consistency across domains, while existing methods often rely on global alignment objectives or coarse-grained transfer strategies. Such approaches may introduce irrelevant information and provide limited flexibility in adapting semantic representations to individual user preferences. To address these challenges, we propose BGAFlow, a personalized framework that combines state-adaptive semantic evolution with user-specific transfer control. BGAFlow first establishes a shared semantic space through unified dual-domain pretraining with user profiles inferred by a large language model (LLM). Based on latent interest overlap, it then estimates a personalized horizon to determine the appropriate transfer extent for each user. To enable semantic adaptation, BGAFlow constructs a conditional Bezier curve as a geometric reference and learns a residual flow that progressively refines the trajectory based on intermediate preference states. The learned flow incorporates dynamic preference feedback to adjust transfer directions, while recommendation supervision and trajectory regularization encourage effective and smooth adaptation. Extensive experiments on real-world datasets demonstrate that BGAFlow consistently outperforms state-of-the-art baselines, validating the benefits of personalized transfer control and state-adaptive semantic evolution.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2610.30825",
+    "pdf_url": "https://arxiv.org/pdf/2610.30825.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接解决跨域序列推荐中的核心问题，提出结合 LLM 用户画像与贝塞尔曲线流的新架构，属于高优先级的核心领域创新；且来自中国公司，按规则额外加 1 分（基础 9 分 +1 分=10 分）。",
+    "translation": "贝塞尔引导自适应流用于跨域序列推荐",
+    "summary_zh": "提出 BGAFlow 框架，利用 LLM 推断用户画像构建共享语义空间，并通过个性化贝塞尔曲线残差流动态调整跨域知识迁移轨迹以适应个体偏好演化。",
+    "key_points": [
+      "提出 BGAFlow 框架，利用 LLM 推断用户画像构建共享语义空间，并通过个性化贝塞尔曲线残差流动态调整跨域知识迁移轨迹以适应个体偏好演化"
+    ]
+  },
+  {
+    "arxiv_id": "2612.03251",
+    "title": "Hierarchical Conditional Transition Memory for Generative Recommendation",
+    "authors": [
+      "Mingjia Yin",
+      "Hao Wang",
+      "Xinrui Miao",
+      "Luankang Zhang",
+      "Yawen Li",
+      "Feijiang Li",
+      "Peiwen Li",
+      "Xin Li",
+      "Enhong Chen"
+    ],
+    "summary": "Generative recommendation (GR) with Semantic-ID (SID) represents each item as a short sequence of semantic tokens. These tokens introduce dual-role dependencies: fine-grained token transitions capture reusable structures shared across instances, whereas next-item selection demands dynamic contextual inference over user history. Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns. Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity. To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference. HCTM integrates an encoder-side Item-Internal Token Memory with a decoder-side Prefix-Conditioned Transition Memory, fusing retrieved memories into hidden states via context-conditioned residual gating. Extensive experiments across three benchmark datasets demonstrate that HCTM consistently outperforms competitive baselines. In-depth analyses further confirm that the performance gains stem directly from selective transition retrieval, while the memory substantially accelerates training convergence.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.03251",
+    "pdf_url": "https://arxiv.org/pdf/2612.03251.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统（Generative Recommendation）的核心架构创新，提出了分层条件转移记忆机制以解决序列建模中的结构复用问题，属于高优先级的推荐系统核心领域进展；且来自中国公司，按规定额外加 1 分（基础分 9+1=10）。",
+    "translation": "用于生成式推荐的分层条件转移记忆机制",
+    "summary_zh": "提出一种分层条件转移记忆架构，通过将生成过程解耦为检索增强的转移查找与上下文依赖的偏好推断，显式捕捉物品语义 token 间的可复用结构模式以提升推荐表征能力。",
+    "key_points": [
+      "提出一种分层条件转移记忆架构，通过将生成过程解耦为检索增强的转移查找与上下文依赖的偏好推断，显式捕捉物品语义 token 间的可复用结构模式以提升推荐表征能力"
+    ]
+  },
+  {
+    "arxiv_id": "2508.07210",
+    "title": "Uncertainty-Aware Semantic Decoding for LLM-Based Sequential Recommendation",
+    "authors": [
+      "Chenke Yin",
+      "Li Fan",
+      "Jia Wang",
+      "Dongxiao Hu",
+      "Haichao Zhang",
+      "Chong Zhang",
+      "Yang Xiang"
+    ],
+    "summary": "Large language models have been widely applied to sequential recommendation tasks, yet during inference, they continue to rely on decoding strategies developed for natural language processing. This creates a mismatch between text-generation objectives and recommendation next item selection objectives. This paper addresses this limitation by proposing an Uncertainty-aware Semantic Decoding (USD) framework that combines logit-based clustering with adaptive scoring to improve next-item predictions. Our approach clusters items with similar logit vectors into semantic equivalence groups, then redistributes probability mass within these clusters and computes entropy across them to control item scoring and sampling temperature during recommendation inference. Experiments on Amazon Product datasets (six domains) gains of 18.5\\% in HR@3, 11.9\\% in NDCG@3, and 10.8\\% in MRR@3 compared to state-of-the-art baselines. Hyperparameter analysis confirms the optimal parameters among various settings, and experiments on H\\&M, and Netflix datasets indicate that the framework can adapt to differing recommendation domains. The experimental results confirm that integrating semantic clustering and uncertainty assessment yields more reliable and accurate recommendations.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2025-08-29",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2508.07210",
+    "pdf_url": "https://arxiv.org/pdf/2508.07210.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Netflix",
+      "Amazon"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对基于 LLM 的序列推荐任务，提出了解决文本生成与推荐目标不匹配的解码策略，属于 LLM 在推荐系统中的核心应用；且来自中国公司（TAL），根据规则额外 +1 分（基础 9 分 +1 分）。",
+    "translation": "面向 LLM 序列推荐的不确定性感知语义解码",
+    "summary_zh": "提出一种不确定性感知语义解码框架，通过基于 logits 的聚类构建语义等价组，并结合自适应评分机制优化下一项预测的概率分布与采样温度。",
+    "key_points": [
+      "提出一种不确定性感知语义解码框架，通过基于 logits 的聚类构建语义等价组，并结合自适应评分机制优化下一项预测的概率分布与采样温度"
+    ]
+  },
+  {
+    "arxiv_id": "2511.03155",
+    "title": "Understanding the Core: Generative Temporal-Hierarchical Behavior Modeling for Recommendation",
+    "authors": [
+      "Zhefan Wang",
+      "Siyu Gu",
+      "Guokai Yan",
+      "Jinbei Yu",
+      "Jingyan Chen",
+      "Yunhe Guo",
+      "Peng Jiang",
+      "Min Zhang"
+    ],
+    "summary": "Industrial recommender systems observe abundant user behaviors, but the core behavior, the deepest interaction in the hierarchy and typically the strongest observable signal for the primary recommendation objective, is sparse. Core-behavior-only next-token prediction yields sequences too short for effective interest modeling, whereas incorporating exposure and engagement behaviors enriches temporal evidence but can dilute this objective. The central challenge is therefore to exploit dense behavioral trajectories while prioritizing the core behavior. We view such histories as temporal-hierarchical: user interest evolves over time, while behaviors at different engagement depths play unequal roles. We propose GAMER, a decoder-only framework for generative pretraining over temporal-hierarchical behavior sequences. GAMER consolidates each local user-item behavior chain into its deepest observed state, termed a consolidated chain state, and serializes these states chronologically to preserve temporal coverage and engagement depth. Its Temporal-Hierarchical Attention (T-Hier Attention) conditions causal sequence modeling on behavior depth. The resulting pretrained backbone supports Core-Behavior Item Retrieval, Behavior-Conditioned Item Generation, and User Response Prediction. We further construct ShortVideoAD, a short-video advertising benchmark with sessionized histories, an explicit behavior hierarchy, and semantic item identifiers. Experiments on ShortVideoAD and public datasets demonstrate the effectiveness and transferability of GAMER. On ShortVideoAD core-behavior item retrieval with semantic IDs, GAMER achieves relative gains of 22.13% in HR@10 and 33.73% in NDCG@10 over MBGen, the strongest baseline. The same pretrained checkpoint also benefits Behavior-Conditioned Item Generation and CVR prediction.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2511.03155",
+    "pdf_url": "https://arxiv.org/pdf/2511.03155.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐系统中的核心行为稀疏问题，提出了基于时间 - 层次行为建模的生成式框架 GAMER，属于电商/广告场景下的核心架构创新，且来自中国公司。",
+    "translation": "理解核心：面向推荐的生成式时间层次行为建模",
+    "summary_zh": "提出 GAMER 框架，通过将用户行为序列压缩为最深观测状态的“巩固链状态”，并利用时间层次注意力机制，在保留时间覆盖的同时优先建模核心深度交互行为。",
+    "key_points": [
+      "提出 GAMER 框架，通过将用户行为序列压缩为最深观测状态的“巩固链状态”，并利用时间层次注意力机制，在保留时间覆盖的同时优先建模核心深度交互行为"
+    ]
+  },
+  {
+    "arxiv_id": "2601.22694",
+    "title": "Semantic Tokens Beat IDs in Large Ranking Models: A Scaling Law Perspective",
+    "authors": [
+      "Zhen Zhao",
+      "Qile Zhang",
+      "Tong Zhang",
+      "Leyuan Yang",
+      "Jie Xu",
+      "Qingliang Cai",
+      "Daorui Xiao",
+      "Xiaojia Chang"
+    ],
+    "summary": "Recent studies on scaling up ranking models have achieved substantial improvement for recommendation systems and search engines. However, most large-scale ranking systems rely on item and query IDs, where each item or query is treated as an independent categorical symbol and mapped to a learned embedding. As items and queries rapidly appear and disappear, these embeddings become difficult to train and maintain. This instability impedes effective learning of neural network parameters and limits the scalability of ranking models. In this paper, we show that semantic tokens possess greater scaling potential compared to item and query IDs. Our proposed framework TRM improves the token generation and application pipeline, leading to a 72% reduction in sparse storage while achieving a 0.85% increase in AUC. Extensive experiments further show that TRM consistently outperforms state-of-the-art models as model capacity scales.Finally, TRM has been successfully deployed on large-scale personalized search engines, yielding a 0.26% improvement in user active days and a 0.75% reduction in change query ratio through an A/B test. We present the first complete replacement of both item and query IDs with semantic tokens in large-scale ranking scenarios, demonstrating superior scalability.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2601.22694",
+    "pdf_url": "https://arxiv.org/pdf/2601.22694.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐/搜索系统中的大规模排序模型，提出用语义 Token 替代传统 ID 以解决扩展性瓶颈，并已在实际搜索引擎中部署验证，属于核心领域的高优先级创新。",
+    "translation": "语义 Token 在大型排序模型中优于 ID：一种缩放律视角",
+    "summary_zh": "本文提出 TRM 框架，通过在大规模排序场景中完全用语义 Token 替代物品和查询 ID，解决了 ID 嵌入难以维护的问题并显著提升了模型的扩展能力与存储效率。",
+    "key_points": [
+      "本文提出 TRM 框架，通过在大规模排序场景中完全用语义 Token 替代物品和查询 ID，解决了 ID 嵌入难以维护的问题并显著提升了模型的扩展能力与存储效率"
+    ]
+  },
+  {
+    "arxiv_id": "2602.23105",
+    "title": "MaRI: Accelerating Ranking Model Inference via Structural Re-parameterization in Large Scale Recommendation System",
+    "authors": [
+      "Yusheng Huang",
+      "Pengbo Xu",
+      "Shen Wang",
+      "Changxin Lao",
+      "Jiangxia Cao",
+      "Shuang Wen",
+      "Shuang Yang",
+      "Zhaojie Liu"
+    ],
+    "summary": "Ranking models, i.e., coarse-ranking and fine-ranking models, serve as core components in large-scale recommendation systems, responsible for scoring massive item candidates based on user preferences. To meet the stringent latency requirements of online serving, structural lightweighting or knowledge distillation techniques are commonly employed for ranking model acceleration. However, these approaches typically lead to a non-negligible drop in accuracy. Notably, the angle of lossless acceleration by optimizing feature fusion matrix multiplication, particularly through structural reparameterization, remains underexplored. In this paper, we propose MaRI, a novel Matrix Re-parameterized Inference framework, which serves as a complementary approach to existing techniques while accelerating ranking model inference without any accuracy loss. MaRI is motivated by the observation that user-side computation is redundant in feature fusion matrix multiplication, and we therefore adopt the philosophy of structural reparameterization to alleviate such redundancy.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2602.23105",
+    "pdf_url": "https://arxiv.org/pdf/2602.23105.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对大规模推荐系统中的排序模型推理加速问题，提出结构重参数化方法以解决延迟与精度的权衡，属于核心推荐技术架构创新。",
+    "translation": "MaRI：通过结构重参数化加速大规模推荐系统中的排序模型推理",
+    "summary_zh": "本文提出 MaRI 框架，利用结构重参数化技术消除推荐系统排序模型中特征融合矩阵乘法的用户侧计算冗余，实现在无精度损失下的推理加速。",
+    "key_points": [
+      "本文提出 MaRI 框架，利用结构重参数化技术消除推荐系统排序模型中特征融合矩阵乘法的用户侧计算冗余，实现在无精度损失下的推理加速"
+    ]
+  },
+  {
+    "arxiv_id": "2612.03208",
+    "title": "Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation",
+    "authors": [
+      "Hye-young Kim",
+      "Seongmin Park",
+      "Jongwuk Lee"
+    ],
+    "summary": "Large Language Model (LLM)-enhanced Sequential Recommendation (SR) leverages rich item semantics to alleviate the long-tail problem. A prominent paradigm, LLM-as-Extractor, initializes item embeddings in SR models with LLM-generated representations, offering both efficiency and performance gains. However, existing methods have two limitations: (i) LLM semantics gradually deteriorate during behavior-driven training, and (ii) item-level representations fail to capture higher-level user intents shared across items and users, which can provide robust guidance under sparse interactions. To address these limitations, we propose Intent-guided semantic Regularization (IntReg), which leverages natural-language user intents as semantic guidance in training SR models. Specifically, IntReg first constructs a domain-specific intent pool. Each user sequence is then represented as a context-dependent mixture of intents, yielding a semantic distribution over candidate items. This distribution is kept frozen and used to regularize the collaborative prediction with sequence-adaptive strength, thereby preserving LLM semantics throughout behavior-driven SR training. Extensive experiments on four real-world datasets show that IntReg consistently outperforms existing LLM-as-Extractor models, achieving gains of up to 14.5% in N@10 overall and up to 22.4% in H@10 for tail items. The code is available at https://github.com/HyeYoung1218/IntReg.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.03208",
+    "pdf_url": "https://arxiv.org/pdf/2612.03208.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对序列推荐系统，提出利用 LLM 提取的用户意图分布来正则化训练，解决了 LLM 语义在行为驱动训练中退化的问题，属于 LLM 在推荐系统中的核心应用。",
+    "translation": "意图引导的语义正则化用于增强大语言模型的序列推荐",
+    "summary_zh": "该方法构建领域特定意图池，将用户序列表示为意图混合分布，并以此冻结的语义分布作为正则项，在行为驱动的训练过程中自适应地保持 LLM 生成的 item 语义不退化。",
+    "key_points": [
+      "该方法构建领域特定意图池，将用户序列表示为意图混合分布，并以此冻结的语义分布作为正则项，在行为驱动的训练过程中自适应地保持 LLM 生成的 item 语义不退化"
+    ]
+  },
+  {
+    "arxiv_id": "2609.26977",
+    "title": "Tie Handling Is Part of the Evaluation Protocol: An Order-Invariance Audit for Tie-Heavy Recommender Scores",
+    "authors": [
+      "Chengkun Guo",
+      "Han Chen",
+      "Yilin Zhu",
+      "Yingrui Li"
+    ],
+    "summary": "Offline top-k evaluation often ranks one held-out relevant item together with sampled negatives. When several candidates receive exactly the same score, the tie-breaking rule becomes part of the ranking. A common implementation stores the relevant item first and then applies a stable sort, which preserves input order among equal scores; the relevant item therefore wins every tie. We call an evaluator row-order invariant when permuting the input candidates without changing their identities, labels, or scores leaves the final ranking unchanged. We audit this property by holding candidates and scores fixed and changing only the tie-breaking rule. On 30,000 Amazon Beauty & Personal Care rows, NDCG@10 for a rating-weighted attribute-overlap score is 0.85 under input-order tie-breaking. A deterministic hash tie-break based on user and item IDs lowers it to 0.17. The exact expectation under uniform random tie-breaking closely matches the mean over 100 independent hash seeds, while a residualized attribute score with few exact ties is nearly unchanged. MovieLens Tag Genome shows the same pattern for an attribute-overlap score, whereas item popularity is nearly unchanged. We derive expected Hit Rate and NDCG at cutoff k when the relevant item is randomly ordered among candidates with the same score, and we provide a practical reporting checklist. The same issue can occur in sampled or full-catalog evaluation whenever exact ties affect top-k membership or rank.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2609.26977",
+    "pdf_url": "https://arxiv.org/pdf/2609.26977.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon"
+    ],
+    "prerank_score": 8,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对推荐系统离线评估中的核心痛点（平局处理导致的指标偏差）提出审计方法与修正方案，属于推荐系统评估协议的关键改进；且来自中国公司，按规定额外 +1 分。",
+    "translation": "平局处理是评估协议的一部分：针对高平局率推荐分数的顺序不变性审计",
+    "summary_zh": "本文揭示了推荐系统离线评估中因分数平局处理规则（如稳定排序保留输入顺序）导致指标虚高的问题，提出了基于哈希或随机平局打破的审计方法，并推导了修正后的期望命中率与 NDCG 计算公式以建立更公平的评估协议。",
+    "key_points": [
+      "本文揭示了推荐系统离线评估中因分数平局处理规则（如稳定排序保留输入顺序）导致指标虚高的问题，提出了基于哈希或随机平局打破的审计方法，并推导了修正后的期望命中率与 NDCG 计算公式以建立更公平的评估协议"
+    ]
+  },
+  {
+    "arxiv_id": "2612.02602",
+    "title": "ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval",
+    "authors": [
+      "Kishen N Gowda",
+      "Laxman Dhulipala",
+      "Lars Gottesbüren",
+      "Rajesh Jayaram",
+      "Tobias Rubel",
+      "Richard Wen"
+    ],
+    "summary": "Multi-vector models such as ColBERT represent queries and documents as sets of token vectors, scored by Chamfer similarity, and achieve excellent retrieval accuracy. Multi-vector retrieval systems like PLAID and WARP rely on token-level inverted indexes (IVF). In single-vector search, by contrast, proximity graphs are the standard because they reach high recall while comparing far fewer candidates than IVF. This matters even more under Chamfer, which scores thousands of token pairs per comparison. However, Vamana-style graph building is very slow here because each insertion searches the partial graph using costly Chamfer scores. At query time, naive graph search remains slow under Chamfer even though it scores far fewer documents than IVF.\n  We present ColPiPNN, a native multi-vector graph index. To avoid document-level search at build, ColPiPNN extends PiPNN by partitioning token embeddings into overlapping leaves, aggregating (lifting) within-leaf matches into per-document shortlists, and pruning each with full-token Chamfer scores. At query time, it navigates on 1-bit codes of token-pooled documents with a coarse summary filter and reranks only the final candidates with high-precision Chamfer.\n  We evaluate ColPiPNN on 12 datasets against 8 baselines. To isolate our algorithmic gains, we re-engineered the baselines, speeding up builds by over 17$\\times$ and queries by 13$\\times$ on average. Against these strengthened baselines, ColPiPNN still builds 2.2$\\times$ faster than the fastest competitor on average and achieves 4.5$\\times$ higher query throughput at 90\\% recall. On MSMARCOv2 (7.95B tokens), which no unmodified baseline can index within our memory or 12hr limit, ColPiPNN builds in 18.6 min on one machine and serves 7500 QPS at 90\\% recall. ColPiPNN shows that native proximity graphs are a scalable foundation for billion-token multi-vector retrieval.",
+    "categories": [
+      "cs.IR",
+      "cs.DB",
+      "cs.LG"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.02602",
+    "pdf_url": "https://arxiv.org/pdf/2612.02602.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Google"
+    ],
+    "affiliation_lines": [
+      "Scalable Multi-Vector Retrieval",
+      "UniversityofMaryland UniversityofMaryland GoogleResearch",
+      "GoogleResearch UniversityofMaryland UniversityofMaryland"
+    ],
+    "relevance_score": 8,
+    "reasoning": "该论文提出了一种专为多向量检索（如 ColBERT）设计的可扩展图索引方法，直接解决了搜索系统中的核心召回效率问题，属于明确的搜索技术应用。",
+    "translation": "ColPiPNN：提升基于分区的图构建以实现可扩展的多向量检索",
+    "summary_zh": "该研究提出 ColPiPNN，一种原生多向量图索引架构，通过分区嵌入聚合与粗粒度过滤机制，解决了多向量模型在构建和查询阶段的高计算成本问题，实现了十亿级令牌规模的高效检索。",
+    "key_points": [
+      "该研究提出 ColPiPNN，一种原生多向量图索引架构，通过分区嵌入聚合与粗粒度过滤机制，解决了多向量模型在构建和查询阶段的高计算成本问题，实现了十亿级令牌规模的高效检索"
+    ]
+  },
+  {
+    "arxiv_id": "2612.02850",
+    "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
+    "authors": [
+      "Yauhen Babakhin",
+      "Jiarui Cai",
+      "Ronay Ak",
+      "Gabriel Moreira",
+      "Vinay Raman",
+      "Oliver Holworthy",
+      "Radek Osmulski",
+      "Bo Liu",
+      "Even Oldridge"
+    ],
+    "summary": "We present Nemotron 3 Embed and Nemotron 3.5 Embed and Rerank, a family of open-weight retrieval models spanning multilingual text retrieval, visual document retrieval, and reranking. The family provides embedding and reranking models at 8B and 1B scales. Nemotron 3 Embed establishes multilingual text representations through backbone adaptation and retrieval training. Nemotron 3.5 Embed extends these models to document images while preserving their text embeddings, allowing existing text indexes to be reused. Retrieval-aware pruning and knowledge distillation produce compact models that retain strong retrieval quality while reducing model size and inference cost. Nemotron 3.5 Rerank complements the embedding models with pointwise relevance scoring over text, image, and the combined modalities. We document the architectures, training data, and training procedures, and evaluate retrieval quality and serving efficiency across the family. The family achieves state-of-the-art results on RTEB, on ViDoRe v3 among single-vector retrieval models, and on the ViDoRe v3.1 reranking evaluation (leaderboard standing as of 11-30-2026). Experiments further show that adding reranking improves retrieval accuracy while reducing agent inference token usage. We release the model weights under licenses permitting commercial use, together with recipes for domain adaptation.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.02850",
+    "pdf_url": "https://arxiv.org/pdf/2612.02850.pdf",
+    "prerank_score": 8,
+    "relevance_score": 8,
+    "reasoning": "该论文提出了直接用于多模态检索和重排序（Rerank）的模型，属于搜索系统的核心环节，但侧重于通用检索基础设施而非特定推荐业务场景。",
+    "translation": "Nemotron 3.5 嵌入与重排序：用于多模态和多语言检索的开放最先进模型",
+    "summary_zh": "提出了一组开放权重的嵌入和重排序模型家族，通过骨干适配、视觉文档扩展及检索感知剪枝技术，实现了高效的多语言文本与多模态文档检索及相关性打分。",
+    "key_points": [
+      "提出了一组开放权重的嵌入和重排序模型家族，通过骨干适配、视觉文档扩展及检索感知剪枝技术，实现了高效的多语言文本与多模态文档检索及相关性打分"
+    ]
+  },
+  {
+    "arxiv_id": "2611.34366",
+    "title": "ConTra: A Training Framework for Effective Contextual Retrieval via Prefix Generation",
+    "authors": [
+      "Jiajun Hou",
+      "Jingbang Chen"
+    ],
+    "summary": "Modern data management systems organize long documents, such as web pages, encyclopedia articles, and technical manuals, to support information retrieval and downstream applications. To make them searchable at scale, systems split each document into chunks and index them as independent records. Chunking separates passages from the document-level context needed to identify and rank them. Contextual encoders pack this context into chunk vectors, leaving it inaccessible to downstream components. LLM-generated prefixes make context readable to both vector search and reranking, but prompting large models for each chunk incurs high indexing costs, and their prefixes often underperform specialized contextual encoders. We introduce ConTra (Context That Travels), a reinforcement learning framework that trains lightweight language models to generate one concise prefix per chunk during index construction. Its reward combines feedback from frozen embedding and reranking models with factual verification and length control. The stored prefix can be reused across retrieval stages. We also introduce RecoBench (Retrieval in Natural and Perturbed Contexts Benchmark), comprising five real-world collections and three controlled conditions with distracting text. Across ConTEB and RecoBench, ConTra-2B outperforms PPLX-4B, Voyage-4, and a prompted 9B baseline using Anthropic's method overall. On ConTEB, it surpasses the best overall scores of the 9B baseline and PPLX-4B by up to 3.15 points while indexing short documents 7.74x and 2.15x as fast as those baselines, respectively. Post-trained only on ConTEB, ConTra-2B achieves the highest overall reranking score among standalone methods on RecoBench and shows lower sensitivity to random and topically similar distractors. Code, datasets, and trained models are available at https://sstan1.github.io/ConTra-Context-That-Travels/",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2611.34366",
+    "pdf_url": "https://arxiv.org/pdf/2611.34366.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "该论文提出利用轻量级 LLM 生成前缀以增强分块文档的上下文检索与重排序效果，直接解决了搜索系统中的核心痛点；虽属纯搜索技术未涉及推荐，但符合搜索核心环节的高优先级标准，且来自中国公司额外加 1 分。",
+    "translation": "ConTra：一种通过前缀生成实现高效上下文检索的训练框架",
+    "summary_zh": "提出 ConTra 框架，利用强化学习训练轻量级语言模型在索引构建时为文档分块生成 concise 前缀，将上下文信息显式化以同时提升向量检索和重排序阶段的性能。",
+    "key_points": [
+      "提出 ConTra 框架，利用强化学习训练轻量级语言模型在索引构建时为文档分块生成 concise 前缀，将上下文信息显式化以同时提升向量检索和重排序阶段的性能"
+    ]
+  },
+  {
+    "arxiv_id": "2602.19001",
+    "title": "Life-Bench: A Benchmark and Knowledge Graph Framework for Multimodal Personalization Beyond Concept Recognition",
+    "authors": [
+      "Xia Hu",
+      "Honglei Zhuang",
+      "Brian Potetz",
+      "Alireza Fathi",
+      "Bo Hu",
+      "Babak Samari",
+      "Howard Zhou"
+    ],
+    "summary": "As large language models increasingly power personal assistants, users expect them to reason over multimodal life histories, from recognizing people to understanding events to aggregating patterns, yet existing benchmarks primarily target concept-level recognition. We introduce Life-Bench, a fully synthetic, human-verified multimodal benchmark of over 11,800 question-answer pairs across 10 tasks, organized by required evidence scope: concept identification, event understanding, and aggregated reasoning. Its photo-centric personal histories show comparable embedding statistics to real user accounts. The interconnected structure of personal data invites graph-based solutions; we propose LifeGraph, a personal knowledge graph framework for structured retrieval with on-demand access to source visual evidence, showing particular promise on event and aggregated tasks. Systematic evaluation of four retrieval paradigms on Life-Bench shows that accuracy degrades sharply with evidence scope, falling below 0.40 on aggregated tasks, and no single paradigm dominates across categories. Performance beyond concept recognition remains modest across evaluated methods, establishing personalization over multimodal histories as an open challenge and Life-Bench as a testbed for future progress. Benchmark and code: https://github.com/google-deepmind/life-bench",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL",
+      "cs.IR"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2602.19001",
+    "pdf_url": "https://arxiv.org/pdf/2602.19001.pdf",
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该论文主要提出多模态个人生活基准测试（Benchmark）和知识图谱框架，属于纯 LLM/多模态基础研究，缺乏明确的电商/社交推荐或搜索业务场景直接应用，且非中国公司成果（实际为 Google DeepMind），故不适用额外加分。",
+    "translation": "Life-Bench：超越概念识别的多模态个性化基准与知识图谱框架",
+    "summary_zh": "提出 Life-Bench 基准及个人知识图谱框架 LifeGraph，旨在评估和提升大模型基于多模态生活历史数据进行事件理解与聚合推理的个性化能力。",
+    "key_points": [
+      "提出 Life-Bench 基准及个人知识图谱框架 LifeGraph，旨在评估和提升大模型基于多模态生活历史数据进行事件理解与聚合推理的个性化能力"
+    ]
+  },
+  {
+    "arxiv_id": "2612.03130",
+    "title": "Jev Digital Twin: Accurate, Cheap Twins of Individuals for Millions, via Theory of Mind Learned from Choices",
+    "authors": [
+      "Wanghao Ye",
+      "Sihan Chen",
+      "Bowei Tian",
+      "Yiting Wang",
+      "Shwai He",
+      "Guoheng Sun",
+      "Ziyi Wang",
+      "Ziyao Wang",
+      "Yexiao He",
+      "Zheyu Shen",
+      "Meng Liu",
+      "Yuning Zhang",
+      "Meng Feng",
+      "Yanhong Qian",
+      "Siyuan Peng",
+      "Yilong Dai",
+      "Zhenle Duan",
+      "Joshua Liu",
+      "Lang Xiong",
+      "Zhaoyi Liu",
+      "Daeun Jung",
+      "Aditya Sarkar",
+      "Parastoo Pilevar",
+      "Xiaochuan Gong",
+      "Yancheng Zhu",
+      "Yingying Fan",
+      "Qiong Wang",
+      "Nikhil Shah",
+      "Florence Xini Doo",
+      "Hanzhang Qin",
+      "Ang Li"
+    ],
+    "summary": "Market and financial researchers, policymakers and platforms need digital twins that know each person, say how sure they are and run affordably for millions. Prompted LLM twins vary too little across people and are often poorly calibrated: on held-out purchases, a released GPT-4.1 twin reaches 85% of human retest agreement, below 86% when ignoring the person. Bayesian observers infer preferences well but need hand-built models and per-person fitting. To make individual choice prediction accurate, calibrated and affordable at scale, we introduce Jev Digital Twin, a 4B model that learns individual theory of mind from choices with one shared adapter. A profile and past choices yield calibrated choice probabilities; new people need a few lines of text, no training. It achieves state-of-the-art individual choice prediction: on 397 held-out people it reaches 92% of human retest agreement and tells people apart better than the Bayesian observer in a preregistered test. In development, it leads all 11 twins, including GPT-4.1, Gemini and 70B Centaur, by 5.7--32.0 normalized accuracy points (all significant) and alone beats ignoring the person. It says how sure it is: in development, its mean probabilities across people miss purchase shares by 1.2 percentage points on average, against 9.5 for the GPT-4.1 twin. And it is cheap: a third of Centaur's GPU time and, at median H100 prices, under a tenth of the GPT-4.1 twin's input-token bill.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.03130",
+    "pdf_url": "https://arxiv.org/pdf/2612.03130.pdf",
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该文主要研究基于选择行为的个人数字孪生（用户建模），虽涉及偏好推断，但核心场景为市场/金融研究而非直接的推荐系统或搜索引擎架构，且偏向纯 LLM 应用评估，故给予中低分；因来自中国公司额外 +1 分已计入。",
+    "translation": "Jev 数字孪生：通过从选择中学习心智理论，构建数百万人的精准低成本个体孪生",
+    "summary_zh": "提出一种共享适配器的大型模型，通过从历史选择中学习心智理论来生成校准的个体选择概率，无需针对新用户进行训练即可实现可扩展的个性化行为预测。",
+    "key_points": [
+      "提出一种共享适配器的大型模型，通过从历史选择中学习心智理论来生成校准的个体选择概率，无需针对新用户进行训练即可实现可扩展的个性化行为预测"
+    ]
+  },
+  {
+    "arxiv_id": "2612.02877",
+    "title": "Certify the decision, not the outcome: Bayesian experimental design on search graphs",
+    "authors": [
+      "Aurelien Pelissier"
+    ],
+    "summary": "An initial action can be optimal without its best continuation being known. Conventional Monte Carlo tree search duplicates shared continuations when unfolding graphs into trees, while naive transposition handling can compromise convergence guarantees. Bayesian optimization typically targets optimal outcomes rather than the commitments that preserve access to them. We introduce Joint Root Certification, a framework for establishing that an initial commitment retains access to an ε-optimal outcome. An exact characterization of decision regret reveals how shared reachability changes which information must be acquired. Combined with correlated uncertainty modeling, this characterization unifies Bayesian experimental design, adaptive graph expansion, and statistical certification, determining what to measure, where to explore, and when to stop. We establish finite-sample guarantees, develop distribution-free validation robust to model misspecification, and prove an exponential separation between decision certification and outcome identification in discovery complexity. Experiments spanning synthetic graphs, protein engineering, agentic workflow optimization, and combinatorial game search demonstrate the broad applicability and efficiency of decision-directed search.",
+    "categories": [
+      "cs.LG",
+      "q-bio.QM"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.02877",
+    "pdf_url": "https://arxiv.org/pdf/2612.02877.pdf",
+    "prerank_score": 8,
+    "relevance_score": 3,
+    "reasoning": "该文主要研究贝叶斯实验设计和通用图搜索决策认证，虽提及搜索图但属于通用算法理论，缺乏针对推荐/搜索系统的具体应用或架构创新，且非纯 LLM 研究故未给最低分。",
+    "translation": "认证决策而非结果：搜索图上的贝叶斯实验设计",
+    "summary_zh": "提出联合根认证框架，通过统一贝叶斯实验设计与自适应图扩展，解决在共享可达性结构中如何高效获取信息以确认初始决策最优性的问题。",
+    "key_points": [
+      "提出联合根认证框架，通过统一贝叶斯实验设计与自适应图扩展，解决在共享可达性结构中如何高效获取信息以确认初始决策最优性的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.02673",
+    "title": "DualBO: Diversity-Aware Candidate Generation and Semantics-Behavior Coupled Bayesian Optimization for Prompt Search",
+    "authors": [
+      "Ruotian Wu",
+      "Ahmad Rashid",
+      "Syed Shariyar Murtaza",
+      "Utkarsh Soni",
+      "Eugene Wen",
+      "Pascal Poupart"
+    ],
+    "summary": "Black-box prompt optimization is limited by both the quality of generated candidates and the reliability of candidate selection. Direct reflection-based rewriting often produces similar local variants, restricting the search space available to the optimizer. Meanwhile, Bayesian optimization (BO) based only on prompt behavior over a small minibatch can exhibit high posterior uncertainty when observations are sparse. We present DualBO, a prompt-search framework that addresses both limitations. First, staged strategy-oriented generation proposes distinct rewriting strategies before instantiating them as prompt candidates, reducing average pairwise F1 from 0.68 to 0.32. Second, a dual-view Gaussian Process surrogate combines task-grounded correctness vectors with semantic prompt embeddings for more stable candidate selection. Experiments over 10 runs on ETHOS, ARC, MMLU-Pro, and HotpotQA show that DualBO consistently outperforms behavior-only and semantic-only BO and is competitive with reflection-based optimizers while using substantially fewer model calls. Code for our work is available at: https://github.com/manulife-ai/dualbo.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.02673",
+    "pdf_url": "https://arxiv.org/pdf/2612.02673.pdf",
+    "prerank_score": 9,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 提示词优化（Prompt Optimization）研究，专注于通用 NLP 任务的性能提升，未涉及推荐系统或搜索引擎的核心业务场景。",
+    "translation": "DualBO：面向提示词搜索的多样性感知候选生成与语义行为耦合贝叶斯优化",
+    "summary_zh": "提出 DualBO 框架，通过分阶段策略生成多样化提示词候选，并利用结合任务正确性与语义嵌入的双视图高斯过程进行更稳定的候选选择。",
+    "key_points": [
+      "提出 DualBO 框架，通过分阶段策略生成多样化提示词候选，并利用结合任务正确性与语义嵌入的双视图高斯过程进行更稳定的候选选择"
+    ]
+  },
+  {
+    "arxiv_id": "2612.02918",
+    "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+    "authors": [
+      "Zhengle Wang",
+      "Hanxu Yan",
+      "Weizheng Wang",
+      "Kyoungmin Kim",
+      "Fuheng Zhao",
+      "Chunwei Liu"
+    ],
+    "summary": "Semantic database systems extend SQL with foundation-model inference over unstructured data, but scaling mixed relational-semantic queries remains bottlenecked by a massive time-scale gap: relational operators run in nanoseconds to microseconds, whereas frontier LLMs take seconds per call at high monetary cost. Existing engines apply over-parameterized generative models to discrete relational predicates (Booleans, Enums, and Scores) and optimize semantic operators in isolation without global quality control. We present UniBays, a scalable semantic database system that couples high-throughput, non-generative decision models with principled pruning and global optimization. Because decision models still lag relational operators and output uncalibrated raw scores, UniBays executes queries in three stages: (1) Yannakakis-inspired relational reduction over the query skeleton to eliminate unqualified tuples before semantic evaluation; (2) a reusable, proposition-based semantic index that derives record-level necessary conditions to screen candidates across queries and data snapshots; and (3) a quality-aware global optimizer over Boolean query lineage that uses online score-bin calibration, batched inference, and selective frontier-LLM escalation to jointly minimize cost and latency under query-level precision and recall targets. Evaluated on SemBench and two new workloads (Shelob-Maintenance and Shelob-Ops built on TPC-DS) against Palimpzest, LOTUS, and SEMA, UniBays achieves the lowest latency on all 21 SemBench queries (56.8x-82.4x faster, 3.2x-7.9x cheaper, and highest mean quality at 0.858). On Shelob--whose multi-join candidate spaces reach over a billion combinations and where baselines hit the 2,000 s timeout on most queries--UniBays completes all 27 query instances in 5.8-209.4 s with F1 scores of 0.77-1.00.",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.02918",
+    "pdf_url": "https://arxiv.org/pdf/2612.02918.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯数据库系统研究，专注于优化包含 LLM 的语义 SQL 查询执行效率，未涉及推荐系统或搜索引擎的核心算法（如召回、排序、用户建模）。",
+    "translation": "先剪枝后全局优化：基于 UniBays 的可扩展语义查询处理",
+    "summary_zh": "提出 UniBays 系统，通过关系型剪枝、语义索引和全局质量感知优化器，解决混合关系 - 语义查询中 LLM 推理成本高与延迟大的问题。",
+    "key_points": [
+      "提出 UniBays 系统，通过关系型剪枝、语义索引和全局质量感知优化器，解决混合关系 - 语义查询中 LLM 推理成本高与延迟大的问题"
+    ]
+  }
+]

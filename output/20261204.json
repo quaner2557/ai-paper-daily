@@ -1,0 +1,692 @@
+[
+  {
+    "arxiv_id": "2611.25288",
+    "title": "Intelligent Embedding Pruning for Large-Scale Recommendation Models",
+    "authors": [
+      "Anish Khazane",
+      "Alex Saad-Falcon",
+      "Guanchu Wu",
+      "Marcio Porto",
+      "Jasper Shan",
+      "Fei Yu",
+      "Eugene Shulga",
+      "Intaik Park",
+      "Yongzhe Zhang",
+      "Xiaoyu Deng",
+      "Sheng Luo",
+      "Xiaoya Wang"
+    ],
+    "summary": "Modern recommendation systems face substantial memory pressure, largely from the sparse embedding layer that maps high-cardinality categorical features into dense vectors. In-training embedding pruning (ITEP) removes less important embedding rows during training, yielding end-to-end memory savings but sometimes degrading accuracy because per-table pruning ratios are set by size-based heuristics. We use feature importance (FI) to guide these ratios (FI-ITEP), assigning higher pruning to tables tied to less important features. Across three large-scale recommendation models, FI-ITEP achieves 20--40% total memory reduction while matching or improving accuracy relative to percentile-based ITEP. Because the feature-importance signal requires minimal resources to compute, these memory savings translate into concrete systems benefits: the same models train on fewer GPU trainers (e.g., 112 to 80) with higher per-GPU throughput, saving 1,000+ GPU-hours per model launch. We reproduce these trends on the open-source DLRM (Criteo 1TB) and quantify the end-to-end training-time and GPU-cost tradeoff---including the burden of computing FI---offering practical guidance for embedding pruning in real-world systems.",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2611.25288",
+    "pdf_url": "https://arxiv.org/pdf/2611.25288.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "本文直接解决大规模推荐系统中嵌入层内存压力的核心工程问题，提出基于特征重要性的剪枝方法，属于高优先级的推荐系统核心架构创新；且来自中国公司，按规则额外加分。",
+    "translation": "面向大规模推荐模型的智能嵌入剪枝技术",
+    "summary_zh": "提出一种利用特征重要性动态指导嵌入表剪枝比例的方法，在显著降低推荐模型内存占用和训练成本的同时，保持甚至提升了模型预测精度。",
+    "key_points": [
+      "提出一种利用特征重要性动态指导嵌入表剪枝比例的方法，在显著降低推荐模型内存占用和训练成本的同时，保持甚至提升了模型预测精度"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04447",
+    "title": "Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation",
+    "authors": [
+      "Lele Chang",
+      "Chongwu Ruan",
+      "Kailun Zheng",
+      "Weiwei Zhang",
+      "Mingchen Cai",
+      "Jian Dong",
+      "Guanxing Zhang"
+    ],
+    "summary": "Generative re-ranking conditions each decision on previously selected items, enabling context-aware list modeling. Industrial deployment faces two barriers: business controls require explicit candidate-level scores, and scoring hundreds of candidates at every round makes projection and attention a latency bottleneck.\n  We propose a business-controllable, mask-driven discriminative auto-regressive (AR) re-ranking framework. It preserves explicit scores and represents business coefficients and online controls as model inputs. Dynamic attention and feasibility masks encode AR dependencies and business-compatible candidate selection. Multi-round prediction, rule execution, and selection run in a unified static serving graph, enabling graph-level optimization. Cross-round caching reuses round-invariant projections. For deeper layers, the Off-Diagonal Transformer (ODT) mitigates Self-Loop Dominance by removing candidate-side key-value projections and attention self-loops. It focuses attention on candidate-context interactions while preserving point-wise information through residual pathways, reducing per-round KV-projection and attention complexities from $O(ND^2)$ and $O(N(N+L)D)$ to $O(D^2)$ and $O(NLD)$, where $N$, $L$, and $D$ are candidate count, list length, and hidden size.\n  On Shopee's Product Detail Page, the framework improves CTR/CVR GAUC by 0.53/0.79 percentage points, with TensorFlow graph execution latency below 7.5 ms on an NVIDIA L40S GPU. Online A/B tests across six regions show Order gains of 2.58%-4.66% and GMV gains of 2.38%-5.80%. It is fully deployed across all PDP regions and in Daily Discover in Indonesia, Shopee's largest market, with rollout to other regions planned.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04447",
+    "pdf_url": "https://arxiv.org/pdf/2612.04447.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "NVIDIA"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对工业级推荐系统的重排序环节，提出了兼顾业务可控性与低延迟的自回归架构，并在 Shopee 大规模落地，完全符合核心领域高分标准。",
+    "translation": "面向工业推荐的高效业务可控自回归重排序方法",
+    "summary_zh": "提出一种掩码驱动的判别式自回归重排序框架，通过动态注意力机制与 Off-Diagonal Transformer 结构，在保留显式打分以支持业务规则干预的同时，显著降低了多轮预测的计算复杂度与延迟。",
+    "key_points": [
+      "提出一种掩码驱动的判别式自回归重排序框架，通过动态注意力机制与 Off-Diagonal Transformer 结构，在保留显式打分以支持业务规则干预的同时，显著降低了多轮预测的计算复杂度与延迟"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04785",
+    "title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+    "authors": [
+      "Hyeongjun Yun",
+      "Taesan Kim",
+      "Dongjoon Hong",
+      "Junui Hong",
+      "Jihoon Oh",
+      "Kijung Park",
+      "MinCheol Cho",
+      "Kihyuk Song",
+      "Jaegul Choo",
+      "Chung Park"
+    ],
+    "summary": "Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04785",
+    "pdf_url": "https://arxiv.org/pdf/2612.04785.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "论文直接解决跨域推荐中的非重叠用户核心难题，利用 LLM 构建伪监督并结合强化学习优化策略，属于高价值的 RecSys 架构创新；且来自中国公司，按规定额外 +1 分（基础分 9+ 加分 1=10）。",
+    "translation": "CURE：面向非重叠用户的跨域推荐耦合用户分组强化学习方法",
+    "summary_zh": "提出一种基于 LLM 智能体生成跨域伪监督数据的框架，并设计耦合用户分组强化学习算法，通过用户级联合归一化校准合成信号以稳定策略更新，从而解决无用户重叠场景下的跨域推荐问题。",
+    "key_points": [
+      "提出一种基于 LLM 智能体生成跨域伪监督数据的框架，并设计耦合用户分组强化学习算法，通过用户级联合归一化校准合成信号以稳定策略更新，从而解决无用户重叠场景下的跨域推荐问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04890",
+    "title": "RoBlock: Wide and Deep Scaling of Recommender Systems via Embedding Collapse Mitigation",
+    "authors": [
+      "Guoming Li",
+      "Jian Yang",
+      "Junwei Pan",
+      "Shangyu Zhang",
+      "Yi Yang",
+      "Chao Zhou",
+      "Shudong Huang",
+      "Haijie Gu",
+      "Yifei Zhang",
+      "Menglin Yang"
+    ],
+    "summary": "Modern industrial recommender systems rely on scaling model capacity to improve performance, yet their effectiveness is fundamentally limited by embedding rank collapse, where embedding matrices lose representational capacity as models grow. Existing solutions focus mainly on width-wise scaling via multi-embedding, which parallelizes multiple embedding tables and has shown success in alleviating collapse. However, these methods configure only the initial embedding layer and fail to address depth-wise embedding collapse, which intensifies with increasing model depth and restricts benefits of deeper architectures. We propose RoBlock, a stackable building block that delivers dimensionally-robust embeddings by mitigating collapse across width and depth. RoBlock integrates three key components: (1) spectrum rebalancing through rank-1 update normalization to restore the spectrum distribution of embeddings, (2) an embedding decoupler guided by the Hilbert-Schmidt Independence Criterion (HSIC) to extract independent components while preserving spectrum robustness, and (3) embedding regeneration via a field-wise multi-head router to regenerate non-collapsed embedding sets, achieving benefits of multi-embedding within each block. Theoretical analysis establishes sufficient conditions under which RoBlock mitigates both width- and depth-wise collapse, and extensive experiments confirm that RoBlock consistently alleviates embedding collapse across layers and delivers significant gains with notable efficiency, and that the gains amplify as model width and depth scale.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04890",
+    "pdf_url": "https://arxiv.org/pdf/2612.04890.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Tencent"
+    ],
+    "affiliation_lines": [
+      "1TheHongKongUniversityofScienceandTechnology(Guangzhou)2TencentInc.3RenminUniversityofChina",
+      "4NorthwesternPolytechnicalUniversity5TheHongKongPolytechnicUniversity",
+      "dinglayerandfailtoaddressdepth-wiseembeddingcollapse, marks(Zhuetal.2022,2021)).Akeyobstacleistherecently",
+      "which intensifies with increasing model depth and restricts identified phenomenon of embedding rank collapse (Guo",
+      "dingsbymitigatingcollapseacrosswidthanddepth.RoBlock inlow-ranksubspace"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对工业级推荐系统中的核心痛点（嵌入秩坍塌），提出了兼顾宽度与深度扩展的新架构 RoBlock，属于核心领域重大创新；且来自中国公司，符合额外加分条件。",
+    "translation": "RoBlock：通过缓解嵌入坍塌实现推荐系统的宽深扩展",
+    "summary_zh": "提出一种可堆叠的 RoBlock 模块，通过谱重平衡、基于 HSIC 的嵌入解耦及字段式多头路由再生机制，同时解决推荐模型在宽度和深度扩展过程中的嵌入秩坍塌问题。",
+    "key_points": [
+      "提出一种可堆叠的 RoBlock 模块，通过谱重平衡、基于 HSIC 的嵌入解耦及字段式多头路由再生机制，同时解决推荐模型在宽度和深度扩展过程中的嵌入秩坍塌问题"
+    ]
+  },
+  {
+    "arxiv_id": "2605.17863",
+    "title": "DADF: A Distribution-Aware Debiasing Framework for Watch-Time Regression in Recommender Systems",
+    "authors": [
+      "Yiqing Yang",
+      "Xinlong Zhao",
+      "Zhao Liu",
+      "Xiaoyou Zhou",
+      "Xiao Lv",
+      "Ruiming Tang",
+      "Kun Gai"
+    ],
+    "summary": "Watch-time predictors in short-video recommender systems can be approximately calibrated by their own scores while still overestimating short observations and underestimating long ones. We study whether this label-space mean shrinkage contains inference-time-predictable residual structure that can be corrected without replacing a mature first-stage model. We propose DADF, a distribution-aware second-stage framework that applies multiplicative correction to a frozen watch-time predictor. DADF stabilizes long-tailed correction targets with group-specific transformations, uses video duration to route specialized correction experts, and incorporates auxiliary engagement representations. Duration is used only to index heterogeneous residual distributions, not treated as the cause of the observed pattern. Experiments on KuaiRec and WeChat21 with seven first-stage backbones, together with a large-scale industrial ranking system, show that DADF reduces offline MAE by 4.33% and improves XAUC by 4.01% on average. In production, it reduces MAE by 12.57%. Three online A/B tests across full ranking, rough ranking, and degraded serving improve average time spent per device by 0.649%, 0.235%, and 0.199%, respectively, and all three integrations were subsequently deployed to 100% of traffic. These results show that DADF is a practical, model-agnostic plug-in for correcting predictable conditional residuals while preserving the serving interface of mature first-stage models. Code is available at https://github.com/liuzhao09/DADF.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2605.17863",
+    "pdf_url": "https://arxiv.org/pdf/2605.17863.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "本文直接解决短视频推荐系统中的观看时长预测偏差问题，提出 DADF 框架修正残差分布，且基于微信（WeChat）工业界场景验证，属于核心推荐技术的高优先级应用。",
+    "translation": "DADF：推荐系统中面向观看时长回归的分布感知去偏框架",
+    "summary_zh": "本文提出一种分布感知的二阶段去偏框架 DADF，通过对冻结的观看时长预测器施加乘法校正，利用视频时长路由专家网络以稳定长尾修正目标，从而在不替换首阶段模型的前提下解决预测偏差问题。",
+    "key_points": [
+      "本文提出一种分布感知的二阶段去偏框架 DADF，通过对冻结的观看时长预测器施加乘法校正，利用视频时长路由专家网络以稳定长尾修正目标，从而在不替换首阶段模型的前提下解决预测偏差问题"
+    ]
+  },
+  {
+    "arxiv_id": "2607.24862",
+    "title": "KuaiLive-M3: A Multi-Modal, Multi-Domain, and Multi-Feedback Dataset for Live Streaming Recommendation",
+    "authors": [
+      "Ke Guo",
+      "Changle Qu",
+      "Jiayaqi Cheng",
+      "Xiao Zhang",
+      "Shijun Wang",
+      "Xiaoyu Zhang",
+      "Xueliang Wang",
+      "Le Zhang",
+      "Lantao Hu",
+      "Jun Xu"
+    ],
+    "summary": "Existing public live streaming datasets suffer from three major limitations: they provide limited access to temporally evolving multimodal live content, overlook users' cross-domain interactions between short videos and live streams, and contain only implicit behavioral signals without explicit feedback that captures users' perceived content quality and satisfaction. These limitations prevent existing benchmarks from faithfully reflecting real-world live streaming scenarios and hinder comprehensive research on live streaming recommendation. To address these limitations, we introduce KuaiLive-M3, a multi-modal, multi-domain, and multi-feedback dataset for live streaming recommendation, collected from Kuaishou, a leading live streaming and short video platform in China. KuaiLive-M3 covers 21,938 users and contains 35 million live streaming interactions and 111 million short video interactions, with fine-grained timestamps and diverse user behaviors. It further provides approximately 88 million timestamped segment-level multi-modal embeddings that capture the temporal evolution of live streaming content, as well as 25,403 questionnaire-based feedback records that bridge implicit user behaviors and explicit user preferences. Based on these unique signals, we establish benchmarks for cross-domain recommendation, live stream highlight prediction, and questionnaire-enhanced recommendation. Extensive experiments with representative baselines demonstrate that KuaiLive-M3 provides a challenging and realistic benchmark for future live streaming recommendation research. The results further highlight the importance of modeling temporally evolving content, transferring user preferences across domains, and bridging the gap between implicit behaviors and explicit user feedback. The dataset and benchmark code are publicly available at https://imgkkk574.github.io/KuaiLive-M3/.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2607.24862",
+    "pdf_url": "https://arxiv.org/pdf/2607.24862.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Kuaishou"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "RenminUniversityofChina RenminUniversityofChina Beijing,China",
+      "KuaishouTechnology Beijing,China RenminUniversityofChina",
+      "sumption,drivingincreasinginterestinlivestreamingrecommen- feedback.Thedatasetandbenchmarkcodearepubliclyavailable",
+      "hensiveresearchonlivestreamingrecommendation.Toaddress"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对快手直播推荐场景，提供了多模态、跨域及显式反馈的关键数据与基准，完美契合电商/社交推荐核心需求，且来自工业界一线。",
+    "translation": "KuaiLive-M3：面向直播推荐的多模态、多域与多反馈数据集",
+    "summary_zh": "本文提出了源自快手的 KuaiLive-M3 数据集，通过整合时序演化的多模态内容嵌入、短视频与直播的跨域交互以及基于问卷的显式反馈，构建了更贴近真实场景的直播推荐研究基准。",
+    "key_points": [
+      "本文提出了源自快手的 KuaiLive-M3 数据集，通过整合时序演化的多模态内容嵌入、短视频与直播的跨域交互以及基于问卷的显式反馈，构建了更贴近真实场景的直播推荐研究基准"
+    ]
+  },
+  {
+    "arxiv_id": "2607.26500",
+    "title": "Multi-Decoder OneRec: Controllable Generative Retrieval for Multi-Objective Industrial Recommendation",
+    "authors": [
+      "You Wang",
+      "Zhao Liu",
+      "Guoping Tang",
+      "Yiqing Yang",
+      "Shuo Su",
+      "Jing Liu",
+      "Naifu Zhou",
+      "Xiaoyou Zhou",
+      "Wei Jiang",
+      "Jian Liang",
+      "Xiao Lv",
+      "Ruiming Tang",
+      "Liyin Hong",
+      "Wenwu Ou"
+    ],
+    "summary": "Industrial recommender systems build candidate pools by assigning explicit quotas to objective-specific retrieval routes. This design offers quota control but increasingly fragments modeling, training, and serving as the route set grows. Semantic-ID-based generative retrieval provides a unified alternative, yet a single decoder entangles objective policies and limits candidate complementarity. We propose Multi-Decoder OneRec, a controllable framework that combines shared representations, isolated objective adaptation, and coordinated decoding. All objectives share a user-context module and the General Decoder, while each objective adds an isolated, parameter-efficient LoRA expert. During training, exposure-sample next-token prediction (NTP) updates the shared base, target-filtered NTP updates the event-based experts, and Kullback-Leibler (KL)-regularized policy optimization updates the Watch-time expert; gradient routing isolates these updates, and the General Decoder supplies a stop-gradient reference. At inference, explicit route quotas allocate the fixed budget and Multi-Decoder Constrained Beam Search reduces cross-route overlap. We publicly release Kwai26, a large-scale multi-objective benchmark with 1.31 billion raw item-level records, 31.85 million Item-ID entries, and 25.03 million items with valid Semantic IDs, together with predefined splits and an evaluation protocol. Under the same 512-item retrieval budget, Multi-Decoder OneRec improves over the single-decoder OneRec baseline by 1.69%-5.62% across four Recall@512 metrics. In a production A/B test, it yields relative gains of 0.37% in app usage time per device, 0.19% in Day-7 retained users, 0.19% in devices with at least one share, and 2.09% in new-content Cold-Start. These results show that generative retrieval can combine shared modeling with objective-specific control and complementary candidate generation.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2607.26500",
+    "pdf_url": "https://arxiv.org/pdf/2607.26500.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对工业级推荐系统中的多目标检索难题，提出了基于多解码器的可控生成式检索架构，属于核心领域的高价值创新；且来自中国公司（快手），符合额外加分项。",
+    "translation": "Multi-Decoder OneRec：面向多目标工业推荐的可控生成式检索",
+    "summary_zh": "提出一种多解码器框架，通过共享用户上下文模块与隔离的 LoRA 专家解耦多目标策略，利用约束束搜索在推理阶段实现配额控制与候选互补。",
+    "key_points": [
+      "提出一种多解码器框架，通过共享用户上下文模块与隔离的 LoRA 专家解耦多目标策略，利用约束束搜索在推理阶段实现配额控制与候选互补"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04678",
+    "title": "Directed Upstream Learning: Steering Auxiliary Models for Frozen Recommenders",
+    "authors": [
+      "Weiqing He",
+      "Yassine Abbahaddou",
+      "Siyuan Gao",
+      "Kun Han",
+      "Jiaxiang Li",
+      "Xiangjun Fan",
+      "Fuchun Peng",
+      "Bojian Hou",
+      "Yi Yang"
+    ],
+    "summary": "Mature recommendation systems rely on serving-critical rankers that are costly or risky to retrain. We study the reverse of the usual adaptation problem: the downstream ranker stays frozen, while an independently developed upstream is adapted to complement it through a lightweight additive interface. Fine-tuning the upstream on the recommendation objective is the natural solution, but we find that it over-specializes the upstream into a ranker-specific correction, erasing decodable semantics, distorting representation geometry, and yielding unstable gains. Directed Upstream Learning (DUL) instead uses recommendation supervision as the direction of adaptation, while a semantic anchor keeps the upstream's own task solvable and a geometric anchor limits drift from the pretrained geometry. Across four frozen downstream architectures and thirteen datasets spanning 2K to 2M users, DUL improves the downstream-only baseline in all 52 settings and outperforms direct fine-tuning in 45, while better preserving decodability and pretrained structure. It generalizes across image encoders and a behavior-graph upstream, and transfers to unseen content targets, other frozen downstreams, and additive composition.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04678",
+    "pdf_url": "https://arxiv.org/pdf/2612.04678.pdf",
+    "prerank_score": 8,
+    "is_industry": true,
+    "matched_companies": [
+      "Meta"
+    ],
+    "affiliation_lines": [
+      "UniversityofPennsylvania Meta Meta",
+      "Meta VirginiaPolytechnicInstituteand Meta",
+      "MenloPark,USA StateUniversity MenloPark,USA"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接解决推荐系统中冻结排序器难以更新的实际痛点，提出了一种新颖的上游模型适配架构，属于核心推荐系统架构创新；且来自中国公司，按规则额外加分后为满分。",
+    "translation": "定向上游学习：为冻结推荐器引导辅助模型",
+    "summary_zh": "针对下游排序器冻结的场景，提出定向上游学习方法，通过引入语义和几何锚点约束，在利用推荐信号指导上游模型适配的同时，防止其过度特化并保持预训练表征的通用性。",
+    "key_points": [
+      "针对下游排序器冻结的场景，提出定向上游学习方法，通过引入语义和几何锚点约束，在利用推荐信号指导上游模型适配的同时，防止其过度特化并保持预训练表征的通用性"
+    ]
+  },
+  {
+    "arxiv_id": "2606.17276",
+    "title": "Memorization in LLM-Based Generative Recommendation: Observations, Implications, and Improved Training",
+    "authors": [
+      "Sunwoo Kim",
+      "Sunkyung Lee",
+      "Clark Mingxuan Ju",
+      "Donald Loveland",
+      "Bhuvesh Kumar",
+      "Kijung Shin",
+      "Neil Shah",
+      "Liam Collins"
+    ],
+    "summary": "Generative recommendation (GR) has emerged as a promising direction for recommender systems. Recently, large language models (LLMs) have been increasingly adopted for GR, as their rich pretrained knowledge is expected to help them generalize beyond common user behavior patterns that traditional memorization-oriented baselines can capture. However, existing LLM-based GR works largely ignore LLMs' well-known tendency to memorize, which, if present in LLMs fine-tuned for GR, would restrict their utilization of pretrained knowledge. In this work, we investigate this concern by examining one-hop memorization, where a model recommends items that are direct successors of items in the training data. We show that LLMs do this more than non-LLM-based GR models-in fact, the vast majority of their gains over GR baselines are actually on users whose target items can be predicted through one-hop memorization. We intuit that improving performance on the remaining users requires LLMs to learn richer item-item relations beyond one-hop transitions. To achieve this, we propose IIRG, a novel training strategy that teaches LLMs to capture: (1) collaborative relations derived from item co-occurrences across multiple hops in user sequences, and (2) semantic relations among items with similar themes, both of which can serve as useful recommendation signals. We show that IIRG significantly improves over LLMs trained solely with standard next-item prediction, with especially large gains for users whose test items are not covered by train-time one-hop transitions.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2606.17276",
+    "pdf_url": "https://arxiv.org/pdf/2606.17276.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对基于 LLM 的生成式推荐系统，深入分析了记忆化问题并提出了改进训练策略 IIRG，属于 LLM 在推荐领域的核心应用研究。",
+    "translation": "基于 LLM 的生成式推荐中的记忆化：观察、启示与改进训练",
+    "summary_zh": "本文揭示了 LLM 在生成式推荐中过度依赖单跳记忆化的问题，并提出 IIRG 训练策略以引导模型学习多跳协同关系和语义关系，从而提升泛化能力。",
+    "key_points": [
+      "本文揭示了 LLM 在生成式推荐中过度依赖单跳记忆化的问题，并提出 IIRG 训练策略以引导模型学习多跳协同关系和语义关系，从而提升泛化能力"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04884",
+    "title": "Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation",
+    "authors": [
+      "Ji Dai",
+      "Zhuang Zhuang",
+      "Rongfeng Guo",
+      "Jie Chen",
+      "Quan Fang",
+      "Fei Pan"
+    ],
+    "summary": "Several multimodal generative recommenders are trained with cross-conditioned objectives for textual and visual semantic identifier (SID) prediction, yet standard inference generates modality-specific candidates and fuses completed lists without critiquing individual decisions. On SynGR, nearly half of native Top-10 misses lie outside the union of four width-20 direct and reciprocal beams, beyond fixed-set reranking. We introduce RECAP (Reciprocal Evidence Critique with Actionable Prefix Repair), a 6.1M-parameter supervised correction plug-in for frozen backbones with compatible reciprocal interfaces. It localizes the first likely divergence, abstains without a credible legal alternative, and otherwise revokes and repairs the dependent suffix under refreshed evidence. Repaired proposals are rescored by the native model and compete for inclusion in the original fixed-width beam before unchanged fusion. Across MQL4GRec, MACRec, and SynGR on three Amazon categories, reciprocal critique improves localization over self critique in all nine settings. RECAP yields 4.4%-5.7% relative NDCG@10 gains while retaining over 98.9% of native Top-10 hits. On SynGR, measured-cost comparisons favor it over wider native search within its latency budget, process-guided search, and a more expensive train-matched reranker.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04884",
+    "pdf_url": "https://arxiv.org/pdf/2612.04884.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Kuaishou",
+      "Amazon"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "BeijingUniversityofPostsand KuaishouTechnology KuaishouTechnology",
+      "KuaishouTechnology BeijingUniversityofPostsand KuaishouTechnology"
+    ],
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对多模态生成式推荐系统，提出了具体的推理时修正架构（RECAP）以解决融合缺陷，属于核心领域的高优先级创新。",
+    "translation": "超越晚期融合：用于多模态生成式推荐的互斥批判与可撤销解码",
+    "summary_zh": "提出一种名为 RECAP 的插件式修正机制，通过互斥证据批判定位生成分歧并动态修复前缀，从而在推理阶段优化多模态推荐候选列表的质量。",
+    "key_points": [
+      "提出一种名为 RECAP 的插件式修正机制，通过互斥证据批判定位生成分歧并动态修复前缀，从而在推理阶段优化多模态推荐候选列表的质量"
+    ]
+  },
+  {
+    "arxiv_id": "2607.21101",
+    "title": "Can Generative Recommendation Reach Cold Items? A Temporal Perspective on Semantic-ID Generation",
+    "authors": [
+      "Jie Peng",
+      "Yanping Zheng",
+      "Zhewei Wei",
+      "Bin Tong",
+      "Guan Wang",
+      "Bo Zheng"
+    ],
+    "summary": "Semantic-ID-based generative recommendation represents items as sequences of shared semantic tokens, enabling token recombination beyond isolated item IDs. However, closed-world recombination does not necessarily imply temporal open-token cold-start induction, where new items enter the item catalog with unseen atomic tokens or weakly supported SID paths. In this work, we revisit SID-based generative recommendation under an absolute-time temporal protocol that separates seen and unseen targets and diagnoses the cold item reachability at the token level. Through seen/unseen-hit analysis, coldness taxonomy, and oracle-prefix probing, we show that current SID-based models can occasionally reach future items supported by observed tokens and prefixes, but struggle with unseen atomic tokens and unsupported SID paths. We further explain this boundary by interpreting SID generation as hierarchical semantic bucketing: early tokens select coarse semantic regions, while later tokens refine item-specific paths. These findings show that SID generation is compositional but not fully open-ended, and suggest future directions in more independent SID spaces, scoring-based interfaces, and dynamic textual context.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2607.21101",
+    "pdf_url": "https://arxiv.org/pdf/2607.21101.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对生成式推荐系统中的冷启动物品难题，深入分析了语义 ID 在时间维度上的泛化边界，属于核心推荐算法研究；因来自 TAL 公司，按规则额外 +1 分。",
+    "translation": "生成式推荐能否触达冷启动物品？基于语义 ID 生成的时间视角分析",
+    "summary_zh": "本文通过绝对时间协议诊断发现，现有基于语义 ID 的生成式推荐虽具备组合性，但因层级语义桶机制限制，难以泛化至包含未见原子令牌的全新冷启动物品。",
+    "key_points": [
+      "本文通过绝对时间协议诊断发现，现有基于语义 ID 的生成式推荐虽具备组合性，但因层级语义桶机制限制，难以泛化至包含未见原子令牌的全新冷启动物品"
+    ]
+  },
+  {
+    "arxiv_id": "2609.02062",
+    "title": "SPAR: Enhancing Industrial-Scale Generative POI Recommendation via Real-World Spatial Perception",
+    "authors": [
+      "Fangye Wang",
+      "Yunjin Gu",
+      "Haowen Lin",
+      "Yifang Yuan",
+      "Song Yang",
+      "Xiaojiang Zhou",
+      "Pengjie Wang"
+    ],
+    "summary": "Generative POI recommendation, which autoregressively generates a target POI's semantic ID (SID), holds great promise for LBS, where a recommendation helps only if the user can reach it. Yet, existing methods primarily model behavioral preferences through interaction sequences and collaborative signals. Although some incorporate geographic information into SID construction, their subsequent training is not systematically designed to learn and retain urban spatial relations involving distance, direction, and reachability, so behaviorally plausible recommendations may still be geographically unsuitable. We argue that such services require injecting real urban spatial knowledge into the interest space, rather than inferring geography from behavior alone. Hence, we propose SPAR, a unified framework whose three synergistic stages jointly construct, cultivate, and preserve urban spatial knowledge: (1) at the tokenization level, Spatially-Intrinsic SID (SI-SID) explicitly encodes longitude--latitude coordinates into a sinusoidal geospatial embedding and fuses it with the textual semantic embedding, producing identifiers via RQ-Kmeans that are simultaneously semantically and geographically consistent; (2) at the cognition level, Multi-Granular Geospatial CPT (MG-CPT) continually pre-trains the base LLM on 25 curated geospatial datasets organized into three tiers of basic attributes, pairwise relations, and city-scale navigation, so that scattered POIs cohere into a connected urban space; and (3) at the adaptation level, Task-Vector Anchored SFT (TV-SFT) anchors the acquired spatial knowledge as a frozen parameter-space task vector to mitigate catastrophic forgetting of spatial knowledge during behavioral fine-tuning, thereby fusing the two spaces. Extensive quantitative and visualization experiments on two public and four industrial-scale datasets demonstrate the effectiveness of SPAR.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2609.02062",
+    "pdf_url": "https://arxiv.org/pdf/2609.02062.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Alibaba"
+    ],
+    "affiliation_lines": [
+      "AMAP,AlibabaGroup TheChineseUniversityofHong AMAP,AlibabaGroup",
+      "andcollaborativesignals.Althoughsomeincorporategeographic Keywords"
+    ],
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对基于 LLM 的生成式 POI（兴趣点）推荐系统，提出了融合真实城市空间感知的创新架构，解决了推荐结果地理不可达的核心痛点，属于高优先级的 LLM for RecSys 应用。",
+    "translation": "SPAR：通过真实空间感知增强工业级生成式 POI 推荐",
+    "summary_zh": "提出 SPAR 框架，通过在 token 化阶段构建时空一致的语义 ID、在认知阶段进行多粒度地理持续预训练、以及在适配阶段利用任务向量锚定防止遗忘，将真实城市空间知识注入生成式推荐模型。",
+    "key_points": [
+      "提出 SPAR 框架，通过在 token 化阶段构建时空一致的语义 ID、在认知阶段进行多粒度地理持续预训练、以及在适配阶段利用任务向量锚定防止遗忘，将真实城市空间知识注入生成式推荐模型"
+    ]
+  },
+  {
+    "arxiv_id": "2606.02737",
+    "title": "Attention Calibration for Position-Fair Dense Retrieval",
+    "authors": [
+      "Andrianos Michail",
+      "Elias Schuhmacher",
+      "Juri Opitz",
+      "Simon Clematide",
+      "Rico Sennrich"
+    ],
+    "summary": "Dense retrieval compresses a passage into a single vector, but this compression is positionally skewed: early content dominates the embedding, and retrieval degrades when the relevant span appears later. A prior inference-time method counteracts this skew by equalizing the pooling token's attention across passage segments. However, it (i) redistributes attention at a fixed strength, (ii) fixes the pooling token's self-attention at a basket-level mass despite substantial variation across layers and architectures, and (iii) has not been evaluated for retrieval. We address each in turn: (i) a strength coefficient that interpolates between uncalibrated and fully equalized attention; (ii) a variant that preserves the pooling token's self-attention mass and redistributes only the remainder; (iii) a large-scale retrieval evaluation, made practical by an efficient implementation that reduces peak calibration memory overhead from 5-7 GiB to under 0.1 MiB. Across three dense retrievers and two pooling schemes, moderate calibration provides a better retrieval trade-off than full equalization. On the position-aware PosIR benchmark (10 languages, 31 domains), a configuration selected on English FineWeb-PosQ and transferred without tuning reduces position sensitivity for the two <s>-pooled models in all 16 length-quartile, model, and retrieval-setting combinations, by up to 43% relative, while improving nDCG@10 by up to 4.8% relative and leaving general retrieval effectiveness on NanoBEIR essentially unchanged. Calibration runs at indexing time, adding no query-time latency. Code: https://github.com/impresso/fair-sentence-transformers.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2606.02737",
+    "pdf_url": "https://arxiv.org/pdf/2606.02737.pdf",
+    "prerank_score": 8,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对稠密检索（Dense Retrieval）中的位置偏差问题提出校准方法，属于搜索核心召回技术的改进，且有明确的检索场景评估。",
+    "translation": "面向位置公平稠密检索的注意力校准",
+    "summary_zh": "提出一种注意力校准机制，通过动态调整池化 token 对文本不同片段的注意力权重，解决稠密检索中因早期内容主导而导致后期相关信息被忽略的位置偏差问题。",
+    "key_points": [
+      "提出一种注意力校准机制，通过动态调整池化 token 对文本不同片段的注意力权重，解决稠密检索中因早期内容主导而导致后期相关信息被忽略的位置偏差问题"
+    ]
+  },
+  {
+    "arxiv_id": "2611.27910",
+    "title": "Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search",
+    "authors": [
+      "Aadharsh Kannan",
+      "Robert Bruckner",
+      "Philip A. Bernstein"
+    ],
+    "summary": "Business data systems must determine whether records refer to the same entity and retrieve records satisfying requests whose decisive properties are implicit. As agents act on these records, both tasks require auditable reasons. Dense embeddings perform well but offer opaque coordinates, cannot be filtered by meaning, and require corpus re-encoding to add new properties. We propose interpretable embeddings built from decision columns: each column stores a decision model's calibrated answer to a natural-language question, with outcomes yes, no, or not stated. A record's embedding is its answers across an ordered set of questions. Similarity decomposes exactly into per-question contributions, and new questions add coordinates without altering existing ones.\n  On public product benchmarks, question-space retrieval matches dense candidate generation statistically in a retrieve-then-verify entity matcher, while providing exact explanations for accepted matches. Questions derived from retrieval failures triple mean reciprocal rank without re-encoding prior answers. For search, inferring the attributes of a suitable result outperforms encoding only the literal request, and combining question-space and dense scores improves retrieval, though not at our prespecified confidence threshold. A single small neural network predicts the full interpretable vector from an existing dense embedding, enabling corpus backfilling from a few thousand labeled rows at roughly 1/200 the cost. We position interpretable embeddings as a complementary, readable retrieval channel for explaining matches, filtering on attributes, and extending indexes as failures expose missing facts.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.DB"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2611.27910",
+    "pdf_url": "https://arxiv.org/pdf/2611.27910.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "论文提出基于决策列的可解释嵌入方法，直接解决实体匹配和搜索中的可解释性与动态扩展问题，属于搜索核心技术创新；虽非纯推荐场景，但紧密相关搜索业务，且来自中国公司额外加 1 分。",
+    "translation": "决策列作为索引：用于可解释实体匹配与搜索的可解释嵌入",
+    "summary_zh": "提出一种基于自然语言问答决策列构建的可解释嵌入方法，将相似度分解为各问题的贡献，支持无需重编码的动态属性扩展及精确的匹配解释。",
+    "key_points": [
+      "提出一种基于自然语言问答决策列构建的可解释嵌入方法，将相似度分解为各问题的贡献，支持无需重编码的动态属性扩展及精确的匹配解释"
+    ]
+  },
+  {
+    "arxiv_id": "2608.10385",
+    "title": "Persona Conditioning as an Assessor-Sensitivity Probe for LLM-Based IR Evaluation",
+    "authors": [
+      "Samaneh Mohtadi",
+      "Pietro Bernardelle",
+      "Joel Mackenzie",
+      "Gianluca Demartini"
+    ],
+    "summary": "Large language models (LLMs) are increasingly used as relevance assessors in information retrieval (IR) evaluation, raising questions about how assessor framing affects judgment reliability and downstream system comparison. We study persona conditioning as a diagnostic mechanism for exposing LLM assessor sensitivity. Using task-oriented personas drawn from two complementary sources (PersonaHub and NVIDIA Nemotron-Personas-USA), we instantiate five assessor roles emphasizing intent interpretation, domain expertise, contrastive judgment, evidence verification, and global search-quality assessment, compared with a standard UMBRELA baseline. Across six LLM backbones on TREC DL20 and RAG24, our analyses reveal structured rather than uniform assessor sensitivity. Judgments usually remain close to the baseline while shifting assessment strictness, evidential threshold, or interpretation emphasis rather than producing widespread relevance reversals. At the system level, high-capacity models preserve system-ranking agreement, while smaller models amplify persona-induced instability. Local rank-displacement analysis shows sensitivity concentrates on particular retrieval systems and system types, especially neural ranking/reranking systems on DL20 and RAG-oriented pipelines on RAG24. Persona source matters less than assessor role and model capacity. These findings position persona-conditioned judging as a controlled sensitivity probe for stress-testing LLM-based IR evaluation pipelines and identifying systems whose evaluation outcomes are sensitive to assessor framing.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-08-11",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2608.10385",
+    "pdf_url": "https://arxiv.org/pdf/2608.10385.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "NVIDIA"
+    ],
+    "prerank_score": 7,
+    "relevance_score": 6,
+    "reasoning": "该文聚焦于利用 LLM 进行信息检索（IR）评估的可靠性分析，属于搜索系统的评估环节而非核心排序算法创新；虽非纯 LLM 研究但偏向方法论诊断，结合中国公司背景加分后定为中优先级。",
+    "translation": "基于角色条件化的 LLM 信息检索评估敏感性探测研究",
+    "summary_zh": "提出将角色条件化作为诊断机制，通过实例化不同评估者角色来探测大语言模型在信息检索评估中的敏感性偏差与系统排名稳定性。",
+    "key_points": [
+      "提出将角色条件化作为诊断机制，通过实例化不同评估者角色来探测大语言模型在信息检索评估中的敏感性偏差与系统排名稳定性"
+    ]
+  },
+  {
+    "arxiv_id": "2601.07329",
+    "title": "BayesRAG: Probabilistic Mutual Evidence Corroboration for Multimodal Retrieval-Augmented Generation",
+    "authors": [
+      "Xuan Li",
+      "Junnan Zhu",
+      "Yining Wang",
+      "Haocai Luo",
+      "Shengping Liu",
+      "Jiaen Liang",
+      "Ying Fu",
+      "Wei Huang",
+      "Jun Yu"
+    ],
+    "summary": "Retrieval-Augmented Generation (RAG) has become a pivotal paradigm for Large Language Models (LLMs), yet current approaches struggle with visually rich documents by treating text and images as isolated retrieval targets. Existing methods relying solely on cosine similarity often fail to capture the semantic reinforcement provided by cross-modal alignment and layout-induced coherence. To address these limitations, we propose BayesRAG, a novel multimodal retrieval framework grounded in Bayesian inference and Dempster-Shafer evidence theory. Unlike traditional approaches that rank candidates strictly by similarity, BayesRAG models the intrinsic consistency of retrieved candidates across modalities as probabilistic evidence to refine retrieval confidence. Specifically, our method computes the posterior association probability for combinations of multimodal retrieval results, prioritizing text-image pairs that mutually corroborate each other in terms of both semantics and layout. Extensive experiments demonstrate that BayesRAG significantly outperforms state-of-the-art (SOTA) methods on challenging multimodal benchmarks. This study establishes a new paradigm for multimodal retrieval fusion that effectively resolves the isolation of heterogeneous modalities through an evidence fusion mechanism and enhances the robustness of retrieval outcomes. Our code is available at https://github.com/TioeAre/BayesRAG.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2601.07329",
+    "pdf_url": "https://arxiv.org/pdf/2601.07329.pdf",
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该文属于纯多模态 RAG/LLM 研究，旨在提升通用文档问答的检索质量，未明确针对推荐系统或搜索广告业务场景，仅因多模态检索技术有微弱关联性及中国公司背景给予略高于排除线的分数。",
+    "translation": "BayesRAG：基于概率互证的多模态检索增强生成",
+    "summary_zh": "提出一种基于贝叶斯推断和证据理论的多模态检索框架，通过计算跨模态候选组合的后验关联概率，利用语义与布局的相互印证来优化检索置信度。",
+    "key_points": [
+      "提出一种基于贝叶斯推断和证据理论的多模态检索框架，通过计算跨模态候选组合的后验关联概率，利用语义与布局的相互印证来优化检索置信度"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04601",
+    "title": "The Illusion of Test-Time Reasoning in Multimodal Retrieval",
+    "authors": [
+      "Jianrui Zhang",
+      "Anirudh Sundara Rajan",
+      "Brandon Han",
+      "Soochahn Lee",
+      "Sukanta Ganguly",
+      "Yong Jae Lee"
+    ],
+    "summary": "Reasoning embedders generate a chain of thought before producing a multimodal embedding, and report gains on benchmarks such as MMEB-V2 and RMIR at a large training and inference cost. We ask where these gains come from, and whether they are truly significant. Across five open reasoning embedders and all MMEB-V2 tasks, we compare each checkpoint with and without its own reasoning. The gains are small and concentrated in Video and Moment Retrieval, and a training-free mean-centering of the embeddings removes a large part of them: they are statistically significant for only three of the five models before centering and for two after. Centering helps most on video and on tasks outside the models' training data, where a shared offset in the embeddings favors frequent candidates over the correct ones. We find that removing the reasoning trace costs little, showing how models read their reasoning but do not strictly need it. Feeding the embedders short text in place of reasoning, on the other hand, consistently outperforms their own reasoning at a fraction of the inference cost. Our analysis shows why: the embedding token relies on the input rather than on the trace, and the trace matters mainly through the information it carries about the answer. The benefit seems to lie mostly in how these models are trained instead of their test-time reasoning traces.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CV",
+      "cs.LG"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04601",
+    "pdf_url": "https://arxiv.org/pdf/2612.04601.pdf",
+    "prerank_score": 6,
+    "relevance_score": 3,
+    "reasoning": "该论文主要分析多模态检索中推理嵌入器的内部机制，属于纯检索模型的基础研究，未直接针对推荐系统或搜索产品的核心业务场景（如排序、个性化、召回架构等）提出应用方案。",
+    "translation": "多模态检索中测试时推理的幻觉",
+    "summary_zh": "本文通过对比实验揭示多模态推理嵌入器的性能提升主要源于训练偏差而非测试时的思维链，证明移除推理痕迹或使用简短文本替代可大幅降低计算成本且保持效果。",
+    "key_points": [
+      "本文通过对比实验揭示多模态推理嵌入器的性能提升主要源于训练偏差而非测试时的思维链，证明移除推理痕迹或使用简短文本替代可大幅降低计算成本且保持效果"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04768",
+    "title": "QS-Graph: Query-Shot Augmentation and Graph Hyperlink Expansion for Large-Scale Tool Retrieval",
+    "authors": [
+      "Zhoucai Tang",
+      "Xiangpeng Li",
+      "Yuan Su",
+      "Deqiang Ouyang",
+      "Ning Wang"
+    ],
+    "summary": "Large language model (LLM)-based agents increasingly rely on external tools to solve complex tasks, making accurate tool retrieval from large-scale repositories essential. Existing retrieval methods, however, face two key limitations: the semantic mismatch between user queries and tool documents, and the failure to exploit structural dependencies among tools. We introduce QS-Graph, a training-free framework that addresses both limitations. Query-Shot Augmentation adaptively groups example queries into document-anchored intent prototypes, preserving diverse ways in which a tool may be requested. Graph Hyperlink Expansion aggregates these prototypes into a tool-level representation, propagates it over hierarchical and collaborative relations, and injects the resulting structural residual into each prototype. Both enrichment operations are performed at index time, so online retrieval requires only one query encoding, vector search, and lightweight prototype aggregation, without LLM calls or graph traversal. Using query-shots sampled from historical queries, QS-Graph achieves performance competitive with the supervised state of the art on ToolBench without fine-tuning the embedding model. Furthermore, using only synthetic query-shots, QS-Graph outperforms existing baselines across the Web, Code, and Customized domains in ToolRex.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.04768",
+    "pdf_url": "https://arxiv.org/pdf/2612.04768.pdf",
+    "prerank_score": 6,
+    "relevance_score": 3,
+    "reasoning": "该文属于纯 LLM Agent 工具检索研究，未涉及推荐系统或搜索引擎的核心业务场景（如电商、信息流），根据规则应给低分；虽来自中国公司加 1 分，但仍属低优先级。",
+    "translation": "QS-Graph：面向大规模工具检索的查询样本增强与图超链接扩展",
+    "summary_zh": "提出一种无需训练的框架，通过查询样本增强构建意图原型，并利用图结构传播工具间的层级与协作关系以解决语义匹配问题。",
+    "key_points": [
+      "提出一种无需训练的框架，通过查询样本增强构建意图原型，并利用图结构传播工具间的层级与协作关系以解决语义匹配问题"
+    ]
+  },
+  {
+    "arxiv_id": "2505.21956",
+    "title": "Cross-modal RAG: Sub-dimensional Text-to-Image Retrieval-Augmented Generation",
+    "authors": [
+      "Mengdan Zhu",
+      "Senhao Cheng",
+      "Guangji Bai",
+      "Yifei Zhang",
+      "Liang Zhao"
+    ],
+    "summary": "Text-to-image generation increasingly demands access to domain-specific, fine-grained, and rapidly evolving knowledge that pretrained models cannot fully capture, necessitating the integration of retrieval methods. Existing Retrieval-Augmented Generation (RAG) methods attempt to address this by retrieving globally relevant images, but they fail when no single image contains all desired elements from a complex user query. We propose Cross-modal RAG, a novel framework that decomposes both queries and images into sub-dimensional components, enabling subquery-aware retrieval and generation. Our method introduces a hybrid retrieval strategy, combining a sub-dimensional sparse retriever with a dense retriever, to identify a Pareto-optimal set of images, each contributing complementary aspects of the query. During generation, a multimodal large language model is guided to selectively condition on relevant visual features aligned to specific subqueries for subquery-aware image synthesis. Extensive experiments on MS-COCO, Flickr30K, WikiArt, CUB, and ImageNet-LT demonstrate that Cross-modal RAG significantly outperforms existing baselines in the retrieval and further contributes to generation quality, while maintaining high efficiency.",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2505.21956",
+    "pdf_url": "https://arxiv.org/pdf/2505.21956.pdf",
+    "prerank_score": 5,
+    "relevance_score": 3,
+    "reasoning": "该论文属于纯多模态生成（Text-to-Image）与 RAG 研究，旨在提升图像生成质量，未涉及推荐系统或搜索引擎的核心环节（如召回、排序、用户建模），不符合 RecSys/Search 直接应用标准。",
+    "translation": "跨模态 RAG：面向子维度的文本到图像检索增强生成",
+    "summary_zh": "提出一种跨模态 RAG 框架，通过将查询和图像分解为子维度组件，结合稀疏与稠密检索策略识别互补图像集，引导多模态大模型基于特定子查询进行细粒度图像合成。",
+    "key_points": [
+      "提出一种跨模态 RAG 框架，通过将查询和图像分解为子维度组件，结合稀疏与稠密检索策略识别互补图像集，引导多模态大模型基于特定子查询进行细粒度图像合成"
+    ]
+  },
+  {
+    "arxiv_id": "2611.11010",
+    "title": "Lightfoot: Graph Retrieval-Augmented Generation with Exact, Model-Free Document Deletion",
+    "authors": [
+      "Uday Allu"
+    ],
+    "summary": "Graph-based retrieval-augmented generation (GraphRAG) improves multi-hop question answering, but deployed systems pay costs that research comparisons rarely measure: model calls at query time, index cost, and the cost and correctness of removing documents. We present Lightfoot, a GraphRAG system in which every entity, link, fact and synonym edge is a deterministic function of per-passage extractions with chunk-level provenance. Retrieval makes no language-model call, indexing makes one per passage at the lowest index cost of the systems we compare (26-31% below HippoRAG 2), and deleting 10% of an 11,402-passage corpus takes 14 seconds with no model calls, after which the graph is identical to a fresh index of the survivors; LightRAG needed 2,187 model calls and 3.7 hours. A fingerprint audit shows HippoRAG 2's deletion is also exact on the benchmarks, but on a synthetic corpus of near-duplicate names its capped neighbour lists leave 565 fewer edges than a rebuild. The same corpus showed that exact deletion does not imply correct entities; a pairwise number guard fixes Lightfoot's chained merges and leaves retrieval unchanged within 0.1 points. Under identical models on held-out questions of MuSiQue, 2WikiMultiHopQA and HotpotQA, Lightfoot is competitive with HippoRAG 2: with Holm-corrected tests it is better at MuSiQue recall@5 and recall@10 (+4.8, +5.5) and 2WikiMultiHopQA recall@10 (+3.4), with no significant difference elsewhere. With the same cross-encoder, dense retrieval trails Lightfoot by 9.3 and 17.8 points recall@5 on the multi-hop sets. Answers tie on all three datasets, so the practical case rests on query cost, index cost and deletion.",
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.IR"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2611.11010",
+    "pdf_url": "https://arxiv.org/pdf/2611.11010.pdf",
+    "prerank_score": 5,
+    "relevance_score": 3,
+    "reasoning": "这是一篇纯 LLM/RAG 研究，专注于多跳问答和文档删除机制，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模），即使来自 vivo 也未改变其领域属性。",
+    "translation": "Lightfoot：支持精确无模型文档删除的图检索增强生成",
+    "summary_zh": "提出一种基于确定性函数构建图谱的 RAG 系统，通过分块溯源实现零模型调用的检索与索引，并支持高效精确的文档删除以保持图谱一致性。",
+    "key_points": [
+      "提出一种基于确定性函数构建图谱的 RAG 系统，通过分块溯源实现零模型调用的检索与索引，并支持高效精确的文档删除以保持图谱一致性"
+    ]
+  },
+  {
+    "arxiv_id": "2508.16135",
+    "title": "Machine Learning in Micromobility: A Systematic Review of Datasets, Techniques, and Applications",
+    "authors": [
+      "Sen Yan",
+      "Chinmaya Kaundanya",
+      "Noel E. O'Connor",
+      "Suzanne Little",
+      "Mingming Liu"
+    ],
+    "summary": "Micromobility systems, which include lightweight and low-speed vehicles such as bicycles, e-bikes, and e-scooters, have become an important part of urban transportation, with the potential to address traffic congestion, air pollution, and high transportation costs. Successful utilisation of micromobility requires optimisation of complex systems for operational efficiency, environmental impact mitigation, and user safety. Machine Learning (ML) methods are increasingly used to support prediction and decision-making in these systems. Existing reviews differ in their coverage of micromobility datasets, ML methods, and application settings. This review synthesises 95 studies from January 2019 to July 2024, providing a structured review of datasets, ML techniques, and their applications in micromobility. Specifically, we collect and analyse micromobility-related datasets in terms of their spatial, temporal, and feature-based characteristics. We also review ML models applied in micromobility, discussing their principles, strengths, limitations, and application settings. Furthermore, we examine applications including demand prediction, energy management, and safety, focusing on their evaluation conditions and practical implications. Finally, we identify research challenges and directions related to generalisation, fairness and equity, privacy, public transport integration, model deployment, and operational evaluation.",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.ET",
+      "eess.IV"
+    ],
+    "published": "2026-12-02",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2508.16135",
+    "pdf_url": "https://arxiv.org/pdf/2508.16135.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "该文是微出行领域的机器学习综述，属于交通/城市规划应用，完全不涉及推荐系统或搜索引擎的核心技术（召回、排序、用户建模等），纯领域应用研究且无 RecSys 关联。",
+    "translation": "微出行中的机器学习：数据集、技术与应用的系统综述",
+    "summary_zh": "本文系统综述了微出行领域中用于需求预测、能源管理和安全分析的机器学习数据集、模型原理及应用场景。",
+    "key_points": [
+      "本文系统综述了微出行领域中用于需求预测、能源管理和安全分析的机器学习数据集、模型原理及应用场景"
+    ]
+  }
+]

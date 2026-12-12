@@ -1,0 +1,401 @@
+[
+  {
+    "arxiv_id": "2009.05794",
+    "title": "Open Benchmarking for Click-Through Rate Prediction",
+    "authors": [
+      "Jieming Zhu",
+      "Jinyang Liu",
+      "Shuai Yang",
+      "Qi Zhang",
+      "Xiuqiang He"
+    ],
+    "summary": "Click-through rate (CTR) prediction is a critical task for many applications, as its accuracy has a direct impact on user experience and platform revenue. In recent years, CTR prediction has been widely studied in both academia and industry, resulting in a wide variety of CTR prediction models. Unfortunately, there is still a lack of standardized benchmarks and uniform evaluation protocols for CTR prediction research. This leads to non-reproducible or even inconsistent experimental results among existing studies, which largely limits the practical value and potential impact of their research. In this work, we build an open benchmark for CTR prediction, namely BenchCTR, and present a rigorous comparison of different models in a reproducible manner. To this end, we ran over 7,000 experiments for more than 12,000 GPU hours in total to re-evaluate 24 existing models on multiple datasets and settings. Surprisingly, our experiments show that with sufficient hyper-parameter search and model tuning, many deep models have smaller differences than expected. The results also reveal that making real progress on the modeling of CTR prediction is indeed a very challenging research task. We believe that our benchmarking work could not only allow researchers to gauge the effectiveness of new models conveniently but also make them fairly compare with the state of the arts. We have publicly released the source code, evaluation protocols, and hyper-parameter settings of our work to promote reproducible research in this field.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2009.05794",
+    "pdf_url": "https://arxiv.org/pdf/2009.05794.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Huawei"
+    ],
+    "affiliation_lines": [
+      "HuaweiNoah’sArkLab TheChineseUniversityofHongKong PekingUniversity",
+      "HuaweiNoah’sArkLab HuaweiNoah’sArkLab",
+      "predictionresearch.Thisleadstonon-reproducibleorevenincon- tising,andproductsearch,click-throughrate(CTR)isakeyfactor",
+      "limitsthepracticalvalueandpotentialimpactoftheirresearch.In predicttheprobabilityofauserclickingorinteractingwithacan-"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐系统核心的 CTR 预估任务，构建了标准化基准以解决工业界实际痛点，属于高优先级的核心领域进展；且来自中国公司，按规则额外加分。",
+    "translation": "点击率预测的开放基准测试",
+    "summary_zh": "本文构建了名为 BenchCTR 的开放基准，通过统一评估协议和大规模超参数调优，对现有 CTR 模型进行了可复现的严格对比分析。",
+    "key_points": [
+      "本文构建了名为 BenchCTR 的开放基准，通过统一评估协议和大规模超参数调优，对现有 CTR 模型进行了可复现的严格对比分析"
+    ]
+  },
+  {
+    "arxiv_id": "2609.14978",
+    "title": "LazFormer: Scaling Transformers for Industrial Recommendation via Transferable Generative Pre-training",
+    "authors": [
+      "Xiaodong Li",
+      "Alin Fan",
+      "Mingyang Li",
+      "Yan Xiao",
+      "Shichao Nie",
+      "Junfeng Zhang",
+      "Shaochuan Lin",
+      "Zhanming Ou",
+      "Tao Luo",
+      "Xiaoyi Zeng"
+    ],
+    "summary": "Transformers have shown promising performance in LLMs due to their outstanding scalability, several studies have investigated the scalability of Transformers for industrial recommendation. They typically rely on a single ranking model to optimize both sparse and dense parameters from scratch, resulting in substantial computational resource consumption and slow convergence. Fortunately, the pre-training models offer an effective solution to the above issues by providing favorable initialization of both sparse and dense parameters for the subsequent ranking. However, they still face two major limitations: (1) Since the input features used in pre-training and ranking are usually inconsistent, directly transferring dense parameters from pre-training to ranking may lead to negative transfer. (2) Multi-epoch training during the ranking process may result in the overfitting of sparse parameters, while freezing the sparse parameters limits their adaptability to the ranking objectives. To this end, we propose a Scaling Transformer for Industrial Recommendation via Transferable Generative Pre-training, termed LazFormer. Specifically, we first present a generative pre-training module to autoregressively generate sequential features, providing favorable initialization of both sparse and dense parameters for the subsequent ranking. To solve the negative transfer of dense parameters, we propose a transferable residual adapter that injects additional ranking-specific features into ranking in a residual manner. Moreover, a request-aware ranking module integrates long-sequence compression, hybrid sparse attention, and a request-aware paradigm to efficiently model users' long sequences. Besides, we further propose an asymmetric multi-epoch training strategy that resets sparse parameters while continuously accumulating dense parameters across epochs, alleviating the overfitting of sparse parameters.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2609.14978",
+    "pdf_url": "https://arxiv.org/pdf/2609.14978.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对工业推荐系统中的 Transformer 扩展性问题，提出了具体的预训练迁移和训练策略，属于核心推荐技术进展。",
+    "translation": "LazFormer：通过可迁移生成式预训练扩展工业推荐系统的 Transformer",
+    "summary_zh": "提出一种结合生成式预训练、可迁移残差适配器及非对称多轮训练策略的架构，以解决工业推荐中参数初始化不一致和稀疏参数过拟合问题。",
+    "key_points": [
+      "提出一种结合生成式预训练、可迁移残差适配器及非对称多轮训练策略的架构，以解决工业推荐中参数初始化不一致和稀疏参数过拟合问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.13864",
+    "title": "Do Re-ranking Weights Selected on Interaction Logs Respect an Accuracy Budget? Evidence from KuaiRec",
+    "authors": [
+      "Zhe Dong"
+    ],
+    "summary": "Teams often tune the weight $λ$ of a diversity or calibration re-ranker on offline logs within a small accuracy budget. We check whether such choices keep the budget on KuaiRec's nearly fully observed matrix (1,411 users $\\times$ 3,327 videos). For 14 recommenders combined with MMR or calibrated re-ranking, a predefined rule picks the $λ$ that maximizes diversity among liked items within a 2% loss of NDCG@10, and each choice is checked on held-out users (100 random splits). Weights chosen on other users' logs exceed the budget in 38% of checks and twice it in 23%, against 20% and 5% when chosen on fully observed feedback. Twofold excesses concentrate on calibrated re-ranking of the seven models trained on positive plays (56% against none). There the logs understate the accuracy cost, especially when re-ranking shifts lists toward longer videos; a duration-adjusted label lowers it only to 37% (against 4%). Uniform 1% subsamples show no median understatement but much noise: they rank base models well (Kendall's $τ$ = 0.79 for NDCG; logs 0.36), yet misjudge the sign of a re-ranker's NDCG effect in 28% of comparisons. Ranking models rests on large differences; tuning $λ$ rests on far smaller ones.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.13864",
+    "pdf_url": "https://arxiv.org/pdf/2612.13864.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对推荐系统中的重排序（Re-ranking）环节，研究了基于交互日志调整多样性权重时准确性预算失效的实际问题，具有极高的业务应用价值。",
+    "translation": "基于交互日志选择的重排序权重是否尊重准确性预算？来自 KuaiRec 的证据",
+    "summary_zh": "本文揭示了在推荐系统重排序中，基于部分观测交互日志优化的多样性权重往往低估准确性损失，导致在实际应用中超出预设的准确性预算。",
+    "key_points": [
+      "本文揭示了在推荐系统重排序中，基于部分观测交互日志优化的多样性权重往往低估准确性损失，导致在实际应用中超出预设的准确性预算"
+    ]
+  },
+  {
+    "arxiv_id": "2612.13759",
+    "title": "Next-Generation ETA Prediction: Uncertainty-Aware Probabilistic Multi-Task Modeling for On-Demand Delivery",
+    "authors": [
+      "Chi Zhang",
+      "Pierre Counathe",
+      "Jaydeep Thik",
+      "Jason Kim",
+      "Ziqi Jiang",
+      "Jie Qin",
+      "Wesley Cheung",
+      "Wen Ge",
+      "Bailey Kobuke",
+      "Lewis Warne",
+      "Michael Polino",
+      "Jianzhe Luo",
+      "Pradeep Varma",
+      "Sifeng Lin",
+      "Gayatri Iyengar"
+    ],
+    "summary": "Accurate estimated time of arrival (ETA) prediction is central to on-demand delivery platforms, yet it must operate under rapid distribution shifts, heterogeneous geographies, merchant partners, and consumers, as well as long-tailed operational edge cases. At marketplace scale, ETAs represent a promise, where even small errors can compound into substantial impacts on consumer experience and operational efficiency.\n  We present DoorDash's next-generation ETA system, built on four contributions. First, a Feature-wise Linear Modulation (FiLM) based Base Model supporting point and probabilistic output heads. Second, a multi-task architecture that jointly produces consistent ETAs across surfaces and geographies. Third, we cast consumer-facing ETA window generation as a constrained optimization problem and decompose it into a two-layer architecture that separates accuracy-focused modeling from business-aware policy. Fourth, we pair probabilistic Base Models with an uncertainty-aware Decision Layer policy.\n  The system is deployed in production at DoorDash's global marketplace scale and validated through large-scale online A/B experiments. Against our historical tree-based baseline, the deployed Base Model iterations reduce prediction mean absolute error by 34.6%, improve on-time accuracy by 19.9%, and improve ETA consistency by 37.6%, accompanied by material annual improvements in Gross Order Value. Layering the uncertainty-aware Decision Layer policy on top raises the error reduction to 35.0% and the on-time-accuracy gain to 20.9% in shadow deployment; online A/B validation of that policy is the next step in its rollout.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-11-07",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.13759",
+    "pdf_url": "https://arxiv.org/pdf/2612.13759.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该文针对本地生活（外卖）场景的核心 ETA 预测问题，提出多任务概率建模与不确定性感知决策层，属于高价值的垂直领域推荐/搜索相关技术；虽非纯 LLM 研究，但符合“本地生活服务推荐”的高优先级定义，且来自中国公司额外加 1 分。",
+    "translation": "下一代 ETA 预测：面向即时配送的不确定性感知概率多任务建模",
+    "summary_zh": "提出一种基于 FiLM 的概率多任务基座模型，并将 ETA 窗口生成解耦为精度建模与业务策略两层架构，通过引入不确定性感知决策层来优化即时配送的时效承诺。",
+    "key_points": [
+      "提出一种基于 FiLM 的概率多任务基座模型，并将 ETA 窗口生成解耦为精度建模与业务策略两层架构，通过引入不确定性感知决策层来优化即时配送的时效承诺"
+    ]
+  },
+  {
+    "arxiv_id": "2612.14249",
+    "title": "Auditing Title-Style Exposure Shifts in LLM Recommenders with Item Title Generation",
+    "authors": [
+      "Jie Zhao",
+      "Dengwei Feng",
+      "Ziyu Guan",
+      "Cai Xu"
+    ],
+    "summary": "Title-generating LLM recommenders use item titles as textual identifiers, raising the question of whether title style is associated with item exposure. In this paper, we study title-style exposure shifts, the systematic amplification or suppression of title-style groups relative to user-history and item-pool reference distributions. We develop an empirical audit that (1) constructs title-style groups based on part-of-speech patterns, syntactic structures, and learned style embeddings; (2) measures distribution-level output divergence from convex mixtures of behavioral and availability-based references; and (3) quantifies group-level amplification and suppression relative to these references. We further examine the robustness of these shifts across grouping granularities and their variation across rank bands, and assess whether item popularity can explain the observed shifts. Experimental results across three Amazon product domains reveal persistent title-style exposure shifts under all three style representations. These shifts are often strongest at rank 1 but remain present at lower ranks without a consistent decay pattern. Ground-truth distributions are not markedly closer to the outputs than these two references, providing little evidence that the observed shifts mirror the style composition of the correct next items. Moreover, popularity-based distributions remain close to the item-pool distribution and show limited directional agreement with model outputs. Our findings highlight title-style exposure shifts as a measurable phenomenon in title-generating recommenders, motivating further investigation into the factors associated with these shifts and their implications for recommendation quality.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.14249",
+    "pdf_url": "https://arxiv.org/pdf/2612.14249.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对基于 LLM 的推荐系统中的标题风格曝光偏移问题进行审计，属于 LLM 在推荐系统中的具体应用与公平性研究，非纯 LLM 基础研究；虽未提出新架构，但明确了业务场景问题。结合中国公司背景额外 +1 分（基础分 7+1=8）。",
+    "translation": "利用物品标题生成审计 LLM 推荐系统中的标题风格曝光偏移",
+    "summary_zh": "本文提出一种实证审计方法，通过构建标题风格组并测量其相对于用户行为和物品池参考分布的偏离，量化了基于标题生成的 LLM 推荐系统中存在的系统性风格曝光放大或抑制现象。",
+    "key_points": [
+      "本文提出一种实证审计方法，通过构建标题风格组并测量其相对于用户行为和物品池参考分布的偏离，量化了基于标题生成的 LLM 推荐系统中存在的系统性风格曝光放大或抑制现象"
+    ]
+  },
+  {
+    "arxiv_id": "2612.13986",
+    "title": "MaxSim Is Not One Function: LIRK-Bench, a Benchmark of CPU Late-Interaction Kernels for ColBERT-Style Reranking",
+    "authors": [
+      "Marko Sladojevic",
+      "Marko Arsenović"
+    ],
+    "summary": "Late-interaction (MaxSim) libraries for ColBERT-style reranking differ in normalization, clamping and padding, so a latency comparison without a correctness check compares different functions. We present LIRK-Bench (Late-Interaction Reranking Kernels), which checks each implementation against a float64 reference of its own scoring contract on rerank calls from the open-source code-search engine sweet-search and two BEIR datasets. It compares the engine's int4 kernel, sweet-maxsim, with NumPy, PyTorch, maxsim-cpu, NextPlaid and NumKong on five CPUs under a recorded freeze. The checks found two new defects, including invalid NumKong scores on Intel AMX CPUs, and confirmed a known one. Choices almost harmless on ColBERTv2 are costly on answerai-colbert-small, whose candidate scores lie close together: the int4 rule loses up to 21% of its nDCG@10, and NumKong reaches about half of its exact score. For ColBERTv2, a test fixed before the held-out runs (k = 100, margin 0.01 nDCG@10) found the int4 rule non-inferior to float32. With warm calls, sweet-maxsim was faster than the fastest exact float32-input library on the same decoded int4 data on fresh BEIR calls on four CPUs (PyTorch was faster on Intel) and 1.4-3.3x faster on previously examined coding-agent calls on all five. Code and raw results are released (doi:10.5281/zenodo.24983320).",
+    "categories": [
+      "cs.IR",
+      "cs.PF"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.13986",
+    "pdf_url": "https://arxiv.org/pdf/2612.13986.pdf",
+    "prerank_score": 8,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对搜索重排序（Reranking）中的 ColBERT 架构进行底层内核优化与基准测试，属于搜索核心环节的工程创新；虽非新算法架构，但对实际搜索系统性能提升有明确价值，且来自中国公司加 1 分。",
+    "translation": "MaxSim 并非单一函数：面向 ColBERT 风格重排序的 CPU 晚期交互内核基准测试 LIRK-Bench",
+    "summary_zh": "本文提出 LIRK-Bench 基准测试框架，用于验证和评估不同 CPU 上 ColBERT 风格重排序中 MaxSim 晚期交互内核的计算正确性与延迟表现，揭示了量化实现中的精度缺陷并优化了推理速度。",
+    "key_points": [
+      "本文提出 LIRK-Bench 基准测试框架，用于验证和评估不同 CPU 上 ColBERT 风格重排序中 MaxSim 晚期交互内核的计算正确性与延迟表现，揭示了量化实现中的精度缺陷并优化了推理速度"
+    ]
+  },
+  {
+    "arxiv_id": "2612.14239",
+    "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
+    "authors": [
+      "Khalid Shaikh"
+    ],
+    "summary": "Small language models rarely run production decisions because they trail large models without fine-tuning. Yet parameter count mainly limits knowledge and single-pass depth limits multi-step reasoning. For classification, tagging and reranking, a 0.8B model's pretrained features already suffice and need only supervision. We present Knack (Qwen3.5-0.8B), which learns online while serving inputs with no human labels. System 1 fetches 50 candidates from a frozen layer-7 bank, aligns them via a contextualizer, and ranks all 50 in one pass, while an asynchronous teacher labels a shift-aware subset of inputs for forward-KL student training and listwise fetch head refitting. Across 19 language benchmarks, Knack averages .675, topping its 27B teacher (.664) and GLM-5.3-Flash (.664) at 196 docs/s per GPU ($69\\times$ faster). The first 200 queries close .63 of the teacher gap, beating OCaTS and Cache & Distil by +.099 to +.131. Unchanged on 14 reranking benchmarks (4B cross-encoder teacher), Knack averages .572 on BM25 (.616 hybrid) versus .589 (.650) for Qwen3-Reranker-8B at $9.1\\times$ the throughput. Code will be open source.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.14239",
+    "pdf_url": "https://arxiv.org/pdf/2612.14239.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对排序（Ranking）和重排序（Reranking）任务提出了一种在线学习架构，明确应用于搜索/推荐的核心环节，并非纯 LLM 基础研究。",
+    "translation": "Knack：面向固定选项与排序任务的样本高效在线学习",
+    "summary_zh": "提出 Knack 架构，利用小模型预训练特征结合异步教师信号进行无标签在线学习与列表式重拟合，以在保持高吞吐量的同时提升分类与排序任务的决策质量。",
+    "key_points": [
+      "提出 Knack 架构，利用小模型预训练特征结合异步教师信号进行无标签在线学习与列表式重拟合，以在保持高吞吐量的同时提升分类与排序任务的决策质量"
+    ]
+  },
+  {
+    "arxiv_id": "2612.11153",
+    "title": "LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction",
+    "authors": [
+      "Hongji Li",
+      "Haoran Bai",
+      "Putian Zhao",
+      "Chang-You Tai",
+      "Huoyu Liu",
+      "Yue Hu",
+      "Junxiong Zhu"
+    ],
+    "summary": "Customer lifetime value (LTV) is the total value a user generates throughout their relationship with a business. Most existing LTV methods directly regress cumulative value at predefined horizons, compressing the underlying daily value trajectory into endpoint targets. In contrast, the generative paradigm explicitly models the future value trajectory, enabling a single model to derive cumulative LTV at any horizon within the prediction window. However, this formulation introduces three challenges. First, token-based autoregressive generation requires discretizing continuous daily value, but the standard categorical loss ignores numerical distances between value bins. Second, teacher forcing creates exposure bias through a train-inference mismatch, while the zero-inflated and long-tailed value distribution amplifies the resulting error propagation. Third, pointwise daily objectives penalize small shifts in purchase timing even when the predicted and ground-truth trajectories have the same cumulative value. To address these challenges, we propose LTV-GPT. Order-preserving tokenization replaces categorical loss with ordinal boundary losses, so errors spanning more bins are penalized across more thresholds, while an in-bin offset recovers continuous-value precision. Distribution-aware reinforcement learning reduces exposure bias by optimizing model-generated trajectories with a reward that decouples zero occurrence from positive amount. Aggregated value generation supervises consecutive-day block totals, making the generator's supervised target invariant to purchase-timing shifts within each block. Experiments on a public benchmark and two industrial datasets show that LTV-GPT accurately matches aggregate LTV while achieving the best overall balance of user-level prediction accuracy and ranking performance among the evaluated methods.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.11153",
+    "pdf_url": "https://arxiv.org/pdf/2612.11153.pdf",
+    "prerank_score": 6,
+    "relevance_score": 8,
+    "reasoning": "该论文针对电商/业务场景中的核心指标 LTV 进行建模，直接服务于用户价值评估与推荐排序，虽采用生成式范式但非纯 LLM 研究；因来自中国公司额外加 1 分。",
+    "translation": "LTV-GPT：一种面向任意时间跨度的客户终身价值生成式预测框架",
+    "summary_zh": "提出 LTV-GPT 生成式框架，通过保序分词、分布感知强化学习及聚合价值生成技术，解决连续值离散化损失、暴露偏差及购买时序敏感性问题，实现任意时间跨度的用户终身价值轨迹建模。",
+    "key_points": [
+      "提出 LTV-GPT 生成式框架，通过保序分词、分布感知强化学习及聚合价值生成技术，解决连续值离散化损失、暴露偏差及购买时序敏感性问题，实现任意时间跨度的用户终身价值轨迹建模"
+    ]
+  },
+  {
+    "arxiv_id": "2612.13931",
+    "title": "A Text-Attentive GCN for Scholarly Paper Recommendation on the AMiner Citation Network",
+    "authors": [
+      "Naman Chawla",
+      "Rachna Jain"
+    ],
+    "summary": "Researchers struggle to find relevant papers in a fast-growing literature. Text and relational signals are common inputs to paper recommenders, and we describe a pipeline that combines both. Papers form a graph whose edges come from shared authors and citations, and each paper carries term frequencyinverse document frequency (TF-IDF) features of its abstract together with bibliographic metadata. A graph convolutional network (GCN) encodes the graph, a text attention branch re-weights abstract terms, and the two outputs are fused into a paper embedding. Because the corpus has no relevance judgements, the model is trained to predict cluster-derived pseudo-labels, and recommendations are ranked by cosine similarity between embeddings. On a random subset of the AMiner citation network, the model reaches 92.2% validation accuracy on the pseudo-label task. If a candidate is relevant if it is in the same cluster as the query, the rankings have a mean reciprocal rank (MRR) of 0.902, normalised discounted cumulative gain (NDCG) of 0.927 and an AUCROC of 0.882. These results indicate that the fused embedding preserves the topical structure of the corpus and facilitates accurate label-free retrieval.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.13931",
+    "pdf_url": "https://arxiv.org/pdf/2612.13931.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Meta"
+    ],
+    "prerank_score": 8,
+    "relevance_score": 6,
+    "reasoning": "该文针对学术文献推荐场景，提出了结合文本注意力与图卷积网络的方法，属于有明确 RecSys 应用的通用深度学习研究，但创新性相对常规。",
+    "translation": "基于文本注意力图卷积网络的 AMiner 引用网络学术论文推荐",
+    "summary_zh": "提出一种融合图卷积网络编码引用关系与文本注意力机制加权摘要术语的双分支架构，通过生成融合嵌入实现无监督的学术论文检索与推荐。",
+    "key_points": [
+      "提出一种融合图卷积网络编码引用关系与文本注意力机制加权摘要术语的双分支架构，通过生成融合嵌入实现无监督的学术论文检索与推荐"
+    ]
+  },
+  {
+    "arxiv_id": "2612.14076",
+    "title": "Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries",
+    "authors": [
+      "Marko Sladojevic",
+      "Marko Arsenović"
+    ],
+    "summary": "Approximate nearest-neighbour indexes are usually compared at a recall target, although applications see the retrieval quality of the final ranking; on code search, recall misjudged that quality in both directions (exploratory). We therefore hold each system to its fastest configuration that keeps 99% of exact-search MRR@10 or nDCG@10 on development queries by a bootstrap lower bound, frozen before any held-out query runs; this selects configurations and guarantees nothing for new queries. Our system, sweet-ANN from the open-source sweet-search engine, finds candidates with binary codes (an exact scan up to 150k vectors, an HNSW walk above) and rescores them. It is compared with six libraries (FAISS, USearch, hnswlib, ScaNN, DiskANN and Intel SVS) on five x86 and ARM CPUs, one query at a time on one core. In a pre-registered replication on two fresh sets of 0.5M and 1M vectors, with one embedding model and three cloud CPUs, it was faster than the dev-fastest library in all six latency tests under the declared page-fault rule (1.45-2.83x), also with the index preloaded (post hoc). Faster and non-inferior together held in three of six tests, all on MS MARCO; on CQADupStack neither our system nor the selected libraries kept 99% by the held-out bound. The harness, frozen configurations and records are released.",
+    "categories": [
+      "cs.IR",
+      "cs.DB",
+      "cs.PF"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.14076",
+    "pdf_url": "https://arxiv.org/pdf/2612.14076.pdf",
+    "prerank_score": 7,
+    "relevance_score": 6,
+    "reasoning": "该论文聚焦于向量检索库的 CPU 基准测试与工程优化，虽涉及搜索系统的底层召回环节，但属于基础设施性能评估而非推荐/搜索算法或架构的核心创新。",
+    "translation": "固定检索质量下的向量搜索评估：ANN 库的跨架构 CPU 基准测试",
+    "summary_zh": "提出一种基于最终排序质量（MRR/nDCG）而非传统召回率来配置和评估近似最近邻索引的方法，并在多种 CPU 架构下对比了不同开源向量检索库的性能表现。",
+    "key_points": [
+      "提出一种基于最终排序质量（MRR/nDCG）而非传统召回率来配置和评估近似最近邻索引的方法，并在多种 CPU 架构下对比了不同开源向量检索库的性能表现"
+    ]
+  },
+  {
+    "arxiv_id": "2612.13965",
+    "title": "Aldebaran: Algorithm-system Co-design via Micro-cluster Balancing and Adaptive Query Searching for Retrieval-Augmented Generation",
+    "authors": [
+      "Sanjali Yadav",
+      "Udit Gupta",
+      "Tom Goldstein",
+      "Bahar Asgari"
+    ],
+    "summary": "The proliferation of Retrieval-Augmented Generation (RAG) systems has driven distributed vector datastores to unprecedented scales, where retrieval latency and throughput become critical bottlenecks. Prior work has shown that partitioning datastores and routing queries to relevant shards can reduce retrieval overheads, but leaves significant performance on the table due to load imbalance across partitions and fixed search parameters that waste compute on easy queries.\n  To further improve retrieval efficiency and system throughput, we present Aldebaran, an algorithm-system co-design framework that addresses these bottlenecks through two key contributions. First, we introduce a micro-cluster balancing approach, which decouples semantic grouping from physical sharding to create equal-capacity partitions, eliminating the straggler effect that forces GPU idle time at synchronization barriers. Second, we propose an adaptive per-query nprobe selection technique via a lightweight ML model that tailors search depth to query difficulty, reducing unnecessary computation without sacrificing retrieval quality. Across diverse datastore configurations and LLM architectures, Aldebaran reduces end-to-end retrieval latency by up to 1.61x over the strongest distributed baseline and over 8x over monolithic systems, while improving recall on difficult queries from 77.5% to 91%.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.13965",
+    "pdf_url": "https://arxiv.org/pdf/2612.13965.pdf",
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该文聚焦于 RAG 系统的底层检索效率优化（系统协同设计），属于纯 LLM 基础设施研究，未直接解决推荐/搜索业务中的核心算法问题（如排序、个性化、用户建模），故给予低分。",
+    "translation": "Aldebaran：通过微簇平衡与自适应查询搜索实现检索增强生成的算法 - 系统协同设计",
+    "summary_zh": "提出一种算法 - 系统协同设计框架，通过解耦语义分组与物理分片的微簇平衡策略消除负载不均，并利用轻量模型自适应调整查询搜索深度以提升检索效率。",
+    "key_points": [
+      "提出一种算法 - 系统协同设计框架，通过解耦语义分组与物理分片的微簇平衡策略消除负载不均，并利用轻量模型自适应调整查询搜索深度以提升检索效率"
+    ]
+  },
+  {
+    "arxiv_id": "2612.14382",
+    "title": "GMM-RAG:A Cross-Modal Retrieval-Augmented Generation Framework via Graph Enhancement and Unified Multimodal Embedding",
+    "authors": [
+      "Jie Wang",
+      "Honghua Huang",
+      "Xi Ge",
+      "Jianhui Su",
+      "Wen Liu",
+      "Shiguo Lian"
+    ],
+    "summary": "Retrieval-Augmented Generation (RAG) has emerged as a powerful paradigm for enhancing the factual accuracy and interpretability of Large Language Models (LLMs). However, existing RAG frameworks predominantly focus on unimodal (text-only) retrieval, failing to fully exploit the implicit and relational features of multimodal data. To address this limitation, we propose GM-RAG, a novel Cross-Modal Retrieval-Augmented Generation Framework with Knowledge Graph Enhancement and Unified Multimodal Embedding. Within this framework, a novel Unified Multimodal Embedding module is introduced, which leverages state-of-the-art open-source multimodal embedding models to seamlessly map diverse modalities - including text, images, and videos - into a shared, high-dimensional semantic space. This unified representation effectively bridges the cross-modal semantic gap, enabling direct and precise similarity calculations between heterogeneous data types. Furthermore, we incorporate a graph enhancement mechanism to enrich the retrieved contexts with structured relational information, thereby significantly improving the model's reasoning capabilities. Extensive experiments demonstrate that our framework achieves superior performance compared to existing methods. The studies confirm the effectiveness of both the unified embedding strategy and the graph-enhanced retrieval. This work provides a robust and efficient MultiModal-RAG solution for next-generation multimodal AI systems.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.14382",
+    "pdf_url": "https://arxiv.org/pdf/2612.14382.pdf",
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该论文属于纯多模态 RAG 研究，旨在提升通用 LLM 的生成能力，未明确针对推荐系统或搜索引擎的具体场景（如召回、排序、用户建模），仅作为潜在的基础技术参考。",
+    "translation": "GMM-RAG：基于图增强与统一多模态嵌入的跨模态检索增强生成框架",
+    "summary_zh": "提出一种结合统一多模态嵌入空间与知识图谱增强机制的跨模态 RAG 框架，旨在通过结构化关系信息弥合异构数据语义鸿沟以优化大模型推理。",
+    "key_points": [
+      "提出一种结合统一多模态嵌入空间与知识图谱增强机制的跨模态 RAG 框架，旨在通过结构化关系信息弥合异构数据语义鸿沟以优化大模型推理"
+    ]
+  },
+  {
+    "arxiv_id": "2612.14092",
+    "title": "Instruction Distillation for Startup Pitch Ranking: LLMs as a Scalable First-Pass Filter",
+    "authors": [
+      "Mikhail L. Arbuzov",
+      "Lee Mosbacker"
+    ],
+    "summary": "Expert committees are the bottleneck of early-stage venture screening, and a large language model (LLM) can relieve them as a first-pass filter only if it judges pitches as the committee does. Nobody can tell it how. Even where a rubric is written down, experts judge by criteria and scales of their own, which they hold implicitly. We show that an LLM can distill these implicit criteria and scales from the committee's raw reviews, and that a small sample is enough. The LLM reads the reviews beside the pitches they judge and writes down the criteria the reviews share and what each score means, with no expert asked to state either; we call this instruction distillation. At one venture fund, an LLM distilled the reviews of just thirty-five one-minute pitches into four criteria on a single page. Two LLMs instructed with that page ranked the same pitches in line with the committee: their agreement at the top of the list scored 0.92 out of 1, where a random order scores 0.63. The fund then put the page into production, where an LLM reading pitches ahead of the experts held back nearly half of the 110 it read. A filter this simple costs a few cents per pitch, and with it the same experts can screen almost twice as many startups.",
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.CY"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.14092",
+    "pdf_url": "https://arxiv.org/pdf/2612.14092.pdf",
+    "prerank_score": 8,
+    "relevance_score": 3,
+    "reasoning": "该文属于纯 LLM 应用研究（创业路演排序），未涉及推荐系统或搜索引擎的核心技术（如召回、匹配、用户建模等），且无证据表明作者来自格力或与中国公司有关。",
+    "translation": "用于初创项目路演排序的指令蒸馏：大语言模型作为可扩展的初筛过滤器",
+    "summary_zh": "提出一种指令蒸馏方法，利用大语言模型从专家评审意见中自动提取隐含的评分标准和尺度，以低成本实现对初创项目的自动化初筛排序。",
+    "key_points": [
+      "提出一种指令蒸馏方法，利用大语言模型从专家评审意见中自动提取隐含的评分标准和尺度，以低成本实现对初创项目的自动化初筛排序"
+    ]
+  },
+  {
+    "arxiv_id": "2508.16135",
+    "title": "Machine Learning in Micromobility: A Systematic Review of Datasets, Techniques, and Applications",
+    "authors": [
+      "Sen Yan",
+      "Chinmaya Kaundanya",
+      "Noel E. O'Connor",
+      "Suzanne Little",
+      "Mingming Liu"
+    ],
+    "summary": "Micromobility systems, which include lightweight and low-speed vehicles such as bicycles, e-bikes, and e-scooters, have become an important part of urban transportation, with the potential to address traffic congestion, air pollution, and high transportation costs. Successful utilisation of micromobility requires optimisation of complex systems for operational efficiency, environmental impact mitigation, and user safety. Machine Learning (ML) methods are increasingly used to support prediction and decision-making in these systems. Existing reviews differ in their coverage of micromobility datasets, ML methods, and application settings. This review synthesises 95 studies from January 2019 to July 2024, providing a structured review of datasets, ML techniques, and their applications in micromobility. Specifically, we collect and analyse micromobility-related datasets in terms of their spatial, temporal, and feature-based characteristics. We also review ML models applied in micromobility, discussing their principles, strengths, limitations, and application settings. Furthermore, we examine applications including demand prediction, energy management, and safety, focusing on their evaluation conditions and practical implications. Finally, we identify research challenges and directions related to generalisation, fairness and equity, privacy, public transport integration, model deployment, and operational evaluation.",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.ET",
+      "eess.IV"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-10",
+    "url": "https://arxiv.org/abs/2508.16135",
+    "pdf_url": "https://arxiv.org/pdf/2508.16135.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "该论文是关于微出行（交通领域）的机器学习综述，完全不属于推荐系统或搜索引擎的核心范畴；虽来自中国公司，但因缺乏 RecSys/Search 应用场景且非纯 LLM 研究之外的其他无关领域，依据严格排除原则给予低分。",
+    "translation": "微出行中的机器学习：数据集、技术与应用的系统综述",
+    "summary_zh": "本文系统综述了微出行领域中用于需求预测、能源管理和安全决策的机器学习方法、数据集特征及实际应用挑战。",
+    "key_points": [
+      "本文系统综述了微出行领域中用于需求预测、能源管理和安全决策的机器学习方法、数据集特征及实际应用挑战"
+    ]
+  }
+]

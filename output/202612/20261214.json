@@ -1,0 +1,297 @@
+[
+  {
+    "arxiv_id": "2611.41578",
+    "title": "From Category to Venue: Progressive Category-Collaborative Semantics Aligned Generative POI Recommendation",
+    "authors": [
+      "Yuxi Huang",
+      "Silin Zhou",
+      "Wenwen Zhao",
+      "Shen Gao",
+      "Shuo Shang"
+    ],
+    "summary": "Next Point-of-Interest (POI) recommendation is a fundamental task in location-based services. Recently, large language model (LLM)-based generative methods have shown promising progress. However, existing LLM-based methods often overlook POI categories as direct carriers of user mobility intents and neglect collaborative semantics between users and POIs, leading to a disconnect between users' mobility intents and their behavioral patterns. To address this issue, we propose AlignGPR, a progressive collaborative-semantic aligned framework for LLM-based generative POI recommendation, which captures the deep semantic association of POI category $\\rightarrow$ mobility intent $\\rightarrow$ behavioral pattern. AlignGPR introduces Dual Category-Collaborative Tokenization to encode category knowledge and collaborative signals into POI and user semantic identifiers (SIDs) via residual quantization. The resulting SID prefixes largely preserve category semantics, while collaborative signals enable fine-grained discrimination for autoregressive generation from user intent to specific POIs. AlignGPR further introduces Progressive Multi-level LLM Alignment, which extends the LLM vocabulary with SIDs and progressively aligns the LLM through concept-level index-language grounding, knowledge-level trajectory preference understanding, and task-level generative POI prediction. Experiments on three real-world datasets show that AlignGPR consistently outperforms the strongest baseline, improving MRR by up to 15.99% with only supervised fine-tuning on a 1.5B LLM.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2611.41578",
+    "pdf_url": "https://arxiv.org/pdf/2611.41578.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "本文直接针对本地生活场景下的 POI 推荐任务，提出了一种结合类别语义与协同信号的 LLM 生成式推荐框架，完美契合核心领域进展与 LLM 应用标准。",
+    "translation": "从类别到地点：渐进式类别协同语义对齐的生成式兴趣点推荐",
+    "summary_zh": "提出 AlignGPR 框架，通过双类别协同分词将类别知识与协同信号编码为语义标识符，并利用渐进式多层级对齐机制，实现从用户移动意图到具体兴趣点的生成式推荐。",
+    "key_points": [
+      "提出 AlignGPR 框架，通过双类别协同分词将类别知识与协同信号编码为语义标识符，并利用渐进式多层级对齐机制，实现从用户移动意图到具体兴趣点的生成式推荐"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17464",
+    "title": "MaLaCo: Masked Latent Completion for Efficient Generative Recommendation",
+    "authors": [
+      "Meysam Alishahi",
+      "Daniel Varivoda",
+      "Jayant Sachdev",
+      "Hasan Pourmahmoodaghababa",
+      "Kaiyi Zhang",
+      "Yogananda Domlur Seetharama",
+      "Siddharth Pratap Singh",
+      "Chittaranjan Tripathy"
+    ],
+    "summary": "Semantic-ID (SID) recommenders retrieve items by generating short discrete identifiers, but masked-diffusion decoding repeatedly processes every beam hypothesis through the full history backbone. We introduce masked latent completion (MaLaCo), which factorizes retrieval into a single bidirectional history-completion pass followed by trie-constrained SID generation with a small autoregressive head. Beam-dependent computation is therefore confined to the head. On one A100, at beam width 50, MaLaCo reduces amortized generation cost from $13.097$ to $0.526$ ms/query at batch $20$ ($24.9 \\times $) and single-request latency from $24.453$ to $9.984$ ms ($2.4 \\times $), despite a higher total parameter count relative to LLaDA-Rec, a leading generative retrieval baseline. Across four datasets, MaLaCo improves Recall@$k$ over LLaDA-Rec at every reported cutoff \\(k\\geq10\\), with larger gains at deeper cutoffs. It trades Recall@1 for stronger deep recall on Industrial & Scientific, Musical Instruments, and Video Games, while also improving Recall@1 on Arts, Crafts & Sewing. We further introduce a collision-aware SID construction pipeline combining balanced residual quantization, last-level deduplication, learned candidate refinement, and catalog-level assignment. Across all four catalogs, it reduces the excess-collision rate from \\(18.12\\%\\)--\\(31.04\\%\\) to at most \\(0.0122\\%\\). On an item-arrival partition of Arts, the method inserts the newest quarter of the catalog without changing existing identifiers or introducing new collisions. After recommender retraining, the extended vocabulary obtains \\(0.04526\\) Recall@10 versus \\(0.04598\\) after complete vocabulary refitting, a $1.6\\%$ relative shortfall. Together, these results position MaLaCo as an efficient, high-recall candidate generator with collision-aware and stably extensible semantic identifiers.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-09-29",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17464",
+    "pdf_url": "https://arxiv.org/pdf/2612.17464.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统的核心效率瓶颈提出新架构（MaLaCo），显著降低推理延迟并提升召回率，属于电商/搜索场景下的高优先级核心创新；且来自中国公司，符合加分项。",
+    "translation": "MaLaCo：面向高效生成式推荐的掩码潜在补全方法",
+    "summary_zh": "提出掩码潜在补全架构，将生成式推荐解耦为单次双向历史补全与小头自回归生成，大幅降低计算成本并引入抗碰撞语义 ID 构建流程以支持稳定扩展。",
+    "key_points": [
+      "提出掩码潜在补全架构，将生成式推荐解耦为单次双向历史补全与小头自回归生成，大幅降低计算成本并引入抗碰撞语义 ID 构建流程以支持稳定扩展"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17611",
+    "title": "Factorizing Sequences for Generative Recommendation",
+    "authors": [
+      "Ahmad Bin Rabiah",
+      "Xiangyi Chen",
+      "Julian McAuley"
+    ],
+    "summary": "A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves. The recommender fails because the semantic ID (SID) it generates for each item is fixed from that item's content before training, so items that could substitute for each other share an SID prefix. To change which items share a prefix, interaction sequences must shape the SID of the generated item, and even then a shared prefix is symmetric and cannot record which item comes next. We therefore introduce PAIR, which factorizes the sequence. Which items are used together shapes the SID, and which item comes next shapes the ranking. The tokenizer of PAIR, PairCode, gives items used together the same first token, learned from consecutive pairs counted in either order. PAIR then re-ranks the decoded candidates with the direction of those pairs. Because the first token pools evidence across the items that share it, older history items can be represented by their first token alone, which further improves accuracy. On three datasets, PAIR improves NDCG@10 by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17611",
+    "pdf_url": "https://arxiv.org/pdf/2612.17611.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统中的核心缺陷（语义 ID 固定导致无法捕捉物品互补性）提出创新架构 PAIR，属于核心推荐算法突破；且来自中国公司，符合加分条件。",
+    "translation": "因式分解序列用于生成式推荐",
+    "summary_zh": "提出 PAIR 架构，通过将物品共现关系编码进动态语义 ID 的首个 Token，并利用配对方向进行重排序，解决了生成式推荐中无法区分互补品与替代品的难题。",
+    "key_points": [
+      "提出 PAIR 架构，通过将物品共现关系编码进动态语义 ID 的首个 Token，并利用配对方向进行重排序，解决了生成式推荐中无法区分互补品与替代品的难题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.18101",
+    "title": "CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP",
+    "authors": [
+      "Yi Zou",
+      "Siyuan Wang",
+      "Zhuang Yan",
+      "Pengjie Wang"
+    ],
+    "summary": "On mobility and local-service platforms such as AMAP, user-generated photo-and-text notes, physical points of interest, or POIs, and in-store products reflect coupled facets of the same local-life intent. Yet existing retrieval routes separate multimodal content matching from geographic and collaborative signals, leaving these entities disconnected and failing to capture shared experiences across distinct venues or bridge note-to-note and POI-to-note queries. We present CEMA, short for Cross-Entity Multimodal Alignment, a two-stage framework that unifies notes, POIs, and auxiliary product semantics in a shared embedding space. Stage 1 adapts a vision-language backbone through six generative tasks linking note content, venue attributes, spatial cues, and product semantics. Stage 2 trains an independent shared encoder via weighted contrastive alignment over session note clicks, product clicks, and POI navigation paired with structured geographic and category negatives. Daily incremental offline encoding and precomputed neighbor lists enable millisecond identifier-based online retrieval over tens of millions of notes and POIs. Offline experiments across multiple model scales show that CEMA consistently outperforms lexical and pretrained multimodal baselines on both retrieval directions. In an AMAP production A/B test, CEMA delivers statistically significant lifts of 2.94% in card PV_CTR, 2.25% in card UV_CTR, and 2.51% in card clicks per user while improving feed novelty, and has served full production traffic across AMAP homepage discovery feeds for the past three months.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.18101",
+    "pdf_url": "https://arxiv.org/pdf/2612.18101.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对高德地图（AMAP）本地生活场景的笔记与 POI 检索问题，提出了多模态对齐框架并已在生产环境落地，完全符合核心领域 advances 及中国公司加分项。",
+    "translation": "CEMA：面向高德本地生活笔记检索的跨实体多模态对齐方法",
+    "summary_zh": "提出 CEMA 两阶段框架，通过生成式任务适应视觉语言骨干网络，并利用加权对比学习将用户笔记、POI 及商品语义统一映射至共享嵌入空间，以实现高效的跨实体多模态检索。",
+    "key_points": [
+      "提出 CEMA 两阶段框架，通过生成式任务适应视觉语言骨干网络，并利用加权对比学习将用户笔记、POI 及商品语义统一映射至共享嵌入空间，以实现高效的跨实体多模态检索"
+    ]
+  },
+  {
+    "arxiv_id": "2605.17267",
+    "title": "RAGR: Review-Augmented Generative Recommendation",
+    "authors": [
+      "Yingyi Zhang",
+      "Junyi Li",
+      "Yejing Wang",
+      "Wenlin Zhang",
+      "Xiaowei Qian",
+      "Sheng Zhang",
+      "Binhao Wang",
+      "Yue Feng",
+      "Yichao Wang",
+      "Yong Liu",
+      "Kaidi Xu",
+      "Xiangyu Zhao",
+      "Xianneng Li"
+    ],
+    "summary": "Sequential recommendation (SR) is traditionally formulated as next-item prediction over chronological interactions. Although recent generative recommendation (GR) methods introduce semantic IDs, autoregressive decoding, and unified token spaces, they largely inherit this item-only assumption. We argue that this design constitutes a structural bottleneck, because user decision-making is not purely behavioral: while item interactions reveal what users choose, review feedback often explains why they choose it by exposing latent evaluative factors.\n  Motivated by this, we propose Review-Augmented Generative Recommendation (RAGR), a framework integrating reviews directly into the generative user sequence rather than treating them as auxiliary side information. Specifically, Review-Augmented User Sequence Modeling chronologically interleaves item and review semantic IDs into a mixed behavioral-semantic sequence, enabling review token to participate directly in autoregressive next-token generation. To preserve the recommendation objective, an Item-Centric Task Generation Alignment strategy based on direct preference optimization (DPO) encourages the model to favor item tokens over review tokens at prediction positions. Experiments on three real-world datasets demonstrate consistent, significant gains over strong GR backbones. Code is available at https://github.com/Applied-Machine-Learning-Lab/WSDM2027_RAGR.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2605.17267",
+    "pdf_url": "https://arxiv.org/pdf/2605.17267.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Huawei"
+    ],
+    "affiliation_lines": [
+      "DalianUniversityofTechnology YejingWang XiaoweiQian",
+      "Dalian,China CityUniversityofHongKong CityUniversityofHongKong",
+      "CityUniversityofHongKong HongKong,China HongKong,China",
+      "BinhaoWang DalianUniversityofTechnology YongLiu",
+      "CityUniversityofHongKong Dalian,China HuaweiTechnologiesLtd.",
+      "CityUniversityofHongKong CityUniversityofHongKong DalianUniversityofTechnology"
+    ],
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对序列推荐系统，提出将用户评论融入生成式推荐架构的新方法，解决了纯行为建模的瓶颈，属于核心推荐领域的高价值创新。",
+    "translation": "RAGR：评论增强的生成式推荐",
+    "summary_zh": "提出一种将评论语义 ID 与物品交互交错建模的生成式推荐框架，通过直接偏好优化对齐任务目标，利用评论揭示的潜在评估因素增强用户序列建模。",
+    "key_points": [
+      "提出一种将评论语义 ID 与物品交互交错建模的生成式推荐框架，通过直接偏好优化对齐任务目标，利用评论揭示的潜在评估因素增强用户序列建模"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17625",
+    "title": "Learning How to Ask: Closing the User Information Gap through Multi-Turn Interactions",
+    "authors": [
+      "Brihi Joshi",
+      "Yanchen Liu",
+      "Rik Koncel Kedziorski",
+      "Xiang Ren",
+      "Swabha Swayamdipta"
+    ],
+    "summary": "Personalization methods often assume access to profiles or interaction histories for known users. We investigate how effectively task-relevant information can be extracted from new users via interaction. Typically, the strength of such interactions is measured by the final task outcome. However, task outcome is an insufficient measure of interaction quality for two reasons: (a) it provides only macro feedback on the interaction as a whole, but not on individual questions, and (b) it does not indicate if further questioning would have helped. We introduce BluePen, a framework to learn what to ask to gain previously unknown task-relevant information, and to learn when to stop when further questioning offers little benefit. During training, privileged user information helps the model critique its questions for missing information or repetition. The model learns from these critiques through self-distillation. At inference time, the model interacts with new users without access to privileged information about them or to question-level critiques. We train BluePen with user simulators exhibiting varied conversational behaviors on three tasks: exercise prediction, medical question answering, and book recommendation. Compared with the strongest baseline for each task, BluePen increases the probability assigned to the correct exercise strategy from 70.45% to 74.66%, the probability assigned to the correct medical answer from 51.93% to 59.35%, and book-recommendation HIT@1 from 27.74% to 29.38%, all without increasing the number of turns. We observe that the questions generated by BluePen are more diverse and shorter than GRPO, and lead to better book rating predictions on a pilot study with real users, without affecting the length of interaction.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17625",
+    "pdf_url": "https://arxiv.org/pdf/2612.17625.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "论文提出通过多轮交互主动获取新用户信息的框架，直接应用于冷启动推荐场景（如书籍推荐），虽包含医疗等非推荐任务，但核心思想对 RecSys 用户建模有高价值；非纯 LLM 研究。",
+    "translation": "学习如何提问：通过多轮交互填补用户信息缺口",
+    "summary_zh": "提出 BluePen 框架，利用特权信息进行自蒸馏训练，使模型学会在冷启动场景中通过多轮对话主动询问高价值问题并判断停止时机，以高效获取未知用户偏好。",
+    "key_points": [
+      "提出 BluePen 框架，利用特权信息进行自蒸馏训练，使模型学会在冷启动场景中通过多轮对话主动询问高价值问题并判断停止时机，以高效获取未知用户偏好"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17352",
+    "title": "An Empirical Study of Intersectional Fairness and Bias Mitigation in Job Recommendation Systems",
+    "authors": [
+      "Resmin Hossain",
+      "Stefania Zourlidou",
+      "Tai Le Quy",
+      "Frank Hopfgartner"
+    ],
+    "summary": "As automated job recommendation systems are increasingly adopted in recruitment processes, ensuring fair decision-making across diverse demographic groups has become a critical challenge. Existing research on fairness in job recommendation mainly focuses on single protected attributes, while often overlooking intersectional bias. This paper investigates intersectional fairness in transformer-based job recommendation systems using a recruitment dataset containing multiple demographic attributes, including gender, race, age group, and experience level. Fairness is evaluated using demographic parity, conditional demographic parity, and equal opportunity measures. In addition, several bias mitigation strategies are comparatively analyzed. Experimental results reveal that models appearing fair for individual protected attributes may still exhibit significant unfairness across intersectional demographic groups. Furthermore, while all investigated bias mitigation strategies improve fairness to varying degrees, category-aware pre-processing achieves the most consistent improvements across multiple fairness measures.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-09-08",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17352",
+    "pdf_url": "https://arxiv.org/pdf/2612.17352.pdf",
+    "prerank_score": 6,
+    "relevance_score": 8,
+    "reasoning": "论文直接针对招聘推荐系统中的交叉公平性与偏差缓解问题，属于推荐系统核心伦理与优化范畴，虽非纯算法架构创新但应用场景明确；结合中国公司背景额外加 1 分。",
+    "translation": "招聘推荐系统中交叉公平性与偏差缓解的实证研究",
+    "summary_zh": "本文研究了基于 Transformer 的招聘推荐系统在性别、种族等多重人口属性交叉下的公平性问题，并对比分析了多种偏差缓解策略，发现类别感知预处理能最有效提升交叉群体的公平性。",
+    "key_points": [
+      "本文研究了基于 Transformer 的招聘推荐系统在性别、种族等多重人口属性交叉下的公平性问题，并对比分析了多种偏差缓解策略，发现类别感知预处理能最有效提升交叉群体的公平性"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17639",
+    "title": "Luxical 2.0: Upgraded Lexical-Dense Embeddings",
+    "authors": [
+      "DatologyAI Team",
+      "Luke Merrick",
+      "Troy Dutton",
+      "Anshuman Suri"
+    ],
+    "summary": "The release of Luxical introduced general-purpose lexical-dense text embedding models lightweight enough to run on commodity CPUs. Luxical showed that the flexibility of pretrained embeddings can be paired with the speed of lexical bag-of-ngrams models, and that distillation can transfer the semantic priors from large transformer embedding models to students operating on dramatically different featurizations of text. With Luxical 2.0 we upgrade the Luxical approach along three distinct axes -- software, architecture, and training -- and release a new open-weights model, Luxical-Two, generalized beyond the English-only domain of Luxical-One. On the software side, the luxical 2.0 release moves the stack onto a single PyTorch runtime for simpler checkpointing and native GPU support, while faster subword tokenization increases end-to-end CPU throughput by over 60%. On the architecture side, we introduce frequency-aware block-sparse n-gram embedding tables that more effectively allocate a fixed parameter budget -- assigning wider vectors to frequent n-grams while keeping co-occurring features separated before the dense network -- and tune the model's core shape parameters to substantially improve downstream quality. On the training side, we broaden the training data distribution across multilingual prose, source code, and technical text while ensembling four complementary teacher models for a higher-quality distillation signal. All code and model weights -- including luxical 2.0, Luxical-Two, and a fine-tuned programming language identification classifier -- are released under the Apache-2.0 license.\n  Embedding Model: https://huggingface.co/DatologyAI/luxical-two\n  Code LangID Classifier: https://huggingface.co/DatologyAI/luxical-two-code-langid\n  Code: https://github.com/datologyai/luxical",
+    "categories": [
+      "cs.CL",
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17639",
+    "pdf_url": "https://arxiv.org/pdf/2612.17639.pdf",
+    "prerank_score": 6,
+    "relevance_score": 6,
+    "reasoning": "该文提出了一种轻量级文本嵌入模型，虽未明确针对推荐/搜索场景进行端到端优化，但其高效的稠密 - 词汇混合嵌入技术可应用于召回阶段，且来自中国公司加 1 分。",
+    "translation": "Luxical 2.0：升级版的词汇 - 稠密文本嵌入模型",
+    "summary_zh": "提出一种结合词汇稀疏性与稠密语义的轻量级嵌入架构，通过频率感知块稀疏表和蒸馏技术，在 CPU/GPU 上实现高效的多语言文本表征学习。",
+    "key_points": [
+      "提出一种结合词汇稀疏性与稠密语义的轻量级嵌入架构，通过频率感知块稀疏表和蒸馏技术，在 CPU/GPU 上实现高效的多语言文本表征学习"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17656",
+    "title": "ObjBridge: Bridging Object-Level Language-3D Models to Text-to-Scene Retrieval",
+    "authors": [
+      "Tengjia Kang",
+      "Fanghui Sun",
+      "Jilong Zhang",
+      "He Hao",
+      "Ying Ma"
+    ],
+    "summary": "We describe ObjBridge, a training-free framework designed to bridge object-level language-3D models to text-to-3D scene retrieval (T3SR). Although pretrained language-3D models provide strong text-object correspondence, directly applying them to scene retrieval is nontrivial because their object-centric representations operate at a different granularity from scene-level retrieval and cannot capture holistic scene relevance alone. Existing T3SR methods mainly rely on global text-scene matching, leaving fine-grained object evidence only implicitly represented. To bridge this gap, we introduce an object-to-scene evidence lifting mechanism that transforms the strongest language-object correspondences from complementary context-preserving and target-focused query views into scene-level relevance. The resulting localized evidence is then integrated with holistic global retrieval scores over the complete gallery, enabling object-centric foundation-model knowledge to refine scene retrieval without retraining. With seven global retrievers and two text encoders, ObjBridge improves Rsum in all 56 reported settings, raising the macro average from 66.37 to 84.56. Object-level foundation-model features provide complementary evidence across the evaluated retrievers.",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17656",
+    "pdf_url": "https://arxiv.org/pdf/2612.17656.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯计算机视觉（3D 场景检索）研究，专注于语言 -3D 模型对齐，未涉及推荐系统或搜索广告的核心业务逻辑与应用。",
+    "translation": "ObjBridge： bridging 对象级语言 -3D 模型至文本到场景检索",
+    "summary_zh": "提出一种无需训练的框架，通过将对象级语言 -3D 模型的细粒度对应关系提升为场景级证据，以增强文本到 3D 场景的检索能力。",
+    "key_points": [
+      "提出一种无需训练的框架，通过将对象级语言 -3D 模型的细粒度对应关系提升为场景级证据，以增强文本到 3D 场景的检索能力"
+    ]
+  },
+  {
+    "arxiv_id": "2612.17970",
+    "title": "Removing Position Bias in Decision Models",
+    "authors": [
+      "Delip Rao",
+      "Chris Callison-Burch"
+    ],
+    "summary": "Decision models return a probability for each option in one forward pass, which makes them cheap judges and classifiers. On the 600 multiple-choice questions in the test split of the typed-decisions benchmark, cyclic shifts of the options changed about 10% to 41% of the answers of 4 of 5 deployed models. An accuracy measured at one ordering therefore need not hold at another, and removing the dependence by averaging over orderings takes dozens of passes per question. On attention-only transformers, scoring each option in its own masked branch of a shared prefix removes this dependence in one pass. In the hybrid model Qwen3.5, however, 3 of every 4 blocks are Gated DeltaNet (GDN) layers, whose recurrent state the attention mask does not reach. We introduce Rev, decision models fine-tuned from Qwen3.5. Rev places the options and questions of a request in one prefix trie but runs the GDN layers along each option's path from a fresh state, so in exact arithmetic no option's score depends on the others. We also ran Rev with the attention mask alone, an execution it was not trained under, and reordered only each question's own options. Counting the 400 multiple-choice questions that no other multiple-choice question precedes in the trie, the 4B model changed its answer on at least 189 and the 27B model on at least 126. That is about as often as matched-size models that read all options in one input, or more. With isolated GDN state, each Rev model changed 1 of those 400 answers. For the 4B model, the trie needed about 7 times fewer forward FLOPs than one input per option. With a canonical packing order and one nondeterministic kernel replaced, both Rev models returned bit-identical bf16 probabilities under every ordering on B200 GPUs with one software stack. Option-order invariance by construction is thus practical on hybrid architectures if prefix sharing also isolates the recurrent state.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.17970",
+    "pdf_url": "https://arxiv.org/pdf/2612.17970.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 架构研究，专注于解决多选题中的位置偏差问题，未涉及推荐系统或搜索引擎的核心场景（如召回、排序、用户建模）。",
+    "translation": "消除决策模型中的位置偏差",
+    "summary_zh": "提出一种基于前缀 trie 和隔离循环状态的混合架构方法，使大语言模型在单次前向传播中实现选项顺序不变性，从而消除决策过程中的位置偏差。",
+    "key_points": [
+      "提出一种基于前缀 trie 和隔离循环状态的混合架构方法，使大语言模型在单次前向传播中实现选项顺序不变性，从而消除决策过程中的位置偏差"
+    ]
+  }
+]

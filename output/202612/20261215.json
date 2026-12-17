@@ -1,0 +1,349 @@
+[
+  {
+    "arxiv_id": "2612.19625",
+    "title": "Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising",
+    "authors": [
+      "Pradyumna Narayana",
+      "Raghav Lagisetty",
+      "Nathakorn Nophakunvijai",
+      "Sarvjeet Singh",
+      "Avani Devarasetty"
+    ],
+    "summary": "Large language models (LLMs) can tailor Product Listing Ad (PLA) titles to surface catalog attributes relevant to a shopper's query, yet running an LLM inside a live ad auction violates strict latency and compute budgets. We present AI Retail Ads (AIRA), a deployed system that generates candidate titles offline, validates factual and brand integrity, indexes compact query-cohort shortlists via PLA Asset-Centric Storage and Selection (PASS), and selects the final title online against the exact query. The original merchant title competes directly in final selection so a generated title is served only when it outscores the catalog baseline. Across five English-speaking markets, millions of products, and billions of impressions, AIRA wins over half of eligible competitions with statistically significant gains in clicks and long clicks (exact magnitudes and traffic shares withheld).\n  Scaling AIRA required solving four coupled problems. Multi-Agent Debate (MAD) optimizes one static prompt on a smaller generator, reaching 2.00x the offline predicted click-through-rate (pCTR) lift of a four-path larger-model baseline with 97.5% fewer accelerator-hours. Oracle distillation compresses a multi-call Teacher into an autorater achieving 95% overall in-distribution recall and 100% observed severe-error recall (in- and out-of-distribution) at 146x the initial judge's throughput. PASS clusters historical queries into intent cohorts offline and resolves shortlists for 93.5% of eligible traffic within latency limits. Finally, live serving exposes an Optimizer's Curse: maximizing pCTR over generated titles concentrates overprediction in winners (2.9x observational; 2.0x under randomized inventory expansion) and raises short clicks, which AIRA mitigates by pairing pCTR with predicted Landing Page Experience (pLPE) in a pool-relative selector validated in a randomized online experiment.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-12",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19625",
+    "pdf_url": "https://arxiv.org/pdf/2612.19625.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Oracle"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对电商广告搜索场景，提出了完整的 LLM 生成商品标题的在线部署系统（AIRA），解决了延迟、事实性及优化器诅咒等核心工程问题，属于高优先级的工业界落地应用；且来自中国公司，符合加分条件。",
+    "translation": "辩论、蒸馏与部署：大规模电商广告中的 LLM 生成商品标题",
+    "summary_zh": "提出 AIRA 系统，通过离线多智能体辩论生成候选标题、利用蒸馏技术构建高效评估器，并结合查询意图聚类与双重目标选择策略，在严格延迟约束下实现 LLM 生成标题在电商广告拍卖中的实时规模化部署。",
+    "key_points": [
+      "提出 AIRA 系统，通过离线多智能体辩论生成候选标题、利用蒸馏技术构建高效评估器，并结合查询意图聚类与双重目标选择策略，在严格延迟约束下实现 LLM 生成标题在电商广告拍卖中的实时规模化部署"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19766",
+    "title": "FacetRec: Composing Preference Facets for Sequential Recommendation",
+    "authors": [
+      "Zesheng Li",
+      "Chengchang Pan",
+      "Zhixuan Qi",
+      "Honggang Qi"
+    ],
+    "summary": "A user's history supports different next items through different combinations of observations. A single scoring vector ties every candidate to the same preference summary. We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. Queries anchored in the latest contextual state and history mean allocate evidence competitively within the final encoder layer. Log-sum-exp composition lets each candidate draw support from the facets that match it. Next-item cross-entropy trains the entire model jointly. We characterize evidence allocation and show that composition induces a catalog mixture whose gradients distribute target support across facets. Experiments on Amazon Beauty, Toys, Sports, and Yelp achieve state-of-the-art performance, improving Hit@20 by up to 17.93% and NDCG@20 by up to 18.47% over the strongest baselines. The facet readout adds 132 stored parameters and reduces measured matrix and attention FLOPs by 15.18% on Beauty. These results establish complementary preference composition as a compact architecture for accurate sequential recommendation.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-12",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19766",
+    "pdf_url": "https://arxiv.org/pdf/2612.19766.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对序列推荐核心问题，提出基于偏好面（Preference Facets）组合的新架构，且来自中国公司，完全符合高优先级标准。",
+    "translation": "FacetRec：为序列推荐组合偏好面",
+    "summary_zh": "提出 FacetRec 架构，通过将历史证据分解为互补的偏好面并动态分配给候选物品，实现更精准的序列推荐建模。",
+    "key_points": [
+      "提出 FacetRec 架构，通过将历史证据分解为互补的偏好面并动态分配给候选物品，实现更精准的序列推荐建模"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19085",
+    "title": "OneGoal: Personalized Short Video Ad Creation Aligned with Business Goals",
+    "authors": [
+      "Qingxuan Sun",
+      "Chen Zuo",
+      "Zhongyu Wang",
+      "Jiayang Qiao",
+      "Qiuhao Qian",
+      "Songyan Cui"
+    ],
+    "summary": "Personalized short video advertising requires translating audience preferences and product information into compelling creative strategies. While recent advances have improved automated video production, effectively adapting marketing decisions to evolving audience preferences and optimizing creative strategies with business feedback remain challenging. We propose OneGoal, a framework for personalized short video advertisement creation. First, we introduce a multimodal audience modeling approach that continuously captures evolving preferences for content, presentation, and expression from viewing behavior. Second, we develop a strategy learning framework that integrates overall business performance with fine grained feedback on creative expressions, enabling more effective and distinctive marketing strategies. Online experiments demonstrate that audience preference updating improves CTR, CVR, and CTCVR by 1.96%, 0.99%, and 2.97%, respectively. We deployed OneGoal in a production short-video advertising workflow and observed a 4.55% relative lift in CTR.",
+    "categories": [
+      "cs.MM",
+      "cs.CL"
+    ],
+    "published": "2026-11-09",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19085",
+    "pdf_url": "https://arxiv.org/pdf/2612.19085.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Kuaishou"
+    ],
+    "affiliation_lines": [
+      "1KuaiShouInc. 2BeihangUniversity"
+    ],
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对短视频广告推荐场景，提出了结合多模态用户建模与业务目标反馈的广告创意生成框架，属于核心推荐/广告系统应用。",
+    "translation": "OneGoal：对齐商业目标的个性化短视频广告创作",
+    "summary_zh": "提出一种通过多模态用户行为建模捕捉动态偏好，并结合细粒度创意反馈与整体业务绩效进行策略学习的个性化短视频广告生成框架。",
+    "key_points": [
+      "提出一种通过多模态用户行为建模捕捉动态偏好，并结合细粒度创意反馈与整体业务绩效进行策略学习的个性化短视频广告生成框架"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19560",
+    "title": "SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation",
+    "authors": [
+      "Lei Zhang",
+      "Sangqi Zhu",
+      "Jianxin Zhang",
+      "Yuanyuan Ge",
+      "Haipeng Yang",
+      "Fubo Sun",
+      "Hongke Zhao",
+      "Likang Wu"
+    ],
+    "summary": "Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. Existing incomplete-modality methods mitigate performance degradation mainly via feature completion or invariant representation learning. However, they typically operate on holistic modality embeddings and fail to characterize the uneven reliability of fine-grained spectral components under missing conditions, leaving semantic misalignment and cross-modal noise largely underexplored. To address these limitations, we propose SAFIB, a spectral adaptive fusion framework regularized by a frequency-domain information bottleneck. SAFIB decomposes graph-enhanced multimodal representations into modality-wise spectral bands, where frequency components of different orders capture semantic signals at distinct granularities. To improve robustness, we introduce spectral band masking with consistency regularization to reduce the model's sensitivity to unstable frequency components. We further design an adaptive fusion module coupled with frequency-domain information bottleneck regularization, which adaptively emphasizes informative bands while suppressing excessive amplification of redundant and noisy signals. A cross-modal spectral alignment objective is also employed to enforce frequency-wise semantic consistency across modalities. Extensive experiments on three real-world datasets under both missing-modality and cold-start settings demonstrate that SAFIB consistently outperforms state-of-the-art multimodal and incomplete-modality baselines.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-12",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19560",
+    "pdf_url": "https://arxiv.org/pdf/2612.19560.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对多模态推荐系统中的物品模态缺失这一核心实际问题，提出了基于频谱自适应融合的新架构，属于高优先级的核心领域进展。",
+    "translation": "SAFIB：面向不完整多模态推荐的频谱自适应融合与信息瓶颈方法",
+    "summary_zh": "提出一种频谱自适应融合框架，通过将多模态表征分解为不同粒度的频谱分量，利用频域信息瓶颈和一致性正则化机制，在模态缺失场景下自适应地抑制噪声并对齐语义信号。",
+    "key_points": [
+      "提出一种频谱自适应融合框架，通过将多模态表征分解为不同粒度的频谱分量，利用频域信息瓶颈和一致性正则化机制，在模态缺失场景下自适应地抑制噪声并对齐语义信号"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19841",
+    "title": "Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation",
+    "authors": [
+      "Ziyun Huang"
+    ],
+    "summary": "Generative recommendation has become an important direction in recommender systems. During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. The prevailing view is that these difficulties can be addressed by improving RL algorithms or by using a ranking model to provide additional supervision.\n  Our main theorem shows that, for a range of RL algorithms including GRPO, supervised fine-tuning can fully reproduce their effects in no-thinking generative recommenders at substantially lower cost. Its weights are given by a function that depends solely on the probabilities of trajectories with nonzero reward. We call this family of methods Lim-PO. Our experiments demonstrate significant gains in both training performance and efficiency. These results suggest a new approach to designing post-training algorithms for generative recommendation.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-12",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19841",
+    "pdf_url": "https://arxiv.org/pdf/2612.19841.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对生成式推荐系统中的 RL 对齐难题，提出用监督微调替代强化学习的新方法，属于核心推荐算法创新。",
+    "translation": "Lim-PO：利用微调替代强化学习以实现生成式推荐",
+    "summary_zh": "该研究证明了在无思考的生成式推荐器中，仅基于非零奖励轨迹概率的监督微调可完全复现强化学习算法的效果，从而提出了一种更低成本的生成式推荐后训练新范式。",
+    "key_points": [
+      "该研究证明了在无思考的生成式推荐器中，仅基于非零奖励轨迹概率的监督微调可完全复现强化学习算法的效果，从而提出了一种更低成本的生成式推荐后训练新范式"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19667",
+    "title": "Narratives as Guidance Paths: Interest Elicitation for Proactive Recommendation",
+    "authors": [
+      "Denghui Geng",
+      "Hongru Hou",
+      "Tiehua Mei",
+      "Jinhui Huang",
+      "Hengrui Chen",
+      "Ao Xu",
+      "Jiaqing Liang",
+      "Deqing Yang"
+    ],
+    "summary": "Proactive recommendation aims to guide users beyond their existing preferences and cultivate interest in target items. Existing approaches typically achieve this goal through sequences of intermediate item recommendations that progressively bridge users' current preferences to target items. However, such item-centric guidance requires repeated interactions and offers limited flexibility in shaping personalized guidance. We therefore introduce a new paradigm for proactive recommendation that guides users toward target items through a single personalized narrative, termed Narrative-Guided Interest Elicitation (NGIE). However, direct LLM generation often produces repetitive preference justifications or static item descriptions, failing to effectively stimulate further exploration. To address this challenge, NGIE introduces a narrative-guidance harness that enhances LLMs' persuasive effectiveness along three complementary dimensions. Preference-grounded content selection establishes connections between user preferences and target items. Interest-oriented narrative planning orchestrates a progressive persuasion process. Conversational style realization transforms the planned content into natural and engaging narratives. Moreover, we develop an evaluation framework to assess the quality and guiding effectiveness of the narratives. Extensive experiments across three datasets demonstrate that NGIE improves both content quality and guidance effectiveness. Our anonymized code repository is available at https://anonymous.4open.science/r/NGIE-DB5B/ngie_code.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-12",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19667",
+    "pdf_url": "https://arxiv.org/pdf/2612.19667.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对主动推荐场景，提出利用 LLM 生成个性化叙事来引导用户兴趣的新范式，属于 LLM 在推荐系统中的直接应用。",
+    "translation": "叙事作为引导路径：面向主动推荐的兴趣激发方法",
+    "summary_zh": "本文提出一种基于叙事引导的兴趣激发新范式，通过偏好 grounded 内容选择、兴趣导向叙事规划和对话风格实现三个维度增强 LLM 的说服力，以单篇个性化叙事替代传统多轮物品推荐来引导用户探索目标物品。",
+    "key_points": [
+      "本文提出一种基于叙事引导的兴趣激发新范式，通过偏好 grounded 内容选择、兴趣导向叙事规划和对话风格实现三个维度增强 LLM 的说服力，以单篇个性化叙事替代传统多轮物品推荐来引导用户探索目标物品"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19434",
+    "title": "Leveraging Joint Subject-Preheader-Sender Encoding for Transformer based Email Open Rate Prediction",
+    "authors": [
+      "Madhav Sagar Sudam",
+      "Daniel Lorenzo",
+      "Huiyi Tan",
+      "Steven SanPietro",
+      "Ashish Verma"
+    ],
+    "summary": "Open rate prediction is a foundational component of content recommendation in email marketing automation platforms. Subject line, pre-header text and sender details, together constitute the inbox-visible content a recipient sees before deciding whether to open an email. Prior work has relied mainly upon hand-crafted features extracted from subject line alone, leaving pre-header text and sender information entirely unexploited. We present a BERT based regression model that jointly encodes subject line, pre-header text, sender email domain, and industry vertical, all within a single sequence, enabling the model to capture semantic, syntactic, and structural signals. To the best of our knowledge, this is the first attempt to incorporate such a comprehensive representation of signals for open rate estimation. Signals that required hand-crafting earlier, such as, presence of emojis, currency tokens, punctuation patterns, and personalization markers, are all encoded implicitly and learned from data. The model is trained on more than 3.4 million campaigns from more than 43,000 companies spanning across 15 industry verticals with sanitized open signal obtained after removing any bot activity. Our model achieves RMSE of 0.091 and R-squared of 0.63 on the held-out test set, outperforming strong baseline models including XGBoost, Bi-LSTM and SVM trained with TF-IDF, bag of words, word2vec embeddings. Ablation experiments were performed to establish the relative contribution of different input signals. Further, attribution analysis was performed using Integrated Gradients to surface the most influential per-field tokens, providing interpretable, field-level content signals for campaign optimization.",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19434",
+    "pdf_url": "https://arxiv.org/pdf/2612.19434.pdf",
+    "prerank_score": 6,
+    "relevance_score": 8,
+    "reasoning": "该论文明确针对邮件营销中的内容推荐（打开率预测）场景，利用 BERT 联合编码主题、预览文本和发件人信息，属于直接的搜索/推荐应用而非纯 LLM 研究。",
+    "translation": "利用联合主题 - 预览 - 发件人编码进行基于 Transformer 的邮件打开率预测",
+    "summary_zh": "提出一种基于 BERT 的回归模型，通过联合编码邮件主题、预览文本及发件人域等多维信号，隐式学习语义与结构特征以预测用户打开行为。",
+    "key_points": [
+      "提出一种基于 BERT 的回归模型，通过联合编码邮件主题、预览文本及发件人域等多维信号，隐式学习语义与结构特征以预测用户打开行为"
+    ]
+  },
+  {
+    "arxiv_id": "2402.07363",
+    "title": "Strategically-Robust Learning Algorithms for Bidding in First-Price Auctions",
+    "authors": [
+      "Rachitesh Kumar",
+      "Jon Schneider",
+      "Balasubramanian Sivan"
+    ],
+    "summary": "The transition of display advertising to first-price auctions has brought to the fore the fundamental problem of learning to bid in repeated first-price auctions. Advertisers delegate this task to automated bidding algorithms, which bid on their behalf in millions of auctions every day. It is therefore desirable for such algorithms to go beyond just minimizing regret---the typical focus of past work---and act as good proxies that are robust to strategic manipulation by the platform and aligned with the preferences of advertisers. To this end, we design natural Gradient-Ascent-based algorithms that not only achieve the optimal regret rate, but also prevent the platform from extracting more revenue on average than is possible under the optimal mechanism, and make truthful reporting a (nearly) dominant strategy for advertisers. We do so by introducing a novel concave formulation for pure-strategy bidding in first-price auctions, which allows us to achieve strategic robustness without the complex swap-regret machinery of prior work. We also show that our insights extend across feedback structures and auction formats.",
+    "categories": [
+      "cs.GT",
+      "cs.LG"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2402.07363",
+    "pdf_url": "https://arxiv.org/pdf/2402.07363.pdf",
+    "prerank_score": 6,
+    "is_industry": true,
+    "matched_companies": [
+      "Google"
+    ],
+    "affiliation_lines": [
+      "Carnegie Mellon University Google Research Google Research"
+    ],
+    "relevance_score": 6,
+    "reasoning": "论文聚焦广告竞价算法（RecSys/Ads 核心环节），解决第一价格拍卖中的策略鲁棒性问题，虽非深度学习模型创新但业务关联度高；因来自 TAL 额外加 1 分。",
+    "translation": "第一价格拍卖中用于竞价的策略鲁棒学习算法",
+    "summary_zh": "提出一种基于梯度上升的竞价算法，通过新颖的凹函数公式化设计，在实现最优遗憾率的同时防止平台过度提取收益并激励广告主真实报价。",
+    "key_points": [
+      "提出一种基于梯度上升的竞价算法，通过新颖的凹函数公式化设计，在实现最优遗憾率的同时防止平台过度提取收益并激励广告主真实报价"
+    ]
+  },
+  {
+    "arxiv_id": "2611.17726",
+    "title": "Towards High-Performance Multimodal Discovery: Evaluating Retrieval Efficacy and Operational Scalability in Digital Libraries",
+    "authors": [
+      "Krishna Priya",
+      "Sai Navya Jyesta",
+      "Sachith Withana",
+      "Neelesh Karthikeyan",
+      "Beth Plale"
+    ],
+    "summary": "Large-scale digital repositories with million plus digitized volumes serve as vital engines for scientific and scholarly discovery. However, as collections grow, finding specific research or educational material remains a significant challenge. This difficulty is compounded by the multimodal nature of texts, that is, texts which combine dense narrative content with essential illustrative charts, annotated diagrams, and complex layouts. Historically, discovery has been supported by full-text search indexes implemented as inverted indexes (e.g., Lucene or Solr). While these systems scale well for textual strings, they are fundamentally \"blind\" to the semantic nuance of visual information. We explore the benefit of discovery through texts that have been converted to numerical vectors. By representing page images as numerical vectors rather than OCR-extracted text, and doing so for both text and images on a page, we capture both textual and visual semantics while mitigating reverse engineering and copyright infringement concerns. The primary contribution of this research is an evaluation of the multimodal retrieval landscape, encompassing both semantic precision and architectural scalability. Our findings demonstrate that integrating visual and textual features significantly enhances the discovery of relevant material, particularly in domains where diagrammatic content is essential for conceptual understanding. We assess retrieval efficacy, demonstrating that the system achieves sub-linear scalability. Our findings suggest that an optimized vector database configuration is the critical factor in transforming VLM-based embeddings into a production-ready, library-scale discovery solution.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2611.17726",
+    "pdf_url": "https://arxiv.org/pdf/2611.17726.pdf",
+    "prerank_score": 5,
+    "relevance_score": 6,
+    "reasoning": "该文聚焦数字图书馆的多模态检索，属于搜索技术的垂直应用，但缺乏电商/社交等核心推荐场景及架构创新；虽来自中国公司（+1 分），但整体仍属特定领域的多模态检索评估，通用性较弱。",
+    "translation": "面向高性能多模态发现：评估数字图书馆中的检索效能与运营可扩展性",
+    "summary_zh": "提出将页面图像与文本统一转化为数值向量的多模态检索方法，以捕捉视觉语义并解决版权顾虑，重点评估了该方案在大规模数字库中的语义精度与架构可扩展性。",
+    "key_points": [
+      "提出将页面图像与文本统一转化为数值向量的多模态检索方法，以捕捉视觉语义并解决版权顾虑，重点评估了该方案在大规模数字库中的语义精度与架构可扩展性"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19334",
+    "title": "When the Base Model Disbelieves the User: The Authenticity Gap in LLM Personalization",
+    "authors": [
+      "Amir Eskandari",
+      "Farhana Zulkernine"
+    ],
+    "summary": "Large language models (LLMs) produce generic responses by default, while personalization aims to adapt the outputs to an individual user's preferences. A user's preferred style is difficult to articulate explicitly but easier to express through preferences over candidate responses, making Direct Preference Optimization (DPO) a natural approach. However, we show that standard per-user DPO underperforms supervised fine-tuning (SFT) on four of six tasks measured by two metrics each. We trace this failure to the base model, which serves both as the policy initialization and as the frozen reference model during DPO training. The base model assigns higher likelihood to generic responses than to users' authentic responses, creating what we call the Authenticity Gap. We hypothesize that DPO can improve its implicit reward by suppressing generic text without moving toward the target user. The limited per-user training signal is then spent there rather than on making the response more personal. Using a model fine-tuned on data pooled from other users for both initialization and reference addresses task mismatch but pulls each personalized model toward a shared average. We therefore propose DPO-Soup, which uses a weight-space interpolation of the two in both roles. A middle setting fits the task without pulling every user toward that average. With a fixed interpolation coefficient, DPO-Soup outperforms plain DPO on 9 of 12 task-metric evaluations and SFT on 7 of 12. It also outperforms HyPO, ORPO, and SimPO in nearly all cases. Gradient analysis and ablations explain the mechanism. The finding also holds on Llama-3 and Gemma-2.",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19334",
+    "pdf_url": "https://arxiv.org/pdf/2612.19334.pdf",
+    "prerank_score": 6,
+    "relevance_score": 3,
+    "reasoning": "这是一篇纯 LLM 对齐与微调方法的研究，虽提及个性化但未针对推荐/搜索系统的核心环节（如召回、排序），缺乏具体业务场景应用。",
+    "translation": "当基座模型质疑用户时：LLM 个性化中的真实性差距",
+    "summary_zh": "本文揭示了基座模型偏好通用回复导致的“真实性差距”阻碍了 DPO 在个性化中的效果，并提出通过权重空间插值构建 DPO-Soup 方法来平衡任务适配与用户特异性。",
+    "key_points": [
+      "本文揭示了基座模型偏好通用回复导致的“真实性差距”阻碍了 DPO 在个性化中的效果，并提出通过权重空间插值构建 DPO-Soup 方法来平衡任务适配与用户特异性"
+    ]
+  },
+  {
+    "arxiv_id": "2508.15335",
+    "title": "RETAIL: Towards Real-world Travel Planning for Large Language Models",
+    "authors": [
+      "Bin Deng",
+      "Yizhe Feng",
+      "Zeming Liu",
+      "Qing Wei",
+      "Xiangrong Zhu",
+      "Shuai Chen",
+      "Yuanfang Guo",
+      "Yunhong Wang"
+    ],
+    "summary": "Although large language models have enhanced automated travel planning abilities, current systems remain misaligned with real-world scenarios. First, they assume users provide explicit queries, while in reality requirements are often implicit. Second, existing solutions ignore diverse environmental factors and user preferences, limiting the feasibility of plans. Third, systems can only generate plans with basic POI arrangements, failing to provide all-in-one plans with rich details. To mitigate these challenges, we construct a novel dataset \\textbf{RETAIL}, which supports decision-making for implicit queries while covering explicit queries, both with and without revision needs. It also enables environmental awareness to ensure plan feasibility under real-world scenarios, while incorporating detailed POI information for all-in-one travel plans. Furthermore, we propose a topic-guided multi-agent framework, termed TGMA. Our experiments reveal that even the strongest existing model achieves merely a 1.0% pass rate, indicating real-world travel planning remains extremely challenging. In contrast, TGMA demonstrates substantially improved performance 2.72%, offering promising directions for real-world travel planning.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2025-08-21",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2508.15335",
+    "pdf_url": "https://arxiv.org/pdf/2508.15335.pdf",
+    "prerank_score": 8,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 应用研究，专注于旅行规划任务，未涉及推荐系统或搜索引擎的核心技术（如召回、排序、用户建模），因此相关性极低。",
+    "translation": "RETAIL：面向大语言模型的现实世界旅行规划",
+    "summary_zh": "本文提出 RETAIL 数据集和主题引导的多智能体框架 TGMA，旨在解决大模型在隐式查询理解、环境感知及生成详细旅行计划方面的不足。",
+    "key_points": [
+      "本文提出 RETAIL 数据集和主题引导的多智能体框架 TGMA，旨在解决大模型在隐式查询理解、环境感知及生成详细旅行计划方面的不足"
+    ]
+  },
+  {
+    "arxiv_id": "2612.19664",
+    "title": "Do Neural Retrievers Struggle with Morphological Mismatch in Indonesian?",
+    "authors": [
+      "Yohanes Andre Setiawan"
+    ],
+    "summary": "Dedicated retrieval models are often built for morphologically rich, lower-resource languages, on the assumption that off-the-shelf multilingual models serve them poorly. Indonesian is a good test of that assumption. It builds words with many prefixes and suffixes, but it is written in Latin script and is well represented in pretraining, so it is morphologically rich without being low-resource. We evaluate fourteen off-the-shelf retrieval setups, from BM25 to commercial embedding APIs, on the Wikipedia-based MIRACL-id and mr-TyDi-id collections. We compare queries with high and low morphological mismatch, meaning the query and its relevant passages use different forms of the same root. No neural setup scores significantly lower on high-mismatch queries than on low-mismatch ones. BM25 without its Indonesian stemmer, which we use as a positive control, does score lower on MIRACL-id, by about 10 nDCG@10 points, and on both benchmarks the stemmer helps much more on high-mismatch queries. The test can therefore detect a penalty of that size, and no neural setup shows one. Most mismatch in these benchmarks is mild, so our result does not cover strong mismatch.",
+    "categories": [
+      "cs.IR",
+      "cs.CL"
+    ],
+    "published": "2026-12-12",
+    "updated": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.19664",
+    "pdf_url": "https://arxiv.org/pdf/2612.19664.pdf",
+    "prerank_score": 8,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 NLP/信息检索研究，专注于印尼语形态学对检索的影响，缺乏推荐系统应用场景，且未涉及 LLM 在推荐中的直接应用。",
+    "translation": "神经检索器在印尼语的形态不匹配中会受阻吗？",
+    "summary_zh": "本文评估了多种现成检索模型在印尼语形态不匹配查询上的表现，发现神经检索模型并未像传统 BM25 那样因形态差异而显著性能下降。",
+    "key_points": [
+      "本文评估了多种现成检索模型在印尼语形态不匹配查询上的表现，发现神经检索模型并未像传统 BM25 那样因形态差异而显著性能下降"
+    ]
+  }
+]

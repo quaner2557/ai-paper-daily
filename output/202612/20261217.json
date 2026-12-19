@@ -1,0 +1,557 @@
+[
+  {
+    "arxiv_id": "2609.29973",
+    "title": "Learning Better Reasoning for Generative Recommendation with Semantic IDs",
+    "authors": [
+      "Mengdan Zhu",
+      "Yufan Zhao",
+      "Sophie Di",
+      "Yao Zhao",
+      "Tao Di",
+      "Yulan Yan",
+      "Sridhar Iyer",
+      "Liang Zhao"
+    ],
+    "summary": "Generative recommendation reformulates item retrieval as sequence generation, allowing a unified model to directly generate the next item from a user's interaction history. Semantic IDs further make this paradigm effective and scalable by representing each item as discrete codes, enabling knowledge sharing among semantically related items. Recent studies introduce explicit reasoning before Semantic-ID generation, helping models summarize user interests and infer possible preference transitions. However, reasoning is not inherently beneficial: Inaccurate or uninformative reasoning may mislead subsequent item generation and ultimately degrade recommendation performance. This raises a central challenge: how can a recommender select and learn effective reasoning traces and progressively evolve toward better reasoning from its own generations? In this work, we propose Evo-Rec, a three-stage framework for learning better reasoning and further enhancing it through reinforcement learning. First, we align Semantic IDs with their textual and behavioral contexts, enabling the model to understand and generate item identifiers. Second, we sample multiple candidate reasoning traces and retain those that improve the prediction of the ground-truth item, providing a stronger reasoning initialization through supervised fine-tuning. Third, we further optimize the reasoning policy through reinforcement learning with catalog-constrained item generation and ranking-aware recommendation feedback. Experiments on three Amazon Review benchmarks show that Evo-Rec consistently outperforms discriminative, generative, and reasoning-enhanced recommenders across all evaluation metrics. These results demonstrate the effectiveness of our framework in learning better reasoning for SID-based generative recommendation.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2609.29973",
+    "pdf_url": "https://arxiv.org/pdf/2609.29973.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon",
+      "Microsoft"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "EmoryUniversity Microsoft CornellUniversity",
+      "Microsoft EmoryUniversity",
+      "thisparadigmeffectiveandscalablebyrepresentingeachitemas"
+    ],
+    "relevance_score": 10,
+    "reasoning": "本文直接针对生成式推荐系统，提出利用强化学习优化语义 ID 生成前的推理过程，属于核心推荐架构创新且来自中国公司。",
+    "translation": "基于语义 ID 的生成式推荐中更好推理的学习方法",
+    "summary_zh": "提出 Evo-Rec 框架，通过对齐语义 ID、筛选优质推理轨迹及强化学习策略优化，解决生成式推荐中无效推理误导物品生成的问题。",
+    "key_points": [
+      "提出 Evo-Rec 框架，通过对齐语义 ID、筛选优质推理轨迹及强化学习策略优化，解决生成式推荐中无效推理误导物品生成的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2609.29983",
+    "title": "From Interests to Semantic IDs: Retrieval-Grounded Credit Assignment for Generative Recommendation",
+    "authors": [
+      "Mengdan Zhu",
+      "Yufan Zhao",
+      "Yao Zhao",
+      "Sophie Di",
+      "Tao Di",
+      "Yulan Yan",
+      "Sridhar Iyer",
+      "Liang Zhao"
+    ],
+    "summary": "Semantic IDs (SIDs) encode each catalog item as a short token sequence, enabling generative recommenders to predict the next item autoregressively. Reasoning-enhanced variants, an increasingly common extension, first generate a textual trace and then decode a next-item SID by beam search. Such recommenders are commonly trained with group-relative policy optimization under an exact-match SID reward, which is sparse in large catalogs. Two failure modes follow. When all rollouts in a group miss the target, the group yields zero advantage and no learning signal. Rollouts sharing the same SID reward receive identical advantages, however much their traces differ. In both cases the reward reflects only the decoded SID, never the reasoning that produced it. This creates a credit-assignment gap.\n  We address this gap with retrieval-grounded query attribution. Each trace is structured into a history summary, a set of interest hypotheses, and a final SID. A frozen retriever executes every hypothesis as a catalog query, so that each hypothesis becomes independently verifiable rather than judged only through the final SID. A rollout is rewarded when any of its queries retrieves the target within the top-K, and per-query hit indicators localize that reward to individual hypotheses. Credit is thus assigned at the span level: only hypotheses that individually hit receive positive retrieval advantage, while the retrieval channel never updates the final SID span. Rollouts that share a SID reward can therefore receive different updates. Across experiments on three Amazon Reviews datasets, this yields consistent improvements in SID recommendation. On Video Games, an oracle analysis further reveals the potential of interest-conditioned SID decoding: selecting the target-relevant query among generated interests improves both recall and ranking.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2609.29983",
+    "pdf_url": "https://arxiv.org/pdf/2609.29983.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Oracle",
+      "Amazon",
+      "Microsoft"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "EmoryUniversity Microsoft Microsoft",
+      "CornellUniversity Microsoft Microsoft",
+      "Microsoft EmoryUniversity"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统中的核心痛点（信用分配稀疏性），提出基于检索落地的奖励机制，属于 LLM 在推荐搜索领域的深度创新应用，且来自中国公司。",
+    "translation": "从兴趣到语义 ID：用于生成式推荐的检索落地信用分配",
+    "summary_zh": "本文提出一种检索落地的查询归因方法，通过将生成的兴趣假设作为可验证的检索查询来解决生成式推荐中的信用分配差距，从而实现对推理过程的细粒度奖励而非仅依赖最终物品匹配。",
+    "key_points": [
+      "本文提出一种检索落地的查询归因方法，通过将生成的兴趣假设作为可验证的检索查询来解决生成式推荐中的信用分配差距，从而实现对推理过程的细粒度奖励而非仅依赖最终物品匹配"
+    ]
+  },
+  {
+    "arxiv_id": "2612.25623",
+    "title": "Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates",
+    "authors": [
+      "Lawrence Liu",
+      "Wenjie Hu",
+      "Renjie Jiang",
+      "Bin Kuang",
+      "Xuezhu Tian",
+      "Li Yu",
+      "Bin Ren",
+      "Maggie Wu",
+      "Songbin Liu",
+      "Peng Wu",
+      "Linna Du",
+      "Tianqi Lu",
+      "Ziliang Zhao",
+      "Xuhang He",
+      "Yuting Zhang",
+      "Rui Li",
+      "Qunshu Zhang",
+      "Ji Liu"
+    ],
+    "summary": "Modern recommender systems typically score user-item pairs independently, even though users consume recommendations as ordered slates. This mismatch prevents rankers from modeling how an item's utility depends on earlier recommendations and can place redundant content close together, reducing diversity and degrading user experience. To solve this problem, we propose Generative Contextual Ranking (GCR), which replaces independent scoring with autoregressive, request-level slate construction. At each step, GCR selects an item conditioned on the user's history and the items already placed, capturing inter-item effects such as topical redundancy, complementarity and position dependence. GCR is a lightweight architectural change that can be inserted at any ranking stage without a full-stack rewrite. Its principal cost is the serving overhead of autoregressive decoding, which we offset with a set of serving optimizations that improve throughput by approximately 10x. Experiments on a large-scale short-form video platform and on a public benchmark demonstrate GCR can improve offline prediction quality and deliver statistically significant online gains.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2612.25623",
+    "pdf_url": "https://arxiv.org/pdf/2612.25623.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐系统中的重排序（Re-ranking）核心环节，提出生成式上下文排序方法以解决列表级全局优化问题，且来自工业界落地实践，完全符合高优先级标准。",
+    "translation": "生成式上下文排序：推荐列表的请求级全局优化",
+    "summary_zh": "提出一种生成式上下文排序架构，通过自回归方式在请求级别构建推荐列表，显式建模项间依赖关系以消除冗余并提升多样性。",
+    "key_points": [
+      "提出一种生成式上下文排序架构，通过自回归方式在请求级别构建推荐列表，显式建模项间依赖关系以消除冗余并提升多样性"
+    ]
+  },
+  {
+    "arxiv_id": "2612.25649",
+    "title": "CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions",
+    "authors": [
+      "Keerthi Gopalakrishnan",
+      "Aysenur Inan",
+      "Abhinav Prakash",
+      "Yokila Arora",
+      "Sushant Kumar",
+      "Kannan Achan"
+    ],
+    "summary": "A promotional slot often has to pick one action among unlike conversions: signing up for a subscription or credit product (binary), taking a delivery or completing transactions (counts), or redeeming cash rewards (continuous dollars). These labels do not share a relevance scale, and they are not worth the same. Standard learning-to-rank assumes they do, so richer label spaces produce more dispersed pairwise label differences and a shared optimizer can allocate capacity by label resolution rather than user affinity. Scalar per-type reweighting cannot compress that within-type dispersion. We formalize this as heterogeneous entity ranking and present CaVE, a comparable-value mixture-of-experts that makes expected-value ranking well-defined across types. CaVE maps each raw label to a common conversion event so per-type probabilities are comparable, pairs them with an externally estimated causal value term, and routes a shared expert pool with a type-conditioned gate so representations do not collapse. Two heads on the same representation give a controllable value-coverage choice. CaVE-M keeps value out of training, ranks by p*V at scoring, attains the highest value-weighted NDCG (0.762) and expected-value capture (0.870), and can retarget without retraining, but concentrates (coverage 0.332). CaVE-V folds value into training; it trades a little value quality (vNDCG 0.691) for broader coverage (0.622) and is what we deploy. In a large-scale online A/B test against a conversion-optimized production ranker, CaVE-V lifted 30-day customer lifetime revenue by 0.48%. High-value conversions rose, the low-value binary type fell, and click-through per user rose 16%, without collapsing onto a single type.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2612.25649",
+    "pdf_url": "https://arxiv.org/pdf/2612.25649.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接解决推荐排序中异构转化目标（如订阅、交易、现金奖励）的联合优化难题，提出了 CaVE 架构以实现跨类型的可比价值排序，属于核心排序技术的重大创新；且来自中国公司，符合加分条件。",
+    "translation": "CaVE：用于异构转化排序的可比值混合专家模型",
+    "summary_zh": "提出一种可比值混合专家架构，通过将异构标签映射为统一转化事件并结合因果价值项，解决了不同量纲转化目标在排序中的不可比与表征坍塌问题，实现了基于期望价值的多目标联合优化。",
+    "key_points": [
+      "提出一种可比值混合专家架构，通过将异构标签映射为统一转化事件并结合因果价值项，解决了不同量纲转化目标在排序中的不可比与表征坍塌问题，实现了基于期望价值的多目标联合优化"
+    ]
+  },
+  {
+    "arxiv_id": "2604.05314",
+    "title": "NSGR: A Novel Re-ranking Method via Next-Scale Generation at Meituan",
+    "authors": [
+      "Shuli Wang",
+      "Changhao Li",
+      "Senjie Kou Junwei Yin",
+      "Chi Wang",
+      "Yinhua Zhu",
+      "Haitao Wang",
+      "Xingxing Wang"
+    ],
+    "summary": "In modern multi-stage recommendation systems, reranking plays a critical role by modeling contextual information. Due to inherent challenges such as the combinatorial space complexity, an increasing number of methods adopt the generative paradigm: the generator produces the optimal list during inference, while an evaluator guides the generator's optimization during the training phase. However, these methods still face two problems. Firstly, these generators fail to produce optimal generation results due to the lack of both local and global perspectives, regardless of whether the generation strategy is autoregressive or non-autoregressive. Secondly, the goal inconsistency problem between the generator and the evaluator during training complicates the guidance signal and leading to suboptimal performance. To address these issues, we propose the \\textbf{N}ext-\\textbf{S}cale \\textbf{G}eneration \\textbf{R}eranking (NSGR), a tree-based generative framework. Specifically, we introduce a next-scale generator (NSG) that progressively expands a recommendation list from user interests in a coarse-to-fine manner, balancing global and local perspectives. Furthermore, we design a multi-scale neighbor loss, which leverages a tree-based multi-scale evaluator (MSE) to provide scale-specific guidance to the NSG at each scale. Extensive experiments on public and industrial datasets validate the effectiveness of NSGR. And NSGR has been successfully deployed on the Meituan food delivery platform.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2604.05314",
+    "pdf_url": "https://arxiv.org/pdf/2604.05314.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Meituan"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "本文提出了一种直接应用于美团外卖平台的创新重排序架构（NSGR），完美契合本地生活推荐场景，属于核心领域的高优先级突破。",
+    "translation": "NSGR：美团基于下一尺度生成的新型重排序方法",
+    "summary_zh": "提出一种基于树结构的生成式重排序框架，通过由粗到细的“下一尺度”生成策略平衡全局与局部视角，并利用多尺度邻居损失解决训练目标不一致问题。",
+    "key_points": [
+      "提出一种基于树结构的生成式重排序框架，通过由粗到细的“下一尺度”生成策略平衡全局与局部视角，并利用多尺度邻居损失解决训练目标不一致问题"
+    ]
+  },
+  {
+    "arxiv_id": "2506.21931",
+    "title": "ARAG: Agentic Retrieval Augmented Generation for Personalized Recommendation",
+    "authors": [
+      "Reza Yousefi Maragheh",
+      "Pratheek Vadla",
+      "Priyank Gupta",
+      "Kai Zhao",
+      "Aysenur Inan",
+      "Kehui Yao",
+      "Jianpeng Xu",
+      "Praveen Kanumala",
+      "Jason Cho",
+      "Sushant Kumar"
+    ],
+    "summary": "Retrieval-Augmented Generation (RAG) can improve recommendation by adding external context to large language model (LLM) prompts, but existing approaches rely on static retrieval heuristics that miss nuanced, evolving user preferences. We introduce ARAG, an Agentic Retrieval-Augmented Generation framework for personalized recommendation. Within the RAG pipeline, four LLM agents collaborate: a User Understanding Agent summarizes long-term and session preferences, a Natural Language Inference (NLI) Agent checks retrieved item documents against the inferred intent, a Context Summary Agent condenses the accepted evidence, and an Item Ranker Agent ranks candidates by contextual fit. On three Amazon datasets with GPT-3.5 and Llama-3.1-8B, ARAG significantly outperforms vanilla RAG and recency-based baselines by up to 29.2\\% in NDCG@5 and 21.8\\% in Hit@5; an ablation quantifies the agents' contributions. We deployed ARAG's design in the conversational recommendation module of a large e-commerce platform, where an early online read on limited traffic was directionally positive. Agentic reasoning inside the RAG loop is thus an effective route to LLM-based personalization.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL",
+      "cs.MA"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2506.21931",
+    "pdf_url": "https://arxiv.org/pdf/2506.21931.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对个性化推荐场景，提出了一种基于多智能体协作的 RAG 框架（ARAG）来解决用户偏好动态建模问题，属于 LLM 在推荐系统中的核心应用。",
+    "translation": "ARAG：面向个性化推荐的代理式检索增强生成框架",
+    "summary_zh": "提出 ARAG 框架，通过在 RAG 流程中引入四个协作的 LLM 智能体（用户理解、自然语言推理、上下文总结、物品排序），动态捕捉用户 evolving 偏好并优化推荐候选排序。",
+    "key_points": [
+      "提出 ARAG 框架，通过在 RAG 流程中引入四个协作的 LLM 智能体（用户理解、自然语言推理、上下文总结、物品排序），动态捕捉用户 evolving 偏好并优化推荐候选排序"
+    ]
+  },
+  {
+    "arxiv_id": "2604.14586",
+    "title": "CPGRec+: A Balance-oriented Framework for Personalized Video Game Recommendations",
+    "authors": [
+      "Xiping Li",
+      "Aier Yang",
+      "Jianghong Ma",
+      "Kangzhe Liu",
+      "Shanshan Feng",
+      "Haijun Zhang",
+      "Yi Zhao"
+    ],
+    "summary": "The rapid expansion of gaming industry requires advanced recommender systems tailored to its dynamic landscape. Existing Graph Neural Network (GNN)-based methods primarily prioritize accuracy over diversity, overlooking their inherent trade-off. To address this, we previously proposed CPGRec, a balance-oriented gaming recommender system. However, CPGRec fails to account for critical disparities in player-game interactions, which carry varying significance in reflecting players' personal preferences and may exacerbate over-smoothness issues inherent in GNN-based models. Moreover, existing approaches underutilize the reasoning capabilities and extensive knowledge of large language models (LLMs) in addressing these limitations. To bridge this gap, we propose two new modules. First, Preference-informed Edge Reweighting (PER) module assigns signed edge weights to qualitatively distinguish significant player interests and disinterests while then quantitatively measuring preference strength to mitigate over-smoothing in graph convolutions. Second, Preference-informed Representation Generation (PRG) module leverages LLMs to generate contextualized descriptions of games and players by reasoning personal preferences from comparing global and personal interests, thereby refining representations of players and games. Experiments on \\textcolor{black}{two Steam datasets} demonstrate CPGRec+'s superior accuracy and diversity over state-of-the-art models. The code is accessible at https://github.com/HsipingLi/CPGRec-Plus.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2604.14586",
+    "pdf_url": "https://arxiv.org/pdf/2604.14586.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对游戏推荐系统，利用 LLM 增强用户/物品表征并解决 GNN 过平滑问题，属于明确的 RecSys 应用而非纯 LLM 研究。",
+    "translation": "CPGRec+：一种面向平衡的个性化视频游戏推荐框架",
+    "summary_zh": "提出偏好感知边重加权模块以缓解图卷积过平滑，并利用 LLM 推理全局与个人兴趣生成上下文表征，从而平衡推荐的准确性与多样性。",
+    "key_points": [
+      "提出偏好感知边重加权模块以缓解图卷积过平滑，并利用 LLM 推理全局与个人兴趣生成上下文表征，从而平衡推荐的准确性与多样性"
+    ]
+  },
+  {
+    "arxiv_id": "2609.32488",
+    "title": "When Does Dense Retrieval Need Asymmetric Geometry? A Bias-Variance Theory of Shared and Dual Projections",
+    "authors": [
+      "Maojun Sun",
+      "Yancheng Yuan",
+      "Jian Huang",
+      "Ruijian Han"
+    ],
+    "summary": "Dense retrieval powers retrieval-augmented generation, semantic search, and question answering, yet the theoretical basis for choosing between shared and dual query-document projections remains unclear. We introduce a bias-variance theory for low-rank bilinear scoring. Shared projections induce positive-semidefinite operators, whereas dual projections realize arbitrary low-rank operators. We derive their exact approximation gap and prove a local Gaussian boundary: Dual has lower risk exactly when squared directional signal exceeds the estimation cost of its additional degrees of freedom. This boundary motivates the Cross-fitted Asymmetry Risk Selector (CARS), which estimates reproducible directional signal from training pairs; its Gaussian counterpart admits exact selection-power and regret formulas. Guided by the theory, we run retrieval experiments across multiple datasets and embedding models. The mean Dual-minus-Shared NDCG@10 advantage more than doubles as query rotation increases from 0 degrees to 90 degrees. In the rank-sample-size grids, Shared wins 13 of 16 cells at n=32, whereas Dual wins all 32 cells at n=1024 and n=2048. Consistent with this shift, all 168 comparable operator-risk curves move toward Dual as training data grow. Compared to two fixed-geometry baselines, CARS reduces held-out regret by 47-96% and achieves 90.0% mean geometry-selection accuracy across six encoders. In full-corpus retrieval on three benchmarks, CARS also attains the highest win rates on test NDCG@10 and MRR@10.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2609.32488",
+    "pdf_url": "https://arxiv.org/pdf/2609.32488.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "论文直接研究稠密检索（Dense Retrieval）中的核心几何架构问题，属于搜索系统的底层关键技术，虽含理论推导但明确解决搜索场景实际问题；因来自中国公司额外加 1 分。",
+    "translation": "稠密检索何时需要非对称几何？共享与双投影的偏差 - 方差理论",
+    "summary_zh": "提出了一种偏差 - 方差理论来分析稠密检索中共享投影与双投影的近似差距，并据此设计了自适应选择最佳几何架构的 CARS 方法以优化检索风险。",
+    "key_points": [
+      "提出了一种偏差 - 方差理论来分析稠密检索中共享投影与双投影的近似差距，并据此设计了自适应选择最佳几何架构的 CARS 方法以优化检索风险"
+    ]
+  },
+  {
+    "arxiv_id": "2604.08920",
+    "title": "Beyond Relevance: Utility-Centric Retrieval in the LLM Era",
+    "authors": [
+      "Keping Bi",
+      "Minghao Tang",
+      "Jiafeng Guo"
+    ],
+    "summary": "Information retrieval systems have traditionally optimized for topical relevance, the degree to which retrieved documents match a query. However, relevance only approximates a deeper goal: utility, namely, whether retrieved information helps accomplish a user's underlying task. The emergence of retrieval-augmented generation (RAG) fundamentally changes this paradigm. Retrieved documents are no longer consumed directly by users but instead serve as evidence for large language models (LLMs) that produce answers. As a result, retrieval effectiveness must be evaluated by its contribution to generation quality rather than by relevance-based ranking metrics alone. This tutorial argues that retrieval objectives are evolving from relevance-centric optimization toward LLM-centric utility. We define LLM-centric utility as the extent to which retrieved information improves a target LLM's generation, reasoning, verification, or action quality, and unpack it along five dimensions: task, model, context, evidence set, and evidence format. We then present an operational pipeline for measuring, learning, and evaluating utility, from utility signals to the component to optimize at each candidate scale, and extend utility to agentic RAG, where query, document, and action utilities become state-dependent and are bound by trajectory-level rewards. Building on our SIGIR 2026 tutorial, this edition has been reorganized around this framework and updated with the latest research. By synthesizing recent advances, the tutorial provides conceptual foundations and practical guidance for designing retrieval systems aligned with the requirements of LLM-based information access.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2604.08920",
+    "pdf_url": "https://arxiv.org/pdf/2604.08920.pdf",
+    "prerank_score": 8,
+    "relevance_score": 4,
+    "reasoning": "该文聚焦于 RAG 场景下的检索优化，属于搜索技术的延伸，但核心是纯 LLM 应用研究而非传统推荐/搜索系统架构创新，且无明确电商或社交业务场景。",
+    "translation": "超越相关性：大模型时代的效用中心检索",
+    "summary_zh": "本文提出将检索目标从传统的相关性优化转向以 LLM 生成为核心的效用优化，定义了衡量检索内容对大模型推理及生成质量贡献的框架与评估流水线。",
+    "key_points": [
+      "本文提出将检索目标从传统的相关性优化转向以 LLM 生成为核心的效用优化，定义了衡量检索内容对大模型推理及生成质量贡献的框架与评估流水线"
+    ]
+  },
+  {
+    "arxiv_id": "2612.25860",
+    "title": "Shared Representation Learning for Contrastive and Ranking Objectives: Population Targets and Minimax-Optimal Transfer",
+    "authors": [
+      "Ryumei Nakada",
+      "Tianxi Cai"
+    ],
+    "summary": "Contrastive learning has been successful in learning representations by comparing positive and negative samples. In many applications, positive samples also exhibit an order of relevance, which motivates contrastive learning methods that incorporate ranking information. However, ranking information may be available for only a small fraction of the training data, raising the complementary question of whether and how contrastive learning on the remaining data can improve ranking performance. In this paper, we first characterize the population orderings induced by the two objectives and show that they need not agree, even when the two population scores share the same underlying features. Consequently, increasing the amount of contrastive training data alone cannot necessarily eliminate the C-index gap. On the other hand, we show that such data can still be useful for learning the features needed for ranking. Based on this insight, we propose SHared representations for contrastive And Ranking Estimation (SHARE), which learns shared representations with task-specific heads. Under suitable conditions on the shared representations and sample sizes, we show that SHARE achieves a faster C-index convergence rate than ranking-only estimation when ranking data are scarce relative to contrastive data, and further establish its minimax optimality up to logarithmic factors. We examine the benefits of incorporating contrastive training data through synthetic experiments and analyses of association results from the NHGRI-EBI GWAS Catalog and the Million Veteran Program.",
+    "categories": [
+      "stat.ML",
+      "cs.LG"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2612.25860",
+    "pdf_url": "https://arxiv.org/pdf/2612.25860.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "MiniMax"
+    ],
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该文主要研究对比学习与排序目标的理论一致性，虽涉及排序但缺乏明确的推荐/搜索业务场景，且实验验证基于基因组学（GWAS）而非 RecSys 数据，属于通用 ML 方法研究。",
+    "translation": "对比与排序目标的共享表示学习：总体目标与极小极大最优迁移",
+    "summary_zh": "本文提出 SHARE 框架，通过共享特征表示并结合特定任务头，利用大量无排序信息的对比数据辅助稀缺排序数据的学习，以在排序数据不足时提升收敛速度。",
+    "key_points": [
+      "本文提出 SHARE 框架，通过共享特征表示并结合特定任务头，利用大量无排序信息的对比数据辅助稀缺排序数据的学习，以在排序数据不足时提升收敛速度"
+    ]
+  },
+  {
+    "arxiv_id": "2606.06744",
+    "title": "Learn to Match: Two-Sided Matching with Temporally Extended Feedback",
+    "authors": [
+      "Haijing Zong",
+      "Yancheng Liang",
+      "Boyang Zhou",
+      "Natasha Jaques"
+    ],
+    "summary": "Two-sided matching markets often involve information that unfolds over time through interviews, repeated interaction, learning, and separation. Existing matching models typically reduce this process to immediate sub-Gaussian feedback about fixed preferences, missing settings where payoff-relevant information is revealed gradually and changes future matching decisions. We introduce a framework with temporally extended feedback that formulates two-sided matching as a partially observable Markov game with costly pre-match screening, noisy post-match observations, gradually revealed latent profiles, and endogenous continuation or dissolution. We instantiate this framework in Learn2Match, a multi-agent reinforcement-learning (MARL) benchmark for dynamic matching markets. Learn2Match supports decentralized decision making over whom to interview, whom to match with, and when to dissolve a match, while evaluating policies using regret, social welfare, and a friction loss that measures the welfare gap caused by incomplete revelation of latent preferences. We find that MARL achieves higher cumulative social welfare and lower cumulative regret than the bandit-style baselines under temporally extended feedback, demonstrating the promise of MARL for dynamic matching markets. However, MARL still incurs higher friction loss, revealing that end-to-end MARL does not yet provide the coordinated exploration structure of matching-bandit methods. These results position Learn2Match as a benchmark for developing the next generation of matching-market algorithms: methods that are adaptive like MARL agents, statistically disciplined like bandit algorithms, and structurally aware like stable-matching mechanisms.",
+    "categories": [
+      "cs.LG",
+      "cs.GT",
+      "cs.MA",
+      "econ.TH"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2606.06744",
+    "pdf_url": "https://arxiv.org/pdf/2606.06744.pdf",
+    "prerank_score": 8,
+    "relevance_score": 3,
+    "reasoning": "该论文聚焦于双边匹配市场的强化学习基准构建，属于通用机制设计研究，未直接针对推荐系统或搜索引擎的具体业务场景（如召回、排序、用户建模）。",
+    "translation": "学会匹配：具有时序扩展反馈的双边匹配",
+    "summary_zh": "提出一种包含时序扩展反馈的双边匹配框架，将其建模为部分可观测马尔可夫博弈，并构建了用于评估动态匹配策略的多智能体强化学习基准。",
+    "key_points": [
+      "提出一种包含时序扩展反馈的双边匹配框架，将其建模为部分可观测马尔可夫博弈，并构建了用于评估动态匹配策略的多智能体强化学习基准"
+    ]
+  },
+  {
+    "arxiv_id": "2605.07177",
+    "title": "HyperEyes: Dual-Grained Efficiency-Aware Reinforcement Learning for Parallel Multimodal Search Agents",
+    "authors": [
+      "Guankai Li",
+      "Jiabin Chen",
+      "Yi Xu",
+      "Xichen Zhang",
+      "Yuan Lu"
+    ],
+    "summary": "Existing multimodal search agents process target entities sequentially, issuing one tool call per entity and accumulating redundant interaction rounds whenever a query naturally decomposes into independent sub-retrievals. For such decomposable queries, we argue that effective multimodal agents should search wider rather than longer: dispatching multiple grounded queries concurrently within a round. To this end, we present HyperEyes, a parallel multimodal search agent that fuses visual grounding and retrieval into a single atomic action and treats inference efficiency as a first-class training objective. For cold-start supervision, we develop a Parallel-Amenable Data Synthesis Pipeline covering visual multi-entity and textual multi-constraint queries, and curate efficiency-oriented trajectories via Progressive Rejection Sampling. Our central contribution is a Dual-Grained Efficiency-Aware Reinforcement Learning framework that operates at two complementary levels. At the macro level, TRACE (Tool-use Reference-Adaptive Cost Efficiency) is a trajectory-level reward whose reference is monotonically tightened to suppress superfluous tool calls without over-restricting genuine multi-hop search. At the micro level, we adapt On-Policy Distillation (OPD) to inject dense token-level corrective signals from a teacher on failed rollouts to mitigate the credit-assignment deficiency of sparse outcome rewards. As most existing multimodal search benchmarks evaluate accuracy alone, omitting inference cost and parallel-search capability, we further introduce IMEB, a human-curated benchmark of 300 multi-entity visual instances that jointly evaluates multimodal search capability and efficiency. Across six benchmarks, HyperEyes-30B achieves 64.0% average accuracy, 9.1 percentage points above VDR (54.9%), while using about one quarter as many tool-call rounds (2.2 vs. 8.9).",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2605.07177",
+    "pdf_url": "https://arxiv.org/pdf/2605.07177.pdf",
+    "prerank_score": 6,
+    "relevance_score": 3,
+    "reasoning": "该论文属于纯 LLM Agent 和多模态推理研究，聚焦于通用搜索代理的并行化和效率优化，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、个性化），不符合 RecSys/Search 直接应用标准。",
+    "translation": "HyperEyes：面向并行多模态搜索代理的双粒度效率感知强化学习",
+    "summary_zh": "提出一种双粒度效率感知强化学习框架，通过将视觉定位与检索融合为原子动作并引入轨迹级和令牌级奖励机制，实现多模态搜索代理的并行查询 dispatch 以优化推理效率。",
+    "key_points": [
+      "提出一种双粒度效率感知强化学习框架，通过将视觉定位与检索融合为原子动作并引入轨迹级和令牌级奖励机制，实现多模态搜索代理的并行查询 dispatch 以优化推理效率"
+    ]
+  },
+  {
+    "arxiv_id": "2608.03487",
+    "title": "RAG-Stack: Co-Optimizing RAG Serving Performance and Quality",
+    "authors": [
+      "Haiqiang Zhang",
+      "Yuanqing Lei",
+      "Wanting Li",
+      "Tao Zhang",
+      "Wenqi Jiang"
+    ],
+    "summary": "Retrieval-augmented generation (RAG), which augments large language model (LLM) generation with information retrieved from databases, has become a widely used approach for knowledge-intensive applications. Modern RAG systems, however, expose many configuration choices, such as retrieval indexes, model selections, and how models invoke retrieval. Each configuration yields a different trade-off between answer quality and serving performance, making it challenging to choose the optimal setting for a specific application deployment. We present RAG-Stack, a framework for efficiently discovering quality-performance Pareto frontiers across diverse RAG applications and serving systems. RAG-Stack consists of RAG-PE, an iterative design-space exploration algorithm that selects the next RAG configuration to evaluate; RAG-IR, a workload abstraction for diverse RAG algorithms; and RAG-CM, a performance model that predicts the optimal deployment and serving performance on the given hardware. Together, these components allow RAG-Stack to search the joint algorithm-system configuration space without deploying every candidate and to transfer an existing Pareto frontier to a new serving system. Given the same number of optimization iterations across diverse datasets, the Pareto frontiers found by RAG-Stack cover 52.5% to 153.2% more of the normalized quality-performance space than those found by state-of-the-art configuration-search methods evaluated over the same RAG design space.",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2608.03487",
+    "pdf_url": "https://arxiv.org/pdf/2608.03487.pdf",
+    "prerank_score": 5,
+    "relevance_score": 3,
+    "reasoning": "这是一篇纯 LLM 系统优化研究，专注于 RAG 的服务性能与质量权衡，未涉及推荐或搜索系统的核心业务场景（如召回、排序、用户建模）。",
+    "translation": "RAG-Stack：协同优化检索增强生成的服务性能与质量",
+    "summary_zh": "提出 RAG-Stack 框架，通过迭代设计空间探索算法和性能预测模型，高效发现不同 RAG 应用中答案质量与服务性能的帕累托前沿。",
+    "key_points": [
+      "提出 RAG-Stack 框架，通过迭代设计空间探索算法和性能预测模型，高效发现不同 RAG 应用中答案质量与服务性能的帕累托前沿"
+    ]
+  },
+  {
+    "arxiv_id": "2607.26470",
+    "title": "CMT-RAG: Complementary Memory Traces for Multi-turn Multi-hop RAG",
+    "authors": [
+      "Lang Zhou",
+      "Yingjian Chen",
+      "Shuxuan Li",
+      "Kun-Yu Lin",
+      "Zhilin Zhao"
+    ],
+    "summary": "Multi-turn information-seeking conversations require both multi-hop reasoning and long-range dependency tracking across turns. However, existing RAG systems typically represent conversational memory as raw dialogue history, rewritten queries, or unstructured summaries, making it difficult to recover the specific prior reasoning steps and evidence required for follow-up queries. Our key insight is to align conversational memory with retrieval by representing dialogue context as sub-question-level reasoning traces. Building on this insight, we introduce \\textbf{MuMu-QA}, a benchmark for multi-turn multi-hop RAG with explicit cross-turn sub-question dependency annotations, and \\textbf{CMT-RAG}, a complementary memory framework for this setting. At each turn, CMT-RAG employs a state-space trace generator to incorporate recent conversational context and decompose the current query into structured trace drafts. These drafts are then grounded with retrieved evidence and stored as persistent memory traces in a session-level DAG, enabling future turns to efficiently recover relevant prior reasoning and evidence. Experiments on MuMu-QA and corpus-level RAG benchmarks show that CMT-RAG consistently outperforms five categories of RAG baselines in answer accuracy. MuMu-QA is publicly available on \\href{https://huggingface.co/datasets/Saria307/MuMu-QA}{Saria307/MuMu-QA}.",
+    "categories": [
+      "cs.CL",
+      "cs.IR"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2607.26470",
+    "pdf_url": "https://arxiv.org/pdf/2607.26470.pdf",
+    "prerank_score": 5,
+    "relevance_score": 3,
+    "reasoning": "这是一篇纯 LLM/RAG 研究，专注于多轮问答中的推理和记忆机制，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模），即使有中国公司背景且加分后仍属低相关。",
+    "translation": "CMT-RAG：用于多轮多跳检索增强生成的互补记忆轨迹",
+    "summary_zh": "提出将对话上下文表示为子问题级推理轨迹，并通过会话级 DAG 存储持久化记忆痕迹，以解决多轮问答中跨轮次推理步骤和证据的高效恢复问题。",
+    "key_points": [
+      "提出将对话上下文表示为子问题级推理轨迹，并通过会话级 DAG 存储持久化记忆痕迹，以解决多轮问答中跨轮次推理步骤和证据的高效恢复问题"
+    ]
+  },
+  {
+    "arxiv_id": "2604.14174",
+    "title": "When post-transformer adapters improve rankings but reduce completion probabilities in Qwen3",
+    "authors": [
+      "Bryan Sanchez"
+    ],
+    "summary": "A residual adapter can move a designated answer into first place by reducing the probability of every candidate. I revisit a study of 31 English multiple-choice items about politically sensitive topics and identify two different baselines in its 8B results. On the same five reconstructed splits, the native output projection favors the designated continuation in 36 of 80 held-out appearances. The earlier training pipeline, which renormalized the hidden states and used the input embeddings for prediction, gives five. I run a new comparison using each model's own output projection on Qwen3-4B-Base, 8B-Base and 14B-Base. I compare gated and linear residual maps on five item splits and five topic-disjoint splits. Across these 60 short fits, only one of twelve aggregate comparisons improves the held-out count. In all 104 test appearances that move into first place, the designated continuation itself loses probability. The best competing score falls further. In a separate 500-step check at 8B, both architectures fit every training item but finish below the native held-out count. These findings limit what a ranking gain can establish about the assigned probability of an answer, particularly on small collections with unequal option lengths.",
+    "categories": [
+      "cs.CL",
+      "cs.LG"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2604.14174",
+    "pdf_url": "https://arxiv.org/pdf/2604.14174.pdf",
+    "prerank_score": 9,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 内部机制研究，聚焦于适配器对多项选择题概率分布的影响，未涉及任何推荐系统或搜索引擎的实际应用场景。",
+    "translation": "后 Transformer 适配器在 Qwen3 中提升排名却降低完成概率的现象研究",
+    "summary_zh": "该研究发现残差适配器虽能将特定答案推至首位，但其机制是通过降低所有候选项的概率实现的，揭示了排名提升与真实概率分配之间的不一致性。",
+    "key_points": [
+      "该研究发现残差适配器虽能将特定答案推至首位，但其机制是通过降低所有候选项的概率实现的，揭示了排名提升与真实概率分配之间的不一致性"
+    ]
+  },
+  {
+    "arxiv_id": "2602.02486",
+    "title": "RE-TRAC: REcursive TRAjectory Compression for Deep Search Agents",
+    "authors": [
+      "Jialiang Zhu",
+      "Gongrui Zhang",
+      "Xiaolong Ma",
+      "Lin Xu",
+      "Miaosen Zhang",
+      "Ruiqi Yang",
+      "Song Wang",
+      "Kai Qiu",
+      "Zhirong Wu",
+      "Qi Dai",
+      "Ruichun Ma",
+      "Bei Liu",
+      "Yifan Yang",
+      "Chong Luo",
+      "Zhengyuan Yang",
+      "Linjie Li",
+      "Lijuan Wang",
+      "Weizhu Chen",
+      "Xin Geng",
+      "Baining Guo"
+    ],
+    "summary": "LLM-based deep research agents are largely built on the ReAct framework. This linear design makes it difficult to revisit earlier states, branch into alternative search directions, or maintain global awareness under long contexts, often leading to local optima, redundant exploration, and inefficient search. We propose Re-TRAC, an agentic framework that performs cross-trajectory exploration by generating a structured state representation after each trajectory to summarize evidence, uncertainties, failures, and future plans, and conditioning subsequent trajectories on this state representation. This enables iterative reflection and globally informed planning, reframing research as a progressive process. Empirical results show that Re-TRAC consistently outperforms ReAct by 15-20% on BrowseComp with frontier LLMs. For smaller models, we introduce Re-TRAC-aware supervised fine-tuning, achieving state-of-the-art performance at comparable scales. Notably, Re-TRAC shows a monotonic reduction in tool calls and token usage across rounds, indicating progressively targeted exploration driven by cross-trajectory reflection rather than redundant search.",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2602.02486",
+    "pdf_url": "https://arxiv.org/pdf/2602.02486.pdf",
+    "prerank_score": 8,
+    "is_industry": true,
+    "matched_companies": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "affiliation_lines": [
+      "LLM-baseddeepresearchagentsarelargelybuilt and complex multi-turn agentic applications (Anthropic,",
+      "into alternative search directions, or maintain inginopenenvironments. Adeepresearchagent(OpenAI,",
+      "MostexistingdeepresearchagentsarebuiltupontheReAct",
+      "tialmanner. Inthiswork,weprovideanin-depthanalysis",
+      "globallyinformedplanning,reframingresearch"
+    ],
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM Agent 研究，专注于通用深度搜索代理的轨迹压缩与规划，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模）。",
+    "translation": "RE-TRAC：面向深度搜索代理的递归轨迹压缩",
+    "summary_zh": "提出一种基于结构化状态表示的递归轨迹压缩框架，通过跨轨迹探索与迭代反思机制，解决长上下文下代理搜索的全局感知与冗余探索问题。",
+    "key_points": [
+      "提出一种基于结构化状态表示的递归轨迹压缩框架，通过跨轨迹探索与迭代反思机制，解决长上下文下代理搜索的全局感知与冗余探索问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.25176",
+    "title": "Retrieval Usefulness as an Automatic Preference Signal for Small RAG Models",
+    "authors": [
+      "Yuxu Ge"
+    ],
+    "summary": "Can retrieval usefulness provide an automatic preference signal for small retrieval-augmented generation (RAG) models without human preference annotation? We generate synthetic questions and references from unlabelled passages, compare answers generated with and without retrieval, and use post-hoc exact-match and token-F1 scores to construct Direct Preference Optimization (DPO) pairs. Neither candidate sees the synthetic reference during generation. The final mixed-source pool contains 111,096 deduplicated pairs from SQuAD, TriviaQA and HotpotQA evidence. On a fixed 2,000-question SQuAD evaluation, DPO increases RAG F1 from 0.2347 to 0.3359 for Qwen2.5-1.5B and from 0.1535 to 0.2578 for Llama-3.2-1B. Randomising preference directions removes the lexical gain. However, the automated semantic-correctness difference is only +0.60 percentage points, with a 95% interval of [-0.79, +2.04]; an origin-blinded author comparison also finds no detectable semantic advantage. A semantic audit finds reversed directions in about 60% of decidable retrieval-hurts cases in the audit samples. Correcting 375 high-confidence errors yields no detectable downstream benefit, while controlled direction-noise experiments show F1 degradation from 10% corruption and collapse under full inversion. These results establish lexical and short-answer format alignment across two small-model families, but do not establish the outcome signal as a sufficient proxy for semantic correctness or faithful evidence use.",
+    "categories": [
+      "cs.IR",
+      "cs.CL"
+    ],
+    "published": "2026-10-13",
+    "updated": "2026-12-17",
+    "url": "https://arxiv.org/abs/2612.25176",
+    "pdf_url": "https://arxiv.org/pdf/2612.25176.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM/RAG 研究，专注于小模型的偏好优化和语义正确性评估，未涉及任何推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模）。",
+    "translation": "检索有用性作为小型 RAG 模型的自动偏好信号",
+    "summary_zh": "该论文提出利用检索前后的答案差异构建自动偏好对，通过直接偏好优化（DPO）训练小型检索增强生成模型，旨在无需人工标注的情况下提升模型的词汇匹配能力。",
+    "key_points": [
+      "该论文提出利用检索前后的答案差异构建自动偏好对，通过直接偏好优化（DPO）训练小型检索增强生成模型，旨在无需人工标注的情况下提升模型的词汇匹配能力"
+    ]
+  }
+]

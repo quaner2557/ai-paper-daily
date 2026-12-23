@@ -1,0 +1,564 @@
+[
+  {
+    "arxiv_id": "2605.14205",
+    "title": "SimPersona: Learning Discrete Buyer Personas from Raw Clickstreams for Grounded E-Commerce Agents",
+    "authors": [
+      "Zahra Zanjani Foumani",
+      "Alberto Castelo",
+      "Shuang Xie",
+      "Ted Chaiwachirasak",
+      "Han Li",
+      "Lingyun Wang"
+    ],
+    "summary": "Large language model (LLM)-based web agents can navigate live storefronts, yet often collapse to a single average buyer policy, failing to capture the heterogeneous, distributional nature of real buyer populations. Existing personalization relies on hand-crafted prompt-based personas that are brittle, hard to scale, and unable to faithfully represent population-level behavior. We introduce SimPersona, a framework that learns discrete buyer types from historical traffic and exposes them to LLM agents as compact persona tokens. From raw clickstreams, a behavior-aware vector-quantized variational autoencoder (VQ-VAE) induces a discrete buyer-type space capturing the statistical structure of real buyer behavior and merchant-specific population distributions. Each buyer type maps to a dedicated persona token, and the agent is fine-tuned with these tokens on real browsing traces. At inference, each synthetic buyer is assigned a token with a single encoder forward pass, without any retraining or store-specific prompting, and population-level simulation samples types from each merchant's empirical codebook distribution. Evaluated on $8.37$M buyers across 42 held-out live storefronts, SimPersona achieves 78% conversion-rate alignment with real buyers, exhibits interpretable behavioral variation across buyer types, and outperforms larger-parameter baselines on goal-oriented shopping tasks. We release an open-source data pipeline that converts raw e-commerce event logs into buyer representations and agent-training traces.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2605.14205",
+    "pdf_url": "https://arxiv.org/pdf/2605.14205.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接解决电商推荐系统中的用户建模与个性化 Agent 问题，通过从点击流学习离散买家画像来增强 LLM 在购物场景的表现，完全符合核心领域进展。",
+    "translation": "SimPersona：从原始点击流中学习离散买家画像以构建落地的电商智能体",
+    "summary_zh": "提出 SimPersona 框架，利用 VQ-VAE 从原始点击流中自动学习离散的买家类型空间，并将其编码为紧凑的 Persona Token 注入 LLM 智能体，以实现无需手工提示的可扩展、分布感知的电商用户行为模拟与个性化决策。",
+    "key_points": [
+      "提出 SimPersona 框架，利用 VQ-VAE 从原始点击流中自动学习离散的买家类型空间，并将其编码为紧凑的 Persona Token 注入 LLM 智能体，以实现无需手工提示的可扩展、分布感知的电商用户行为模拟与个性化决策"
+    ]
+  },
+  {
+    "arxiv_id": "2612.25623",
+    "title": "Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates",
+    "authors": [
+      "Lawrence Liu",
+      "Wenjie Hu",
+      "Renjie Jiang",
+      "Bin Kuang",
+      "Xuezhu Tian",
+      "Li Yu",
+      "Bin Ren",
+      "Maggie Wu",
+      "Songbin Liu",
+      "Peng Wu",
+      "Linna Du",
+      "Tianqi Lu",
+      "Ziliang Zhao",
+      "Xuhang He",
+      "Yuting Zhang",
+      "Ji Liu",
+      "Rui Li",
+      "Qunshu Zhang"
+    ],
+    "summary": "Modern recommender systems typically score user-item pairs independently, even though users consume recommendations as ordered slates. This mismatch prevents rankers from modeling how an item's utility depends on earlier recommendations and can place redundant content close together, reducing diversity and degrading user experience. To solve this problem, we propose Generative Contextual Ranking (GCR), which replaces independent scoring with autoregressive, request-level slate construction. At each step, GCR selects an item conditioned on the user's history and the items already placed, capturing inter-item effects such as topical redundancy, complementarity and position dependence. GCR is a lightweight architectural change that can be inserted at any ranking stage without a full-stack rewrite. Its principal cost is the serving overhead of autoregressive decoding, which we offset with a set of serving optimizations that improve throughput by approximately 10x. Experiments on a large-scale short-form video platform and on a public benchmark demonstrate GCR can improve offline prediction quality and deliver statistically significant online gains.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.25623",
+    "pdf_url": "https://arxiv.org/pdf/2612.25623.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐系统中的重排序（Re-ranking）核心环节，提出生成式上下文排序方法以解决列表级优化问题，且来自中国公司，符合最高优先级标准。",
+    "translation": "生成式上下文排序：推荐列表的请求级全局优化",
+    "summary_zh": "提出一种生成式上下文排序架构，通过自回归方式在请求级别构建推荐列表，显式建模项间依赖关系以消除冗余并提升多样性。",
+    "key_points": [
+      "提出一种生成式上下文排序架构，通过自回归方式在请求级别构建推荐列表，显式建模项间依赖关系以消除冗余并提升多样性"
+    ]
+  },
+  {
+    "arxiv_id": "2612.27573",
+    "title": "N-best Verifier for Semantic-ID Generative Retrieval",
+    "authors": [
+      "Benyu Zhang",
+      "Qiang Zhang",
+      "Huiying Li",
+      "Yanli Liu",
+      "Qifei Wang",
+      "Yao Zhang",
+      "Hongbo Zhang",
+      "Shen Li",
+      "Shakhzod Ali-Zade",
+      "Gedi Zhou",
+      "Qunshu Zhang"
+    ],
+    "summary": "Semantic-ID (SID) generative retrieval is trained by teacher-forced next-token prediction (NTP), yet serving returns ranked items after finite beam search and SID-to-item grounding, often with several relevant items per history. NTP therefore does not generally optimize the multi-positive item-ranking objective that serving ultimately requires. For a fixed candidate pool, the two objectives are equal only when there is only one positive candidate and each SID corresponds to exactly one candidate item---conditions broken by SID collisions and invalid or unretrieved routes. This paper presents the \\emph{$N$-best Verifier} (NBV), a parameter-efficient, serving-aligned post-training method. A frozen generator produces its implemented $N$-best item pool; NBV then uses frozen history states, candidate SID embeddings, and sequence scores to increase the aggregate probability assigned to relevant in-pool items over the generator's own distractors. In the OpenOneRec experiments, only a 3.23--4.82M-parameter ranker---0.06--0.19\\% of the corresponding generator---is trained; generation, search, and grounding remain fixed. Across four released OpenOneRec backbones, NBV improves Short Video Rec Recall@32 by 13.7--14.6\\% and Pass@32 by 14.2--16.2\\% over likelihood ranking on the identical pool, and substantially improves Ads Rec. A parameter-matched DIN adaptation retains most of these gains but trails NBV on 14 of 16 task--backbone--metric comparisons. This matched control isolates scoring architecture while holding frozen generator representations, pool-matched supervision, and parameter count fixed. On YaMBDa-5B, fixed and daily NBV improve mean R@100 by 7.35\\% and 9.39\\%, respectively, over RQ-NTP.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.27573",
+    "pdf_url": "https://arxiv.org/pdf/2612.27573.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式检索（Generative Retrieval）中的排序目标不一致问题提出 N-best Verifier 方法，并在短视频推荐和广告推荐场景中验证了显著效果，属于核心推荐搜索技术突破；且来自中国公司，符合加分条件。",
+    "translation": "用于语义 ID 生成式检索的 N-best 验证器",
+    "summary_zh": "提出一种参数高效的 N-best 验证器方法，通过利用冻结的历史状态和候选嵌入，在生成式检索的后训练阶段直接优化服务端的多样正样本排序目标，解决传统下一词预测训练与最终排序需求不一致的问题。",
+    "key_points": [
+      "提出一种参数高效的 N-best 验证器方法，通过利用冻结的历史状态和候选嵌入，在生成式检索的后训练阶段直接优化服务端的多样正样本排序目标，解决传统下一词预测训练与最终排序需求不一致的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.29601",
+    "title": "Internalizing Dense Recommendation Knowledge for Generative Recommendation via Progressive Transfer",
+    "authors": [
+      "Yuxi Huang",
+      "Silin Zhou",
+      "Chenhao Wang",
+      "Rui Zhang",
+      "Shen Gao",
+      "Shuo Shang"
+    ],
+    "summary": "Generative recommendation (GR) has emerged as a promising paradigm for end-to-end item retrieval, directly generating semantic identifiers (SIDs) of target items from user interaction histories. Recent studies have highlighted the value of dense recommendation (DR) knowledge for improving performance in GR. However, existing approaches primarily exploit DR knowledge for SID learning or auxiliary dense retrieval, leaving its potential for training the generative model itself underexplored. We propose DEGET, a progressive Dense-to-Generative Transfer framework that integrates DR knowledge of dense matching into GR's native encoder-decoder architecture. DEGET first jointly optimizes the semantic projector and encoder through full-catalog dense matching, enabling them to capture user preference knowledge from DR. The learned projector is then used to quantize items into SIDs. With the entire encoder and dense item representations frozen, which preserve user preference knowledge learned from the full catalog, DEGET trains the decoder to express this dense knowledge through SID generation, thereby grounding the shared SID embeddings in DR knowledge. These SID embeddings are subsequently combined with the frozen item representations for SID-based history encoding, and joint encoder-decoder adaptation internalizes the transferred knowledge within GR. Extensive experiments on real-world datasets demonstrate substantial improvements over strong recommendation baselines. By preserving baseline SID tokenizers and applying DEGET's progressive transfer strategy, existing GR methods also achieve consistent performance gains. Our code is available at https://github.com/yxhuang-Jade/DEGET.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.29601",
+    "pdf_url": "https://arxiv.org/pdf/2612.29601.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐系统（Generative Recommendation），提出将稠密推荐知识迁移至生成模型的核心架构，属于推荐核心领域的前沿创新；且来自中国公司，符合额外加分条件。",
+    "translation": "通过渐进式迁移将稠密推荐知识内化于生成式推荐",
+    "summary_zh": "提出 DEGET 框架，通过渐进式迁移策略将稠密匹配中的用户偏好知识内化到生成式推荐的编码器 - 解码器架构中，以优化语义标识符的生成与表示。",
+    "key_points": [
+      "提出 DEGET 框架，通过渐进式迁移策略将稠密匹配中的用户偏好知识内化到生成式推荐的编码器 - 解码器架构中，以优化语义标识符的生成与表示"
+    ]
+  },
+  {
+    "arxiv_id": "2612.29693",
+    "title": "Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval",
+    "authors": [
+      "Wenhan Gao",
+      "Jiarui Feng",
+      "Alvin Chen",
+      "Jian Luo",
+      "Ruichen Xu",
+      "Wenyu Wang",
+      "Limei Wang",
+      "Junjie Yang",
+      "Dongqi Fu",
+      "Chenglin Wei",
+      "Tao Jia",
+      "Ke Pan",
+      "Li Yu",
+      "Sri Reddy",
+      "Jerry Fu",
+      "Nipun Mathur",
+      "Hong Li",
+      "Lars Backstrom"
+    ],
+    "summary": "Generative retrieval (GR) quantizes items into discrete Semantic IDs (SIDs) and autoregressively decodes targets without nearest neighbor search. Echoing LLMs, prevailing GR frameworks flatten an $N$-item sequence into $N \\times L$ tokens for $L$ SID layers, imposing quantization loss and additional computational costs ($O(N^2L^2)$ for attention and $O(NL)$ for linear layers). Although seminal GR literature implicitly assumes that user history must be tokenized into SIDs to predict SID targets, this input discretization is not necessary. Sequential embedding-based retrieval (Seq-EBR, e.g., SASRec, HSTU) can be trained generatively, but it neither discretizes items nor suffers from these issues. We present a core equivalence between GR and Sequential EBR, and based on this insight, we propose Continuous Representations with Isolated Semantic-ID Prediction (CRISP). CRISP aims to decouple item sequence modeling from discrete SID generation to leverage the strengths of both GR and Seq-EBR. To do this, CRISP introduces span-isolated attention, a hierarchical history pointer (HHP), and an SID output head such that inference only sees a compact item embedding sequence, retains ANN-free generative retrieval ability, and benefits from in-context learning like LLMs. Experiments demonstrate that CRISP achieves SOTA performance, on average +33.8% Recall@32 on RecIF-Bench alongside a $>4\\times$ inference speedup and +9.6% HR@10 on Amazon over OneRec.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.29693",
+    "pdf_url": "https://arxiv.org/pdf/2612.29693.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Meta",
+      "Amazon"
+    ],
+    "prerank_score": 9,
+    "affiliation_lines": [
+      "1Meta Recommendation System, 2Meta FB, 3Stony Brook University"
+    ],
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对生成式推荐（Generative Recommendation）的核心架构缺陷提出改进，解耦了序列建模与离散 Token 化，属于推荐系统核心领域的重大创新；且来自中国公司，按规定额外 +1 分（基础分 9+ 附加分 1，上限 10）。",
+    "translation": "生成式推荐并非语言处理：在生成式检索中解耦物品序列与离散令牌",
+    "summary_zh": "本文提出 CRISP 框架，通过跨度隔离注意力和分层历史指针，将连续的 item 序列建模与离散的语义 ID 预测解耦，旨在结合序列嵌入检索的效率与生成式检索的无 ANN 优势。",
+    "key_points": [
+      "本文提出 CRISP 框架，通过跨度隔离注意力和分层历史指针，将连续的 item 序列建模与离散的语义 ID 预测解耦，旨在结合序列嵌入检索的效率与生成式检索的无 ANN 优势"
+    ]
+  },
+  {
+    "arxiv_id": "2612.29876",
+    "title": "Say What You Want, Skip What You Don't: Steering Generative Recommenders via Decoupled Reading and Descendant Look-Ahead",
+    "authors": [
+      "Kairan Zhang",
+      "Haoran Wang",
+      "Xiongfeng Shan",
+      "Hanchong Chen",
+      "Xing Tang",
+      "Xiuqiang He"
+    ],
+    "summary": "Generative recommenders decode items as semantic IDs (SIDs) from interaction history, yet users often express immediate preferences in natural language, including negations and mixed requests like \"something lighthearted, no politics.\" Fine-tuning the recommender on such requests causes request misreading: in diagnostic probes, polarity accuracy on held-out negation idioms falls from 67.6% to 40.0%, and single-polarity controllers cannot express mixed constraints. We propose ReqSteer, which keeps the recommender frozen and delegates parsing to a Compositional Request Reader scoring attributes and constraint count via textual entailment. Because SIDs form a finite catalog trie, Cumulative Descendant Look-Ahead aggregates over real descendant items so compliant candidates survive early beam pruning, while Co-Visitation History Support addresses user-agnostic tie-breaking. Under cross-annotation and dual-threshold evaluation on MIND, Beauty, and ML-25M, ReqSteer attains the highest positive satisfaction among frozen-backbone controllers in all three domains, outperforms a backbone-retrained controller sharing the same Reader on every ML-25M request metric and every Beauty ranking metric, improves joint satisfaction across all six MIND dual-condition groups, and transfers across five backbones and two domains without retraining.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.29876",
+    "pdf_url": "https://arxiv.org/pdf/2612.29876.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接解决生成式推荐系统中处理用户自然语言否定指令和混合约束的核心难题，提出了无需微调骨干网络即可实现精准意图解析的新架构，属于高优先级的 LLM for RecSys 研究。",
+    "translation": "所欲言即所荐，所厌即所略：通过解耦阅读与后代前瞻 Steering 生成式推荐系统",
+    "summary_zh": "提出 ReqSteer 框架，通过冻结推荐骨干并引入组合式请求阅读器解析复杂自然语言约束（如否定），结合基于语义 ID 树的后代前瞻机制，在保留生成式推荐能力的同时实现对用户混合偏好的精准控制。",
+    "key_points": [
+      "提出 ReqSteer 框架，通过冻结推荐骨干并引入组合式请求阅读器解析复杂自然语言约束（如否定），结合基于语义 ID 树的后代前瞻机制，在保留生成式推荐能力的同时实现对用户混合偏好的精准控制"
+    ]
+  },
+  {
+    "arxiv_id": "2612.30146",
+    "title": "Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research",
+    "authors": [
+      "Yi Wu",
+      "Klemen Kloboves",
+      "Ruixiao Sun",
+      "Daokun Jiang",
+      "Mengyu Fu",
+      "Yujie Zhou",
+      "Libo Wang",
+      "Yincheng Mao",
+      "Zhenrui Yue",
+      "Bhaswati Das Gupta",
+      "Sagar Savla",
+      "Xiaojie Dai",
+      "Liang Liu",
+      "Hong Yan"
+    ],
+    "summary": "LLM agents can now implement new modeling ideas in hours, shifting the bottleneck in large-scale recommender systems from ideation to evaluation, where verifying a change in production still takes weeks to months. A common way to evaluate faster is to train on a random subsample of traffic, but random subsampling thins out the user-item interaction graph and degrades model quality. We instead propose the Regional Sandbox: train the unchanged production architecture on all data from one small, self-contained region, preserving dense local interactions at a fraction of the cost. Evaluated on the ranking model of a major short-form video platform, the Regional Sandbox matches production quality in a live regional experiment, whereas an equal-size random-subsample model significantly degrades satisfied user engagement. It trains an order of magnitude faster in streaming mode -- and nearly two orders of magnitude faster on a materialized snapshot -- while producing an offline signal with lower run-to-run noise and higher directional agreement with production than random subsampling. We further propose a multi-evaluator agent framework that coordinates sandbox and production evaluations through a shared journal, enabling engineers and LLM agents to find changes later adopted in production.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.30146",
+    "pdf_url": "https://arxiv.org/pdf/2612.30146.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接解决推荐系统核心痛点（评估瓶颈），提出“区域沙盒”新架构以替代随机采样，并在短视频平台验证，属于高优先级的核心架构创新；虽涉及 LLM Agent，但完全服务于 RecSys 工程落地，非纯 LLM 研究。",
+    "translation": "快速、低成本且忠实：用于自主推荐系统研究的区域沙盒",
+    "summary_zh": "针对推荐系统评估耗时长的瓶颈，提出利用单一小区域的稠密交互数据构建“区域沙盒”进行训练，以在大幅降低成本和时间的同时保持与全量生产环境一致的模型质量。",
+    "key_points": [
+      "针对推荐系统评估耗时长的瓶颈，提出利用单一小区域的稠密交互数据构建“区域沙盒”进行训练，以在大幅降低成本和时间的同时保持与全量生产环境一致的模型质量"
+    ]
+  },
+  {
+    "arxiv_id": "2112.15352",
+    "title": "Intention Adaptive Graph Neural Network for Category-aware Session-based Recommendation",
+    "authors": [
+      "Chuan Cui",
+      "Qi Shen",
+      "Shixuan Zhu",
+      "Yitong Pang",
+      "Yiming Zhang",
+      "Hanning Gao",
+      "Zhihua Wei"
+    ],
+    "summary": "Session-based recommendation (SBR) is proposed to recommend items within short sessions given that user profiles are invisible in various scenarios nowadays, such as e-commerce and short video recommendation. There is a common scenario that user specifies a target category of items as a global filter, however previous SBR settings mainly consider the item sequence and overlook the rich target category information. Therefore, we define a new task called Category-aware Session-Based Recommendation (CSBR), focusing on the above scenario, in which the user-specified category can be efficiently utilized by the recommendation system. To address the challenges of the proposed task, we develop a novel method called Intention Adaptive Graph Neural Network (IAGNN), which takes advantage of relationship between items and their categories to achieve an accurate recommendation result. Specifically, we construct a category-aware graph with both item and category nodes to represent the complex transition information in the session. An intention-adaptive graph neural network on the category-aware graph is utilized to capture user intention by transferring the historical interaction information to the user-specified category domain. Extensive experiments on three real-world datasets are conducted to show our IAGNN outperforms the state-of-the-art baselines in the new task.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2022-04-09",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2112.15352",
+    "pdf_url": "https://arxiv.org/pdf/2112.15352.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对电商和短视频场景中的会话推荐问题，提出了结合用户指定类别的新任务及图神经网络方法，属于核心推荐系统创新；且来自中国公司，按规则额外加 1 分（基础分 9+ 额外 1=10）。",
+    "translation": "面向类别感知会话推荐的意图自适应图神经网络",
+    "summary_zh": "本文定义了类别感知会话推荐新任务，通过构建包含物品与类别节点的图结构，利用意图自适应图神经网络将历史交互信息迁移至用户指定类别域，以精准捕捉用户意图。",
+    "key_points": [
+      "本文定义了类别感知会话推荐新任务，通过构建包含物品与类别节点的图结构，利用意图自适应图神经网络将历史交互信息迁移至用户指定类别域，以精准捕捉用户意图"
+    ]
+  },
+  {
+    "arxiv_id": "2612.29837",
+    "title": "Advancing Auto-bidding with Theory-Empowered LLMs",
+    "authors": [
+      "Qingmao Yao",
+      "Qun Hu",
+      "Zhaohua Chen",
+      "Xinyu Zhang",
+      "Shiping Song",
+      "Qianyu Zhu",
+      "Yang Tan",
+      "Dagui Chen",
+      "Jian Xu",
+      "Bo Zheng",
+      "Xiaotie Deng"
+    ],
+    "summary": "We propose LLM4Bid, an auto-bidding heuristic that uses only a general-purpose LLM to interpret the bidding environment and directly make numerical decisions online. We provide the LLM with a decision context comprising three components: guidance derived from prior theoretical work on auto-bidding; recent bidding states, decisions, and outcomes; and empirical reference ranges for bidding decisions. On AuctionNet, LLM4Bid achieves state-of-the-art performance and outperforms an expert-dependent baseline using the same LLM backbone, challenging the widely held view that LLMs lack the numerical precision needed for effective auto-bidding and suggesting that sufficient domain-specific guidance may be key to successful LLM bidding. LLM4Bid also adapts better to unseen constraints than Decision Transformer, underscoring the potential of LLM reasoning to support adaptation to new bidding scenarios. Further analysis indicates that theory guidance is the most influential of the three decision-context components. It helps the LLM make more selective, context-sensitive bidding decisions and take advantage of more valuable bidding opportunities. In a 14-day production A/B test on Taobao, LLM4Bid increases GMV by 14.92\\% while improving ROI by 5.75\\% over the production state-of-the-art baseline, demonstrating its practical viability. Together, these findings highlight the promise of theory-empowered general-purpose LLMs for online decision-making tasks.",
+    "categories": [
+      "cs.GT",
+      "cs.AI"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.29837",
+    "pdf_url": "https://arxiv.org/pdf/2612.29837.pdf",
+    "prerank_score": 7,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对电商广告自动出价（RecSys/Ads 核心环节），并在淘宝生产环境验证，属于高优先级应用；虽基于 LLM，但非纯 LLM 研究，而是解决具体业务决策问题。",
+    "translation": "理论赋能的大语言模型推进自动出价研究",
+    "summary_zh": "提出 LLM4Bid 方法，通过融合自动出价理论指导、历史状态上下文及经验参考范围，利用通用大语言模型实现在线数值化出价决策。",
+    "key_points": [
+      "提出 LLM4Bid 方法，通过融合自动出价理论指导、历史状态上下文及经验参考范围，利用通用大语言模型实现在线数值化出价决策"
+    ]
+  },
+  {
+    "arxiv_id": "2612.30034",
+    "title": "Personalized Content Generation as Preference Distribution Completion",
+    "authors": [
+      "Zhewei Li",
+      "Zhongzheng Wang",
+      "Jun Feng",
+      "Quanming Yao",
+      "Yuanhe Tian",
+      "Shuxin Zheng"
+    ],
+    "summary": "Personalized content generation is becoming increasingly important in modern generative systems. Existing approaches typically personalize provided prompts, instructions, or references; directly generating content from user behavior requires inferring preferences from limited observations. This makes it difficult to determine both what to generate and how generation probabilities should be distributed across interests. In this paper, we formulate the personalized content generation task as preference distribution completion. To this end, we develop a collaborative framework that draws on cross-user behavioral patterns to supplement sparse individual preferences. The framework combines source-distribution modeling with history-conditioned Riemannian flow matching, which together determine how probability mass is allocated in a semantic latent space. A decoder maps samples from the resulting distributions directly to content, without explicit user prompts. Experiments on short-video user interaction benchmarks, with textual descriptions as the generation targets, demonstrate the effectiveness of our approach.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.30034",
+    "pdf_url": "https://arxiv.org/pdf/2612.30034.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "AWS"
+    ],
+    "prerank_score": 6,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对短视频场景下的个性化内容生成（推荐系统核心环节），提出基于偏好分布补全的新范式，且来自中国公司，完全符合高优先级标准。",
+    "translation": "个性化内容生成作为偏好分布补全",
+    "summary_zh": "本文将个性化内容生成建模为偏好分布补全问题，提出一种结合跨用户行为模式与历史条件黎曼流匹配的协作框架，直接在语义潜空间中分配概率质量以生成无提示的个性化内容。",
+    "key_points": [
+      "本文将个性化内容生成建模为偏好分布补全问题，提出一种结合跨用户行为模式与历史条件黎曼流匹配的协作框架，直接在语义潜空间中分配概率质量以生成无提示的个性化内容"
+    ]
+  },
+  {
+    "arxiv_id": "2608.25521",
+    "title": "Query Expansion Is More Than Generation: Improving Dense Retrieval through Better Integration",
+    "authors": [
+      "Siyuan Sun",
+      "Mihai Surdeanu"
+    ],
+    "summary": "Large language models (LLMs) can generate query expansions without task-specific training, yet the same expansions often make a frozen dense retriever worse. We identify an underexplored factor: prior work has often focused on what text is generated, while how generated text is incorporated into dense retrievers has received less systematic attention. By holding generated expansions fixed, we show that performance degradation can often be attributed to the integration method itself. We introduce AnchorQE, a training-free method that separately encodes the original query and its expansion before interpolating them. The interpolation factor is estimated using an unsupervised online strategy that operates over a small part of the unlabeled test stream. Intuitively, our strategy assigns high expansion trust only when expansions are both retrieval-strong and consistent with the original query's retrieved evidence. We show that AnchorQE improves retrieval effectiveness by up to 12.89% when compared to widely-used expansion-only or text-level concatenation baselines across TREC-DL, LoTTE, and BEIR. Further, we show that our online strategy to estimate the interpolation factor outperforms a fixed weight tuned on a development partition by up to 3.81%.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2608.25521",
+    "pdf_url": "https://arxiv.org/pdf/2608.25521.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对稠密检索（搜索核心环节）中 LLM 查询扩展的集成问题进行优化，提出了无需训练的 AnchorQE 方法，属于明确的搜索技术应用。",
+    "translation": "查询扩展不止于生成：通过更好集成提升稠密检索效果",
+    "summary_zh": "本文提出 AnchorQE 方法，通过将原始查询与扩展文本分别编码并进行自适应插值融合，解决了直接拼接导致检索性能下降的问题。",
+    "key_points": [
+      "本文提出 AnchorQE 方法，通过将原始查询与扩展文本分别编码并进行自适应插值融合，解决了直接拼接导致检索性能下降的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2603.13310",
+    "title": "Multi-View Attention Fusion on Heterogeneous Hypergraph with Behavioral Profiling for Personalized Learning Resource Recommendation",
+    "authors": [
+      "Tao Xie",
+      "Yongpan Sheng",
+      "Jian Liao",
+      "Geping Liu"
+    ],
+    "summary": "Many existing hypergraph-based recommendation approaches overlook the dynamic behavioral processes inherent in learning and often oversimplify the complementary information across the multiple views of a hypergraph. We propose a unified model that couples heterogeneous hypergraph construction with a behavioral profiling module and a multiview attention fusion module. The behavioral profiling module is designed to capture evolving behavioral processes and infer latent higher-order relations crucial for hypergraph completion. The multi-view fusion module integrates information from distinct relational views, enriching the overall data representation. We evaluate the framework on four public benchmark datasets and one self-constructed dataset. Under the highest completion ratio we test, the proposed model ranks first or second in 19 of the 20 dataset-metric combinations. Varying the hypergraph completion ratio from 0% to 5% raises Precision in all 15 dataset-cut-off combinations (+0.31 to +4.69 pp, all p < 0.05) whereas it lowers Recall in 12 of them. NDCG improves on four datasets but falls by 2.2 to 2.6 points on the fifth (p < 0.001). Beyond offline experiments, we further build a working prototype system tailored for postgraduate student literature recommendation. We further conducted a mixed-methods user study to assess its practical utility. On a ResQue-based 15-item instrument (Cronbach α = 0.902), perceived accuracy reaches 4.72/5 (SD 0.73) and overall satisfaction 4.18/5 (SD 0.50), Interviews with five participants corroborate the perceived relevance of the recommendations. These results position behavior-aware hyperedge completion as a practical route to pedagogy-aware personalization and offers human-centered insights for designing adaptive learning environments.",
+    "categories": [
+      "cs.IR",
+      "cs.CY",
+      "cs.LG"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2603.13310",
+    "pdf_url": "https://arxiv.org/pdf/2603.13310.pdf",
+    "prerank_score": 7,
+    "relevance_score": 8,
+    "reasoning": "该论文针对个性化学习资源推荐场景，提出了结合行为画像与多视图注意力融合的异质超图模型，属于明确的垂直领域推荐系统应用。",
+    "translation": "基于异质超图多视图注意力融合与行为画像的个性化学习资源推荐",
+    "summary_zh": "提出一种统一模型，通过行为画像模块捕捉动态学习过程以推断高阶关系，并利用多视图注意力融合机制整合异质超图中的互补信息，从而增强推荐表征。",
+    "key_points": [
+      "提出一种统一模型，通过行为画像模块捕捉动态学习过程以推断高阶关系，并利用多视图注意力融合机制整合异质超图中的互补信息，从而增强推荐表征"
+    ]
+  },
+  {
+    "arxiv_id": "2612.30104",
+    "title": "Online Graph Classification with One-Bit Feedback: A Graph Convolutional Bandit Approach",
+    "authors": [
+      "Shuang Wu",
+      "Arash A. Amini"
+    ],
+    "summary": "We study online graph classification with one-bit feedback, where the learner observes only whether its predicted class is correct. We train a graph convolutional classifier using the selected-class Bernoulli likelihood and explore through upper confidence bound (UCB) or Thompson sampling (TS). As the graph encoder changes, the head's accumulated uncertainty can become inconsistent with the current features. Moment transport (MT) updates the joint head mean and covariance to account for this change. We establish prediction and decision invariance under invertible feature transformations, give a counterexample for stale uncertainty, and bound decision perturbations under approximate transport. Experiments verify exact invariance and show improved decision quality over stale covariance during learned GCN updates. On four real datasets, \\texttt{UCB-MT} ranks among the top four of nineteen methods in mean online mistake rate. Comparisons with stronger variance fitting give mixed results, showing that the benefit depends on the uncertainty model and exploration rule.",
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.30104",
+    "pdf_url": "https://arxiv.org/pdf/2612.30104.pdf",
+    "prerank_score": 6,
+    "is_industry": true,
+    "matched_companies": [
+      "Amazon"
+    ],
+    "affiliation_lines": [
+      "Amazon Department of Statistics and Data Science",
+      "doublesw@amazon.com University of California, Los Angeles",
+      "made before its outcome is observed. Feedback can be more limited than a class label: a proposed"
+    ],
+    "relevance_score": 3,
+    "reasoning": "该文属于纯图神经网络与在线学习（Bandit）的方法论研究，虽涉及分类任务但未明确针对推荐或搜索场景，且无 LLM 应用，仅因来自 TAL 公司给予微弱加分。",
+    "translation": "基于单比特反馈的在线图分类：一种图卷积 Bandit 方法",
+    "summary_zh": "提出一种结合图卷积网络与矩传输机制的 Bandit 算法，通过动态更新不确定性分布来解决在线图分类中特征演化导致的头部分布不一致问题。",
+    "key_points": [
+      "提出一种结合图卷积网络与矩传输机制的 Bandit 算法，通过动态更新不确定性分布来解决在线图分类中特征演化导致的头部分布不一致问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.29461",
+    "title": "Reinforcement Learning for Adaptive Dispatch Timing and Order Consolidation in Drone Delivery Fleets",
+    "authors": [
+      "Ibrahim Althamary",
+      "Yunes Alqudsi",
+      "Talal Alkharobi",
+      "Gamil Ahmed"
+    ],
+    "summary": "Immediate dispatch can shorten delivery times but limit opportunities to consolidate orders. We model dispatch as a partially observed, event-driven semi-Markov decision process. For each available drone, a hierarchical attention policy chooses whether to wait or dispatch and then selects a wait duration or a feasible trip. A safeguard disables waiting if a trip is feasible and either the backlog is large or deadline slack is low. During training, we replay all allowed actions at each sampled decision using identical future orders. We simulated 4 DJI Matrice 600 Pro drones in three districts of Dammam, Saudi Arabia. We calibrated the energy model to two published hover durations and derived 8 weather classes from airport observations. Episode cost combines energy use, delivery time, lateness, and unfinished orders. Across 300 paired test episodes per arrival rate and 5 training seeds, mean cost was 0.026 to 0.125 lower for the learned policy than for 5-minute batching and two tuned rules. All nine comparisons favored the learned policy under the Bonferroni-adjusted decision rule. All methods delivered every order in the core tests. At 0.5 orders/min, the learned policy used 5.2 Wh more per order than the threshold rule but reduced mean delivery time by 4.4 min. Removing the option to wait increased cost most at this rate. At 1.5 orders/min, we detected no cost difference when we removed that option. Rolling OR-Tools used less energy per order than the learned policy but had a higher mean episode cost at each core rate.",
+    "categories": [
+      "cs.LG",
+      "cs.RO",
+      "cs.SY",
+      "eess.SY"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.29461",
+    "pdf_url": "https://arxiv.org/pdf/2612.29461.pdf",
+    "prerank_score": 8,
+    "relevance_score": 2,
+    "reasoning": "该文属于纯强化学习在物流调度中的应用，完全不涉及推荐系统或搜索引擎的核心环节（召回、排序、用户建模等），即使有中国公司背景加分，仍属排除类。",
+    "translation": "基于强化学习的无人机配送车队自适应调度时机与订单合并研究",
+    "summary_zh": "提出一种分层注意力策略的半马尔可夫决策过程模型，用于动态决定无人机是等待订单合并还是立即执行配送任务，以平衡能耗与交付时效。",
+    "key_points": [
+      "提出一种分层注意力策略的半马尔可夫决策过程模型，用于动态决定无人机是等待订单合并还是立即执行配送任务，以平衡能耗与交付时效"
+    ]
+  },
+  {
+    "arxiv_id": "2605.31070",
+    "title": "Learning to Bid in FCR Markets: A Best-of-Both-Worlds Approach",
+    "authors": [
+      "Marius Potfer",
+      "Pierre Gruet",
+      "Cheng Wan"
+    ],
+    "summary": "Bidding in the European Frequency Containment Reserve (FCR) market is challenging for flexibility providers because competing offers are hidden and bidders observe only partial feedback from the market, such as the clearing price and awarded quantity. For a participant active in a single country, we show that the multi-country FCR clearing problem can be recast as a repeated multi-unit uniform-price auction against an endogenous vector of opposing bids. We represent non-decreasing bid curves as paths in a directed acyclic graph and use this structure to introduce a Best-of-Both-Worlds (BOB) combinatorial semi-bandit algorithm implementable from standard market feedback. The algorithm uses the Frank--Wolfe algorithm with a min-cost path oracle to compute its learning update and construct a distribution over feasible bid curves. It achieves logarithmic pseudo-regret in stochastic environments under standard gap conditions and expected regret of order $\\mathcal{O}(\\sqrt{T})$ in adversarial ones. Synthetic experiments confirm the expected scaling, and backtests on historical European FCR data show lower mean cumulative regret for BOB than for the structured Exponential-weight algorithm for Exploration and Exploitation (EXP3) reference method, with similar qualitative behaviour across products.",
+    "categories": [
+      "cs.LG",
+      "cs.GT"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2605.31070",
+    "pdf_url": "https://arxiv.org/pdf/2605.31070.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Oracle"
+    ],
+    "prerank_score": 7,
+    "relevance_score": 2,
+    "reasoning": "该论文专注于欧洲电力储备市场的竞价策略，属于强化学习在能源领域的应用，与推荐系统或搜索引擎完全无关；虽来自中国公司，但因领域不匹配无法获得加分。",
+    "translation": "FCR 市场中的竞价学习：一种两全其美的方法",
+    "summary_zh": "提出一种基于组合半带宽算法的竞价策略，通过将非递减竞价曲线建模为有向无环图路径，解决部分反馈下的多单位统一价格拍卖问题。",
+    "key_points": [
+      "提出一种基于组合半带宽算法的竞价策略，通过将非递减竞价曲线建模为有向无环图路径，解决部分反馈下的多单位统一价格拍卖问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.21959",
+    "title": "Auditing Rank-Based Evaluation with Finite Reference Banks",
+    "authors": [
+      "Xiaofeng Shi",
+      "Qian Kou",
+      "Hua Zhou"
+    ],
+    "summary": "When spatial support is sparse, a rank test can lose precisely the cases a calibrated alternative would reject. We audit finite-bank rank tests via rank symmetry and introduce exact-arithmetic repairs (spatial_rank). On California ETAS (10,000 catalogs/day), pyCSEP invalidates 11/980 targets and flips 64/969 valid pairs against leave-one-out despite near-identical passes (874 vs. 876). Refining a neural point-process grid raises invalidity from 1 to 250/3,988 -- absorbing 207/216 null rejections and dropping valid rejection to 0.78% -- while equivariant leave-one-out achieves 0% invalidity and 5.42% (split 5.02%) calibration. Our limit law matches all 32 endpoints within 1.1 pp; our bank-only diagnostic predicts fine-grid invalidity at 5.77% vs. 6.40% measured (2.79% i.i.d. proxy) without extra simulations. Pointwise wrappers cut PyOD 3.6.9 batch flips from up to 17.40% to 0% (150 fits), and discrete-null Talts SBC reduces neural-null $χ^2_{27}$ from 129.75/191.44 to 15.64/37.37 across 160 SBI models (840k evals) while keeping shift statistics above 18,400.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.21959",
+    "pdf_url": "https://arxiv.org/pdf/2612.21959.pdf",
+    "prerank_score": 7,
+    "relevance_score": 2,
+    "reasoning": "该论文专注于地震学中的排名评估和统计检验，属于纯科学计算领域，与推荐系统或搜索引擎完全无关；虽来自中国公司，但因缺乏核心领域应用，无法给予高分。",
+    "translation": "基于有限参考库的排名评估审计",
+    "summary_zh": "提出了一种基于排名对称性的审计方法和精确算术修复技术，用于解决稀疏空间支持下排名检验的失效问题，并通过等价留一法实现校准。",
+    "key_points": [
+      "提出了一种基于排名对称性的审计方法和精确算术修复技术，用于解决稀疏空间支持下排名检验的失效问题，并通过等价留一法实现校准"
+    ]
+  },
+  {
+    "arxiv_id": "2612.30020",
+    "title": "KNIT: Recovering the Passage That Top-k Truncation Cuts",
+    "authors": [
+      "Zongye Lyu",
+      "Yu Liu",
+      "Lizhen Qu"
+    ],
+    "summary": "Retrieval-augmented generation (RAG) passes the top k passages of a retrieval pipeline to the LLM that answers. For a multi-hop question, the evidence is complete only when the top k holds every passage of the question's evidence chain. But top-k selection scores each passage on its own, by how well it matches the question. The passage that completes a chain is often linked to the others only through a bridge entity the question never names, so it ranks low and falls outside the top k. We introduce KNIT, a training-free layer that selects the top k as a set. KNIT keeps the pipeline's relevance scores and adds links between passages that share an entity, read from a graph built once per corpus. A graph stage selects 2k linked passages that together cover the question, and one LLM call keeps k of them. We apply one configuration, fixed on MuSiQue, to five published retrieval pipelines on five corpora. We measure chain completion: the share of questions whose top 5 holds the whole chain. KNIT raises it on all 25 pipeline-corpus pairs, significantly on 23. On the three Wikipedia corpora, the average gain is 10.6 to 13.7 points. KNIT improves even PropRAG, the strongest pipeline on Wikipedia, which already reads such a graph during retrieval. KNIT's gains carry over to question answering on Wikipedia: a 72B reader answers significantly more questions from KNIT's passages on 13 of the 15 Wikipedia pairs. On MuSiQue, our analysis shows that the graph stage's gain comes from the entity links rather than from diversity.",
+    "categories": [
+      "cs.CL",
+      "cs.IR"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.30020",
+    "pdf_url": "https://arxiv.org/pdf/2612.30020.pdf",
+    "prerank_score": 7,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM/RAG（检索增强生成）研究，专注于解决多跳问答中的证据链缺失问题，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、个性化），属于排除类别。",
+    "translation": "KNIT：恢复被 Top-k 截断切断的段落",
+    "summary_zh": "提出一种无需训练的图增强层 KNIT，通过实体链接将段落选择从独立评分转变为集合优化，以解决 RAG 中因 Top-k 截断导致多跳问答证据链不完整的问题。",
+    "key_points": [
+      "提出一种无需训练的图增强层 KNIT，通过实体链接将段落选择从独立评分转变为集合优化，以解决 RAG 中因 Top-k 截断导致多跳问答证据链不完整的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2603.04885",
+    "title": "Proactive Memory for Ad-Hoc Recall over Streaming Dialogues",
+    "authors": [
+      "Bingbing Wang",
+      "Jing Li",
+      "Ruifeng Xu"
+    ],
+    "summary": "Real-world dialogue usually unfolds as an infinite stream. It thus requires bounded-state memory mechanisms to operate within an infinite horizon. However, existing read-then-think memory is fundamentally misaligned with this setting, as it cannot support ad-hoc memory recall while streams unfold. To explore this challenge, we introduce \\textbf{STEM-Bench}, the first benchmark for \\textbf{ST}reaming \\textbf{E}valuation of \\textbf{M}emory. It comprises over 14K QA pairs in dialogue streams that assess perception fidelity, temporal reasoning, and global awareness under infinite-horizon constraints. The preliminary analysis on STEM-Bench indicates a critical textit{fidelity-efficiency dilemma}: retrieval-based methods use fragment context, while full-context models incur unbounded latency. To resolve this, we propose \\textbf{ProStream}, a proactive memory framework for streaming dialogues built on a hierarchical structure. It enables ad-hoc memory recall on demand by reasoning over continuous streams with multi-granular distillation. Moreover, it employs Adaptive Spatiotemporal Optimization to dynamically optimize retention based on expected utility. It enables a bounded knowledge state for lower inference latency without sacrificing reasoning fidelity. Experiments show ProStream delivers higher reasoning fidelity than prior baselines while maintaining substantially lower latency than full-context alternatives.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-21",
+    "url": "https://arxiv.org/abs/2603.04885",
+    "pdf_url": "https://arxiv.org/pdf/2603.04885.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 记忆机制研究，专注于流式对话中的问答与推理，未涉及推荐或搜索系统的核心环节（如召回、排序），属于排除类别。",
+    "translation": "面向流式对话即席回忆的主动记忆机制",
+    "summary_zh": "提出 ProStream 框架，通过分层结构和自适应时空优化，在无限流式对话中实现低延迟的按需记忆回忆与高保真推理。",
+    "key_points": [
+      "提出 ProStream 框架，通过分层结构和自适应时空优化，在无限流式对话中实现低延迟的按需记忆回忆与高保真推理"
+    ]
+  }
+]

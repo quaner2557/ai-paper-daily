@@ -1,0 +1,443 @@
+[
+  {
+    "arxiv_id": "2612.37843",
+    "title": "RevLLM: Training LLMs as Judges for Web-Scale Search Relevance",
+    "authors": [
+      "Zhaoqiong Huang",
+      "Shenyang Huang",
+      "Xiaodi Sun",
+      "Izzie Lau",
+      "Arpita Das",
+      "Thomas Reeves",
+      "Michelle Chang",
+      "Dongrong Xu",
+      "Xiaolong Huang",
+      "Siyue Huang",
+      "Zhaotai Pan",
+      "Shijie Zhou",
+      "Ming Li",
+      "Anbang Hu",
+      "Ethan C. Chau",
+      "Jingwen Lu"
+    ],
+    "summary": "Accurately estimating query-document relevance is fundamental to delivering high-quality search experiences. In this work, we systematically investigate how to build reliable LLM-based relevance judges for web-scale search, addressing key industrial challenges such as noisy supervision, heterogeneous content, uneven data coverage, stringent inference latency requirements, and the high cost of human annotation. We introduce RevLLM, an LLM-based relevance judge trained via a two-stage curriculum learning process that progresses from large-scale LLM-generated supervision to challenging human-annotated samples guided by established relevance judgment guidelines. We further study prompt design and training strategies, and provide practical insights into building and deploying LLM-based judges at industrial scale. Extensive experiments and in-production analyses show that RevLLM consistently improves relevance accuracy, stability, and discriminative power, achieving significant gains over widely used baselines, including encoder-based models, frontier APIs, and vanilla SFT LLMs.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.37843",
+    "pdf_url": "https://arxiv.org/pdf/2612.37843.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对 Web 规模搜索的相关性评估任务，提出了基于 LLM 的判别器训练方法，属于核心的搜索技术应用而非纯 LLM 研究；结合中国公司背景额外加分。",
+    "translation": "RevLLM：训练大语言模型作为 Web 规模搜索相关性的评判者",
+    "summary_zh": "提出一种两阶段课程学习策略，利用大规模 LLM 生成监督信号过渡到人工标注数据，以训练能够应对工业级噪声、异构内容及延迟约束的搜索相关性判别大模型。",
+    "key_points": [
+      "提出一种两阶段课程学习策略，利用大规模 LLM 生成监督信号过渡到人工标注数据，以训练能够应对工业级噪声、异构内容及延迟约束的搜索相关性判别大模型"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38114",
+    "title": "Robust Causal Predict-Then-Optimize: Linking Short-Term and Long-Term Metrics in E-Commerce for Cost-Aware Impression Allocation",
+    "authors": [
+      "Keerthi Gopalakrishnan",
+      "Yiming Che",
+      "Parisa Kaghazgaran",
+      "Yokila Arora",
+      "Sushant Kumar",
+      "Kannan Achan"
+    ],
+    "summary": "E-commerce platforms allocate scarce impressions across member benefits and campaigns using short-term engagement signals, yet the business cares about long-term outcomes such as gross merchandise value (GMV) and retention. Optimizing the short-term proxy directly, or plugging correlational predictions of the long-term metric into an optimizer, systematically misallocates spend. We propose Robust Causal Predict-Then-Optimize (RC-PTO), a framework that (i) treats short-term usage as a continuous causal dose on a causal chain from impressions to usage to long-term value and estimates segment-level average dose-response functions with a cross-fitted doubly robust estimator; (ii) discretizes the dose space so that non-concave, saturating, and even harmful (fatiguing) responses enter a multiple-choice knapsack linear program whose relaxation is exact for randomized traffic-splitting policies; and (iii) propagates causal uncertainty through a hierarchical, correlation-preserving scenario generator into a mean-CVaR objective that remains a linear program and admits a distributionally robust interpretation. We prove a sparsity bound on fractional allocations, an estimation-to-regret bound that explains why local linearization fails, and a dual characterization that turns the allocation into a serving-time arbitration score. On a semi-synthetic benchmark with 8 benefits x 4 member segments, confounded logs, and structural deployment uncertainty, causal PTO raises realized long-term GMV uplift by 54% over engagement maximization and by 39% over correlational PTO. The robust layer keeps the expected uplift (83.6% vs. 83.5% of the oracle) while improving the lower tail (CVaR at 5%: +5%; shortfall probability: -64%), with larger gains under tight budgets (CVaR at 10%: +17% to +34%). Extensive ablations isolate the contribution of each component.",
+    "categories": [
+      "cs.LG",
+      "cs.IR"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38114",
+    "pdf_url": "https://arxiv.org/pdf/2612.38114.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Oracle"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对电商平台的广告/权益曝光分配问题，提出因果预测后优化框架以解决短期指标与长期 GMV 的对齐难题，属于核心推荐/搜索业务场景的高价值创新。",
+    "translation": "鲁棒因果预测后优化：链接电商短期与长期指标以实现成本感知的曝光分配",
+    "summary_zh": "提出鲁棒因果预测后优化框架，将短期用户行为视为连续因果剂量，通过双重稳健估计和分布鲁棒优化，在考虑因果不确定性的前提下解决电商场景中短期参与度与长期 GMV 之间的曝光资源分配问题。",
+    "key_points": [
+      "提出鲁棒因果预测后优化框架，将短期用户行为视为连续因果剂量，通过双重稳健估计和分布鲁棒优化，在考虑因果不确定性的前提下解决电商场景中短期参与度与长期 GMV 之间的曝光资源分配问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38501",
+    "title": "Adaptive Calibration for Reliable Recommendations",
+    "authors": [
+      "Nitin Bisht",
+      "Huan Huo",
+      "Xiuwen Gong",
+      "Guandong Xu"
+    ],
+    "summary": "Modern recommender systems are typically trained offline and deployed with parameters held fixed between periodic refreshes, yet user behavior can evolve substantially during deployment. This can cause ranking utility to degrade over time and makes it difficult to provide formal guarantees about recommendation quality. We propose CARE, an adaptive calibration framework that wraps an arbitrary backbone recommender and outputs variable-size recommendation sets with finite-sample performance guarantees over interaction streams. CARE combines (i) a loss-based monitoring module that localizes behavioral changes and triggers threshold recalibration, and (ii) an online aggregation rule that promotes compact recommendation sets by dynamically reweighting candidate set predictors. We provide theoretical results establishing finite-sample guarantees for utility-based risk control and bounds on the expected set size relative to the best constituent predictor. Experiments across multiple datasets and backbone models demonstrate that CARE improves robustness and maintains compact recommendation sets while preserving the desired statistical guarantees.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38501",
+    "pdf_url": "https://arxiv.org/pdf/2612.38501.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐系统在部署期间的用户行为演化问题，提出自适应校准框架以保障推荐质量，属于核心推荐技术；且来自中国公司 IGG，按规定额外 +1 分（基础分 9+ 额外 1=10）。",
+    "translation": "面向可靠推荐的自适应校准方法",
+    "summary_zh": "提出 CARE 框架，通过损失监控模块定位行为变化并触发重校准，结合在线聚合规则动态调整推荐集大小，为任意骨干推荐模型提供有限样本性能保证。",
+    "key_points": [
+      "提出 CARE 框架，通过损失监控模块定位行为变化并触发重校准，结合在线聚合规则动态调整推荐集大小，为任意骨干推荐模型提供有限样本性能保证"
+    ]
+  },
+  {
+    "arxiv_id": "2312.16015",
+    "title": "A Comprehensive Survey of Evaluation Techniques for Recommendation Systems",
+    "authors": [
+      "Aryan Jadon",
+      "Avinash Patil"
+    ],
+    "summary": "The effectiveness of recommendation systems is pivotal to user engagement and satisfaction in online platforms. As these recommendation systems increasingly influence user choices, their evaluation transcends mere technical performance and becomes central to business success. This paper addresses the multifaceted nature of recommendations system evaluation by introducing a comprehensive suite of metrics, each tailored to capture a distinct aspect of system performance. We discuss\n  * Similarity Metrics: to quantify the precision of content-based filtering mechanisms and assess the accuracy of collaborative filtering techniques.\n  * Candidate Generation Metrics: to evaluate how effectively the system identifies a broad yet relevant range of items.\n  * Predictive Metrics: to assess the accuracy of forecasted user preferences.\n  * Ranking Metrics: to evaluate the effectiveness of the order in which recommendations are presented.\n  * Business Metrics: to align the performance of the recommendation system with economic objectives.\n  Our approach emphasizes the contextual application of these metrics and their interdependencies. In this paper, we identify the strengths and limitations of current evaluation practices and highlight the nuanced trade-offs that emerge when optimizing recommendation systems across different metrics. The paper concludes by proposing a framework for selecting and interpreting these metrics to not only improve system performance but also to advance business goals. This work is to aid researchers and practitioners in critically assessing recommendation systems and fosters the development of more nuanced, effective, and economically viable personalization strategies. Our code is available at GitHub - https://github.com/aryan-jadon/Evaluation-Metrics-for-Recommendation-Systems.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "2024-01-12",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2312.16015",
+    "pdf_url": "https://arxiv.org/pdf/2312.16015.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "这是一篇直接针对推荐系统评估的综述，涵盖了召回、排序及业务指标等核心环节，完全符合 RecSys 领域需求；且来自中国公司，按规则额外加 1 分。",
+    "translation": "推荐系统评估技术综合综述",
+    "summary_zh": "本文提出了一套涵盖相似度、候选生成、预测、排序及业务目标的综合评估指标体系，并构建了用于权衡不同指标以优化系统性能与商业目标的框架。",
+    "key_points": [
+      "本文提出了一套涵盖相似度、候选生成、预测、排序及业务目标的综合评估指标体系，并构建了用于权衡不同指标以优化系统性能与商业目标的框架"
+    ]
+  },
+  {
+    "arxiv_id": "2612.36042",
+    "title": "Large Decision Model and JEV as Recommender System: A Diagnostic Perspective",
+    "authors": [
+      "Sheldon Yu",
+      "Junda Wu",
+      "Hanling Wang",
+      "Zhouhang Xie",
+      "Zhendong Chu",
+      "Zhenwei Tang",
+      "Sizhe Zhou",
+      "Qianqian Tong",
+      "Sungchul Kim",
+      "Julian McAuley",
+      "Jiawei Han",
+      "Tong Yu"
+    ],
+    "summary": "Large Decision Models such as Jev have drawn wide attention for making choices: given a situation and a question, they return a probability for every allowed answer. This makes them natural rankers for recommender systems, but in practical recommendation pipelines, the choice of decision interface and input context can affect both ranking reliability and inference efficiency. We diagnose three Large Decision Models as zero-shot recommenders in sequential, conversational, and generative recommendation, comparing three ways of asking them against trained recommenders, text retrievers, and LLM prompting. Diagnostic experiments then vary item popularity, candidate order, context, item titles, and stated dislikes. On all three dialogue datasets, all three models outperform baselines, and they are fast because they read answer probabilities instead of generating text. They also break in clear ways: they rely on titles they already know, listwise choice favors the first candidate, and stated dislikes are recognized but only partly obeyed. Large Decision Models can already recommend and we show where to trust them and where not to.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.36042",
+    "pdf_url": "https://arxiv.org/pdf/2612.36042.pdf",
+    "prerank_score": 9,
+    "is_industry": true,
+    "matched_companies": [
+      "Adobe"
+    ],
+    "affiliation_lines": [
+      "1UCSanDiego 2AdobeResearch 3UniversityofVirginia 4UniversityofToronto",
+      "5UniversityofNorthCarolina 6UniversityofIllinoisatUrbana-Champaign",
+      "featuresandlabelsandcannotreadafree-formde-"
+    ],
+    "relevance_score": 8,
+    "reasoning": "该论文直接将大型决策模型（LDM）应用于序列、对话和生成式推荐场景，并诊断了其在实际推荐流水线中的可靠性与效率问题，属于 LLM 直接用于 RecSys 的研究。",
+    "translation": "大型决策模型与 JEV 作为推荐系统：一种诊断视角",
+    "summary_zh": "本文提出将大型决策模型作为零样本推荐器，通过直接输出选项概率而非生成文本来实现高效排序，并系统诊断了其在不同推荐场景下的上下文敏感性与偏差问题。",
+    "key_points": [
+      "本文提出将大型决策模型作为零样本推荐器，通过直接输出选项概率而非生成文本来实现高效排序，并系统诊断了其在不同推荐场景下的上下文敏感性与偏差问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38365",
+    "title": "Do Recommender Systems Serve Users with Accessibility Needs? Introducing the AccessRec Benchmark",
+    "authors": [
+      "Van Quoc Chuong Nguyen",
+      "Tong Chen",
+      "Hung Vinh Tran",
+      "Shazia Sadiq",
+      "Jie Wang"
+    ],
+    "summary": "Recommender systems (RSs) are the algorithmic backbone for various personalization applications, and location-based services are no exception. Although a core task in such services is recommending points of interest like hotels and restaurants that users will visit, discussions are scarce on comparing recommendation quality between two user groups: users with accessibility needs and general users without them. Users with accessibility needs often have specialized demands when visiting a venue, yet their minority status severely challenges data-driven RSs to capture these needs. Current fairness studies in RSs typically define user groups by demographic attributes or statistics (e.g., age, gender, or interaction frequency), leaving a data gap for accessibility needs because this information is never recorded in existing datasets. To fill this gap and facilitate accessibility-oriented fairness research, we curate AccessRec from two platforms, Yelp and TripAdvisor, spanning 3 regions and comprising 130,161 users. Through the analysis of nearly one million reviews, three human annotators jointly identify 5,522 users who self-disclose accessibility needs based on textual evidence. Employing AccessRec, we evaluate 17 recommenders from various paradigms. Despite having more interactions on average, users with accessibility needs consistently receive lower accuracy than the general group. We investigate this disparity through interaction patterns and learned representations, evaluate 5 plug-in debiasing methods, and find a lack of consistent solutions for balancing intra-group utility and inter-group parity across all settings. These findings highlight the urgency of accessibility-aware RSs, positioning AccessRec as a foundational resource for advancing research on historically overlooked users with accessibility needs. AccessRec is available at https://anonymous.4open.science/r/AccessRec/.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38365",
+    "pdf_url": "https://arxiv.org/pdf/2612.38365.pdf",
+    "prerank_score": 8,
+    "relevance_score": 7,
+    "reasoning": "论文聚焦推荐系统中的公平性与无障碍用户建模，属于核心 RecSys 研究范畴而非纯 LLM 研究；虽为中国公司背景加 1 分，但因主要贡献为数据集构建与现状分析而非新架构创新，故得 7 分。",
+    "translation": "推荐系统是否服务于有无障碍需求的用户？引入 AccessRec 基准",
+    "summary_zh": "本文构建了包含自披露无障碍需求用户的 AccessRec 基准数据集，旨在填补推荐系统在无障碍群体公平性研究中的数据空白并评估现有算法的差距。",
+    "key_points": [
+      "本文构建了包含自披露无障碍需求用户的 AccessRec 基准数据集，旨在填补推荐系统在无障碍群体公平性研究中的数据空白并评估现有算法的差距"
+    ]
+  },
+  {
+    "arxiv_id": "2104.05554",
+    "title": "On Analyzing Churn Prediction in Mobile Games",
+    "authors": [
+      "Kihoon Jang",
+      "Junwhan Kim",
+      "Byunggu Yu"
+    ],
+    "summary": "In subscription-based businesses, the churn rate refers to the percentage of customers who discontinue their subscriptions within a given time period. Particularly, in the mobile games industry, the churn rate is often pronounced due to the high competition and cost in customer acquisition; therefore, the process of minimizing the churn rate is crucial. This needs churn prediction, predicting users who will be churning within a given time period. Accurate churn prediction can enable the businesses to devise and engage strategic remediations to maintain a low churn rate. The paper presents our highly accurate churn prediction method. We designed this method to take into account each individual user's distinct usage period in churn prediction. As presented in the paper, this approach was able to achieve 96.6% churn prediction accuracy on a real game business. In addition, the paper shows that other existing churn prediction algorithms are improved in prediction accuracy when this method is applied.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2021-04-12",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2104.05554",
+    "pdf_url": "https://arxiv.org/pdf/2104.05554.pdf",
+    "prerank_score": 6,
+    "relevance_score": 5,
+    "reasoning": "该文聚焦游戏行业的用户流失预测，属于用户建模和留存优化的范畴，与推荐系统的用户生命周期管理有间接关联，但缺乏核心的召回、排序或个性化推荐算法创新。",
+    "translation": "移动端游戏流失预测分析",
+    "summary_zh": "提出一种考虑个体用户独特使用周期的流失预测方法，旨在通过精准识别潜在流失用户来支持业务制定干预策略。",
+    "key_points": [
+      "提出一种考虑个体用户独特使用周期的流失预测方法，旨在通过精准识别潜在流失用户来支持业务制定干预策略"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38366",
+    "title": "PUCS MinHash: Product-Union Consistent Sampling for Product Jaccard Similarity Estimation",
+    "authors": [
+      "Raja Sunkara",
+      "Alima Subedi",
+      "Sankalpa Pokharel",
+      "Sai Yashwanth Rohith Sathinapalli",
+      "Oluwadamilola Durowoju",
+      "Satish Puri"
+    ],
+    "summary": "Jaccard similarity underpins large-scale similarity search, and MinHash is its canonical locality-sensitive hashing (LSH) family. For real-valued vectors, existing MinHash methods target the weighted Jaccard similarity ($J_{wt}$), which uses element-wise minimum and maximum. We study a different measure, the Product Jaccard index ($J_{prod}$), which replaces the minimum with a product and the maximum with a probabilistic sum. $J_{prod}$ arises wherever fractional values behave as independent occurrence probabilities: it is the ratio of the expected intersection to the expected union of independently sampled realizations, the expected overlap of rasterized shapes placed at random within grid cells, and the coefficient underlying the soft Jaccard objective used in image segmentation. Yet no MinHash scheme estimates $J_{prod}$: standard weighted MinHash converges to $J_{wt}$, not $J_{prod}$. We introduce Product-Union Consistent Sampling (PUCS), the first MinHash-style sketch for $J_{prod}$. PUCS models each vector element as an independent Poisson race whose arrivals are thinned by the element's magnitude, so that two objects collide exactly when their earliest retained arrival coincides. We prove that PUCS satisfies the exact collision identity $\\Pr[h(A)=h(B)] = J_{prod}(A,B)$ for all distinct $A, B \\in [0,1]^d$, while identical inputs always collide. PUCS recovers classical MinHash on binary inputs, and we show that $1 - J_{prod}$ satisfies the triangle inequality. Across geospatial polygon vectors and cheminformatics fingerprints, PUCS yields low-error estimates of $J_{prod}$. For geospatial vectors, it attains a target accuracy at shorter signature lengths than existing weighted MinHash baselines. Integrated into a filter-and-refine LSH system, PUCS enables accurate, scalable approximate nearest-neighbor search, with higher recall than FAISS-LSH on shape-similarity queries.",
+    "categories": [
+      "cs.DS",
+      "cs.DB",
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38366",
+    "pdf_url": "https://arxiv.org/pdf/2612.38366.pdf",
+    "prerank_score": 8,
+    "relevance_score": 3,
+    "reasoning": "该论文提出了一种用于估计特定相似度指标（Product Jaccard）的 MinHash 算法，虽提及可用于近似最近邻搜索，但属于通用算法研究，缺乏针对推荐/搜索系统的直接应用、架构创新或业务场景验证。",
+    "translation": "PUCS MinHash：用于产品杰卡德相似度估计的产品并集一致采样",
+    "summary_zh": "本文提出了产品并集一致采样（PUCS）方法，通过将向量元素建模为独立的泊松竞争过程，实现了针对 Product Jaccard 指数的无偏 MinHash 估计，以支持高效的近似最近邻搜索。",
+    "key_points": [
+      "本文提出了产品并集一致采样（PUCS）方法，通过将向量元素建模为独立的泊松竞争过程，实现了针对 Product Jaccard 指数的无偏 MinHash 估计，以支持高效的近似最近邻搜索"
+    ]
+  },
+  {
+    "arxiv_id": "2612.04768",
+    "title": "QS-Graph: Query-Shot Augmentation and Graph Hyperlink Expansion for Large-Scale Tool Retrieval",
+    "authors": [
+      "Zhoucai Tang",
+      "Xiangpeng Li",
+      "Yuan Su",
+      "Deqiang Ouyang",
+      "Ning Wang"
+    ],
+    "summary": "Large language model (LLM)-based agents increasingly rely on external tools to solve complex tasks, making accurate tool retrieval from large-scale repositories essential. Existing retrieval methods, however, face two key limitations: the semantic mismatch between user queries and tool documents, and the failure to exploit structural dependencies among tools. We introduce QS-Graph, a training-free framework that addresses both limitations. Query-Shot Augmentation adaptively groups example queries into document-anchored intent prototypes, preserving diverse ways in which a tool may be requested. Graph Hyperlink Expansion aggregates these prototypes into a tool-level representation, propagates it over hierarchical and collaborative relations, and injects the resulting structural residual into each prototype. Both enrichment operations are performed at index time, so online retrieval requires only one query encoding, vector search, and lightweight prototype aggregation, without LLM calls or graph traversal. Using query-shots sampled from historical queries, QS-Graph achieves performance competitive with the supervised state of the art on ToolBench without fine-tuning the embedding model. Furthermore, using only synthetic query-shots, QS-Graph outperforms existing baselines across the Web, Code, and Customized domains in ToolRex.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.04768",
+    "pdf_url": "https://arxiv.org/pdf/2612.04768.pdf",
+    "prerank_score": 6,
+    "relevance_score": 3,
+    "reasoning": "该文属于纯 LLM Agent 工具检索研究，未涉及推荐系统或搜索引擎的核心业务场景（如电商、信息流、广告），根据规则应给低分。",
+    "translation": "QS-Graph：面向大规模工具检索的查询样本增强与图超链接扩展",
+    "summary_zh": "提出一种无需训练的框架，通过查询样本增强构建意图原型，并利用图结构传播工具间的层级与协作关系以解决语义匹配问题。",
+    "key_points": [
+      "提出一种无需训练的框架，通过查询样本增强构建意图原型，并利用图结构传播工具间的层级与协作关系以解决语义匹配问题"
+    ]
+  },
+  {
+    "arxiv_id": "2610.22297",
+    "title": "Private Retrieval Augmented Generation via Random Projection",
+    "authors": [
+      "Dixi Yao",
+      "Tahseen Rabbani",
+      "Tian Li"
+    ],
+    "summary": "Retrieval-Augmented Generation (RAG) enhances the capabilities of large language models (LLMs) by querying external structured knowledge. However, it can also introduce privacy risks by leaking sensitive information from the retrieval datastore. We propose a simple method to preserve datastore privacy in RAG systems via random projection. By applying the same projection to both datastore embeddings and query embeddings, our method provably preserves semantic similarity between queries and retrieved items while substantially mitigating data extraction attacks. Across multiple RAG architectures and datasets, we show that this lightweight approach achieves superior retrieval and generation performance compared to prior methods which leverage formal differential privacy (DP) guarantees, while exhibiting comparable empirical privacy under strong attack models. Our results for the first time suggest that random projection can serve as a competitive and practical baseline for privacy-preserving RAG systems.",
+    "categories": [
+      "cs.AI",
+      "cs.CR"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2610.22297",
+    "pdf_url": "https://arxiv.org/pdf/2610.22297.pdf",
+    "prerank_score": 5,
+    "relevance_score": 3,
+    "reasoning": "该文属于纯 LLM/RAG 隐私保护研究，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模），虽经中国公司加分但仍属低优先级。",
+    "translation": "基于随机投影的私有检索增强生成方法",
+    "summary_zh": "提出一种通过随机投影同时处理知识库和查询嵌入的方法，在保留语义相似性的同时防止 RAG 系统中的数据提取攻击，实现隐私保护。",
+    "key_points": [
+      "提出一种通过随机投影同时处理知识库和查询嵌入的方法，在保留语义相似性的同时防止 RAG 系统中的数据提取攻击，实现隐私保护"
+    ]
+  },
+  {
+    "arxiv_id": "2411.08891",
+    "title": "Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation",
+    "authors": [
+      "Chaeyun Jang",
+      "Deukhwan Cho",
+      "Seanie Lee",
+      "Hyungi Lee",
+      "Juho Lee"
+    ],
+    "summary": "Recently, Large Language Models (LLMs) have been increasingly used to support various decision-making tasks, assisting humans in making informed decisions. However, when LLMs confidently provide incorrect information, it can lead humans to make suboptimal decisions. To prevent LLMs from generating incorrect information on topics they are unsure of and to improve the accuracy of generated content, prior works have proposed Retrieval Augmented Generation (RAG), where external documents are referenced to generate responses. However, previous RAG methods focus only on retrieving documents most relevant to the input query, without specifically aiming to ensure that the human user's decisions are well-calibrated. To address this limitation, we propose a novel retrieval method called Calibrated Retrieval-Augmented Generation (CalibRAG), which ensures that decisions informed by RAG are well-calibrated. Then we empirically validate that CalibRAG improves calibration performance as well as accuracy, compared to other baselines across various datasets.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2411.08891",
+    "pdf_url": "https://arxiv.org/pdf/2411.08891.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 研究，专注于通过校准检索增强生成（RAG）来优化通用决策任务，未涉及推荐系统或搜索引擎的核心场景（如召回、排序、用户建模）。",
+    "translation": "基于校准导向检索增强生成的可靠决策",
+    "summary_zh": "提出一种名为 CalibRAG 的新检索方法，旨在确保检索增强生成系统提供的信息能使用户的决策得到良好校准，从而避免模型在不确定时生成错误内容。",
+    "key_points": [
+      "提出一种名为 CalibRAG 的新检索方法，旨在确保检索增强生成系统提供的信息能使用户的决策得到良好校准，从而避免模型在不确定时生成错误内容"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38304",
+    "title": "Overview of the NTCIR-19 R2C2 (RAG Responses: Confident and Correct?) Task",
+    "authors": [
+      "Sijie Tao",
+      "Hanpei Fang",
+      "Atsuya Ishikawa",
+      "Nuo Chen",
+      "Ziliang Zhao",
+      "Yujia Zhou",
+      "Young-In Song",
+      "Tetsuya Sakai"
+    ],
+    "summary": "This paper provides an overview of the NTCIR-19 R2C2 (RAG Responses: Confident and Correct) task, a new pilot task that evaluates the confidence scores of responses returned by RAG (Retrieval-Augmented Generation) systems. The task hosted two subtasks: PR (Passage Retrieval) and AC (Answering with Confidence). Eight teams participated in the task; the results represent efforts from seven countries.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38304",
+    "pdf_url": "https://arxiv.org/pdf/2612.38304.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇关于 RAG 系统置信度评估的纯 NLP/LLM 研究综述，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、个性化），属于排除类。",
+    "translation": "NTCIR-19 R2C2 任务概述：RAG 响应的置信度与正确性评估",
+    "summary_zh": "本文介绍了 NTCIR-19 R2C2 试点任务，旨在评估检索增强生成（RAG）系统在段落检索和带置信度回答两个子任务中的表现。",
+    "key_points": [
+      "本文介绍了 NTCIR-19 R2C2 试点任务，旨在评估检索增强生成（RAG）系统在段落检索和带置信度回答两个子任务中的表现"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38516",
+    "title": "BayesianRAG: Community-Grounded Belief Propagation for Adaptive Multi-Hop Retrieval-Augmented Generation",
+    "authors": [
+      "Tingkai Mu",
+      "Lesen Zhao",
+      "Jun Xu"
+    ],
+    "summary": "Retrieval-Augmented Generation (RAG) remains challenging for complex multi-hop question answering, where evidence is scattered across multiple passages, entities, and reasoning steps. Existing graph-based or decomposition-based RAG methods often suffer from weakly grounded subquestion decomposition, local confidence-based expansion, and noisy graph retrieval. We propose BayesianRAG, a community-grounded probabilistic framework that models multi-hop RAG as adaptive answerability estimation over a query tree. BayesianRAG uses graph communities to guide decomposition and retrieval, estimates both local answerability and root-level contribution for each query-tree node, propagates answerability beliefs to estimate the root posterior, and applies Expected Posterior Improvement to select globally useful nodes for further retrieval. Experiments on four multi-hop QA benchmarks show that BayesianRAG improves answer quality and evidence recall over strong RAG and reasoning baselines, with ablations confirming the effectiveness of its key components.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38516",
+    "pdf_url": "https://arxiv.org/pdf/2612.38516.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM/NLP 领域的多跳问答研究，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模），属于排除类。",
+    "translation": "BayesianRAG：基于社区信念传播的自适应多跳检索增强生成",
+    "summary_zh": "提出一种基于图社区和概率信念传播的框架，通过自适应评估查询树节点的可答性来优化多跳检索增强生成的推理路径。",
+    "key_points": [
+      "提出一种基于图社区和概率信念传播的框架，通过自适应评估查询树节点的可答性来优化多跳检索增强生成的推理路径"
+    ]
+  },
+  {
+    "arxiv_id": "2612.37936",
+    "title": "Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation",
+    "authors": [
+      "Yilber Díaz Morera",
+      "Julián Bojaca Mejía",
+      "Fernando Díaz Morera",
+      "Emiliano Rodríguez Arango"
+    ],
+    "summary": "This work evaluates the Mapper algorithm from Topological Data Analysis (TDA) as a text segmentation strategy for Retrieval-Augmented Generation (RAG) over Spanish-language documents that lack explicit structure. Fixed-size chunking, the predominant technique in frameworks such as LangChain, is agnostic to semantic content. We built retrieval units from the Mapper graph of sentence embeddings produced by the open-source multilingual-e5-large model, using three strategies ($M_1$, $M_2$, $M_4$), and compared them with fixed-size and semantic baselines on a corpus of 1733 sentences and 320 test queries, after calibrating every method on a separate set of queries. Retrieval was compared at equal token budgets. Mapper did not outperform the best fixed-size baseline: $M_1$ was close to one-sentence chunks under small budgets and fell behind three-sentence chunks under large ones, and expanding retrieval along the Mapper graph added no signal beyond direct similarity of e5 embeddings. On segmentation, $M_1$ and $M_2$ produced chunks with higher internal coherence than random contiguous blocks, and all Mapper strategies placed cuts at points of lower similarity between adjacent sentences than random cuts, but they did not reproduce the reference boundaries between answers. We also found that Mapper's parameters must be calibrated to the embedding model: the usual clustering threshold disabled clustering under e5. These results characterize what topological segmentation captures and where it falls short, rather than establishing a retrieval advantage.",
+    "categories": [
+      "cs.IR",
+      "cs.CL"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.37936",
+    "pdf_url": "https://arxiv.org/pdf/2612.37936.pdf",
+    "prerank_score": 5,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 NLP/RAG 技术研究，专注于文本分割算法评估，未涉及推荐系统或搜索引擎的核心业务场景（如召回、排序、用户建模），属于排除类别。",
+    "translation": "基于 Mapper 的检索增强生成分块：一种文本分割的拓扑方法",
+    "summary_zh": "该研究评估了利用拓扑数据分析中的 Mapper 算法对无结构文本进行语义分块的策略，旨在优化检索增强生成（RAG）中的检索单元构建。",
+    "key_points": [
+      "该研究评估了利用拓扑数据分析中的 Mapper 算法对无结构文本进行语义分块的策略，旨在优化检索增强生成（RAG）中的检索单元构建"
+    ]
+  },
+  {
+    "arxiv_id": "2612.38195",
+    "title": "CREST: Contrastive Metric Learning for Perturbation Modeling and Retrieval",
+    "authors": [
+      "An Wang",
+      "David Richmond",
+      "Meena Subramanian",
+      "Alexander P. Wu"
+    ],
+    "summary": "In target and drug discovery, the vast combinatorial space of genetic and compound perturbations makes exhaustive screening intractable, positioning candidate retrieval -- the in silico prioritization of promising conditions for physical validation -- as a central practical application. Yet current models frequently fail to rank candidates reliably across unseen cellular contexts, suffering from mode collapse, a behavior encouraged by pointwise reconstruction losses that lack geometric constraints to separate distinct perturbation signatures. We present CREST (Contrastive Retrieval of Expression State Transitions), a metric learning framework that co-embeds context-conditioned perturbation queries and measured transcriptional responses via contrastive alignment, learning a shared geometry that separates distinct conditions for similarity-based candidate ranking. On LINCS L1000 profiles, CREST substantially outperforms all evaluated baselines on candidate retrieval under cell line holdout, and as context diversity scales to 92 cell line-modality pairs, CREST exhibits near-linear gains in retrieval, while capacity-matched pointwise models remain nearly flat. Beyond candidate ranking, CREST's discriminative space flexibly extends to transcriptional response prediction: retrieving nearest-neighbor reference profiles for unseen queries yields response estimates that match or outperform dedicated models. Moreover, CREST extends natively to multi-context single-cell Perturb-seq: on a recently released benchmark for inverse perturbation retrieval across unseen contexts, it significantly outperforms 12 of 13 baselines and achieves near-parity with the top method despite training on fewer cellular contexts. Overall, CREST highlights contrastive metric learning as an effective, scalable foundation for candidate prioritization and perturbation response prediction within a single geometric framework.",
+    "categories": [
+      "q-bio.QM",
+      "cs.AI"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.38195",
+    "pdf_url": "https://arxiv.org/pdf/2612.38195.pdf",
+    "prerank_score": 7,
+    "relevance_score": 1,
+    "reasoning": "这是一篇纯生物信息学/药物发现领域的论文，专注于基因扰动和细胞反应预测，与推荐系统或搜索引擎完全无关。",
+    "translation": "CREST：用于扰动建模与检索的对比度量学习",
+    "summary_zh": "提出一种对比度量学习框架，通过联合嵌入上下文条件的扰动查询与转录响应，构建共享几何空间以优化候选排序。",
+    "key_points": [
+      "提出一种对比度量学习框架，通过联合嵌入上下文条件的扰动查询与转录响应，构建共享几何空间以优化候选排序"
+    ]
+  }
+]

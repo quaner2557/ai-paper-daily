@@ -1,0 +1,628 @@
+[
+  {
+    "arxiv_id": "2504.04178",
+    "title": "MSL: Not All Tokens Are What You Need for Tuning LLM as a Recommender",
+    "authors": [
+      "Bohao Wang",
+      "Feng Liu",
+      "Jiawei Chen",
+      "Xingyu Lou",
+      "Changwang Zhang",
+      "Jun Wang",
+      "Yuegang Sun",
+      "Yan Feng",
+      "Chun Chen",
+      "Can Wang"
+    ],
+    "summary": "Large language models (LLMs), known for their comprehension capabilities and extensive knowledge, have been increasingly applied to recommendation systems (RS). Given the fundamental gap between the mechanism of LLMs and the requirement of RS, researchers have focused on fine-tuning LLMs with recommendation-specific data to enhance their performance. Language Modeling Loss (LML), originally designed for language generation tasks, is commonly adopted. However, we identify two critical limitations of LML: 1) it exhibits significant divergence from the recommendation objective; 2) it erroneously treats all fictitious item descriptions as negative samples, introducing misleading training signals.\n  To address these limitations, we propose a novel Masked Softmax Loss (MSL) tailored for fine-tuning LLMs on recommendation. MSL improves LML by identifying and masking invalid tokens that could lead to fictitious item descriptions during loss computation. This strategy can effectively avoid the interference from erroneous negative signals and ensure well alignment with the recommendation objective supported by theoretical guarantees. During implementation, we identify a potential challenge related to gradient vanishing of MSL. To overcome this, we further introduce the temperature coefficient and propose an Adaptive Temperature Strategy (ATS) that adaptively adjusts the temperature without requiring extensive hyperparameter tuning. Extensive experiments conducted on four public datasets further validate the effectiveness of MSL, achieving an average improvement of 42.24% in NDCG@10. The code is available at https://github.com/WANGBohaO-jpg/MSL.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2504.04178",
+    "pdf_url": "https://arxiv.org/pdf/2504.04178.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对 LLM 作为推荐系统的微调过程，提出了新的损失函数以解决推荐目标不一致问题，属于高优先级的 LLM for RecSys 研究；且来自中国公司，按规则额外加分。",
+    "translation": "MSL：微调 LLM 作为推荐系统时并非所有 token 都是必需的",
+    "summary_zh": "提出掩码 Softmax 损失（MSL）及自适应温度策略，通过屏蔽导致虚构物品描述的无效 token，解决语言建模损失在推荐微调中目标偏离和负样本误导的问题。",
+    "key_points": [
+      "提出掩码 Softmax 损失（MSL）及自适应温度策略，通过屏蔽导致虚构物品描述的无效 token，解决语言建模损失在推荐微调中目标偏离和负样本误导的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2512.20916",
+    "title": "MMSRARec: Summarization and Retrieval Augumented Sequential Recommendation Based on Multimodal Large Language Model",
+    "authors": [
+      "Haoyu Wang",
+      "Yitong Wang",
+      "Jining Wang"
+    ],
+    "summary": "Recent advancements in Multimodal Large Language Models (MLLMs) have demonstrated significant potential in recommendation systems. However, the effective application of MLLMs to multimodal sequential recommendation remains unexplored: A) Existing methods primarily leverage the multimodal semantic understanding capabilities of pre-trained MLLMs to generate item embeddings or semantic IDs, thereby enhancing traditional recommendation models. These approaches generate item representations that exhibit limited interpretability, and pose challenges when transferring to language model-based recommendation systems. B) Other approaches convert user behavior sequence into image-text pairs and perform recommendation through multiple MLLM inference, incurring prohibitive computational and time costs. C) Current MLLM-based recommendation systems generally neglect the integration of collaborative signals. To address these limitations while balancing recommendation performance, interpretability, and computational cost, this paper proposes MultiModal Summarization-and-Retrieval-Augmented Sequential Recommendation. Specifically, we first employ MLLM to summarize items into concise keywords and fine-tune the model using rewards that incorporate summary length, information loss, and reconstruction difficulty, thereby enabling adaptive adjustment of the summarization policy. Inspired by retrieval-augmented generation, we then transform collaborative signals into corresponding keywords and integrate them as supplementary context. Finally, we apply supervised fine-tuning with multi-task learning to align the MLLM with the multimodal sequential recommendation. Extensive evaluations on common recommendation datasets demonstrate the effectiveness of MMSRARec, showcasing its capability to efficiently and interpretably understand user behavior histories and item information for accurate recommendations.",
+    "categories": [
+      "cs.IR",
+      "cs.MM"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2512.20916",
+    "pdf_url": "https://arxiv.org/pdf/2512.20916.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对多模态序列推荐任务，提出利用 MLLM 进行物品摘要和检索增强以解决现有方法在可解释性和计算成本上的痛点，属于高优先级的 LLM for RecSys 研究；且来自中国公司，按规则额外加 1 分（基础分 9+ 额外 1=10）。",
+    "translation": "MMSRARec：基于多模态大语言模型的摘要与检索增强序列推荐",
+    "summary_zh": "提出一种利用多模态大语言模型对物品进行自适应关键词摘要，并通过检索增强机制融合协同信号作为上下文，以高效且可解释地执行多模态序列推荐的新架构。",
+    "key_points": [
+      "提出一种利用多模态大语言模型对物品进行自适应关键词摘要，并通过检索增强机制融合协同信号作为上下文，以高效且可解释地执行多模态序列推荐的新架构"
+    ]
+  },
+  {
+    "arxiv_id": "2601.22694",
+    "title": "Semantic Tokens Beat IDs in Large Ranking Models: A Scaling Law Perspective",
+    "authors": [
+      "Zhen Zhao",
+      "Tong Zhang",
+      "Qile Zhang",
+      "Leyuan Yang",
+      "Jie Xu",
+      "Qingliang Cai",
+      "Daorui Xiao",
+      "Xiaojia Chang"
+    ],
+    "summary": "Recent studies on scaling up ranking models have achieved substantial improvement for recommendation systems and search engines. However, most large-scale ranking systems rely on item and query IDs, where each item or query is treated as an independent categorical symbol and mapped to a learned embedding. As items and queries rapidly appear and disappear, these embeddings become difficult to train and maintain. This instability impedes effective learning of neural network parameters and limits the scalability of ranking models. In this paper, we show that semantic tokens possess greater scaling potential compared to item and query IDs. Our proposed framework TRM improves the token generation and application pipeline, leading to a 72% reduction in sparse storage while achieving a 0.85% increase in AUC. Extensive experiments further show that TRM consistently outperforms state-of-the-art models as model capacity scales.Finally, TRM has been successfully deployed on large-scale personalized search engines, yielding a 0.26% improvement in user active days and a 0.75% reduction in change query ratio through an A/B test. We present the first complete replacement of both item and query IDs with semantic tokens in large-scale ranking scenarios, demonstrating superior scalability.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2601.22694",
+    "pdf_url": "https://arxiv.org/pdf/2601.22694.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐/搜索系统中的大规模排序模型，提出用语义 Token 替代传统 ID 嵌入以解决扩展性问题，并已在实际搜索引擎中部署验证，属于核心领域的高优先级创新。",
+    "translation": "语义 Token 在大型排序模型中优于 ID：基于缩放律的视角",
+    "summary_zh": "提出用语义 Token 完全替代排序模型中的物品与查询 ID 嵌入，通过优化 Token 生成与应用流程解决 ID 嵌入难以维护和扩展的问题，显著提升模型的可扩展性。",
+    "key_points": [
+      "提出用语义 Token 完全替代排序模型中的物品与查询 ID 嵌入，通过优化 Token 生成与应用流程解决 ID 嵌入难以维护和扩展的问题，显著提升模型的可扩展性"
+    ]
+  },
+  {
+    "arxiv_id": "2604.03688",
+    "title": "Fusion and Alignment Enhancement with Large Language Models for Tail-item Sequential Recommendation",
+    "authors": [
+      "Zhifu Wei",
+      "Yizhou Dang",
+      "Guibing Guo",
+      "Chuang Zhao",
+      "Zhu Sun"
+    ],
+    "summary": "Sequential Recommendation (SR) learns user preferences from their historical interaction sequences and provides personalized suggestions. In real-world scenarios, most items exhibit sparse interactions, known as the tail-item problem. This issue limits the model's ability to accurately capture item transition patterns. To tackle this, large language models (LLMs) offer a promising solution by capturing semantic relationships between items. Despite previous efforts to leverage LLM-derived embeddings for enriching tail items, they still face the following limitations: 1) They struggle to effectively fuse collaborative signals with semantic knowledge, leading to suboptimal item embedding quality. 2) Existing methods overlook the structural inconsistency between the ID and LLM embedding spaces, causing conflicting signals that degrade recommendation accuracy. In this work, we propose a Fusion and Alignment Enhancement framework with LLMs for Tail-item Sequential Recommendation (FAERec), which improves item representations by generating coherently-fused and structurally consistent embeddings. For the information fusion challenge, we design an adaptive gating mechanism that dynamically fuses ID and LLM embeddings. Then, we propose a dual-level alignment approach to mitigate structural inconsistency. The item-level alignment establishes correspondences between ID and LLM embeddings of the same item through contrastive learning, while the feature-level alignment constrains the correlation patterns between corresponding dimensions across the two embedding spaces. Furthermore, the weights of the two alignments are adjusted by a curriculum learning scheduler to avoid premature optimization of the complex feature-level objective. Extensive experiments across three widely used datasets with multiple representative SR backbones demonstrate the effectiveness and generalizability of our framework.",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2604.03688",
+    "pdf_url": "https://arxiv.org/pdf/2604.03688.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对推荐系统中的长尾物品序列推荐问题，提出利用 LLM 增强语义与协同信号融合的具体架构，属于核心领域的高优先级应用；且来自中国公司，按规则额外加 1 分（基础 9 分 +1）。",
+    "translation": "基于大语言模型的长尾物品序列推荐融合与对齐增强框架",
+    "summary_zh": "提出 FAERec 框架，通过自适应门控机制动态融合 ID 与 LLM 嵌入，并利用课程学习调度的双层级对齐策略解决嵌入空间结构不一致问题，以优化长尾物品的表示学习。",
+    "key_points": [
+      "提出 FAERec 框架，通过自适应门控机制动态融合 ID 与 LLM 嵌入，并利用课程学习调度的双层级对齐策略解决嵌入空间结构不一致问题，以优化长尾物品的表示学习"
+    ]
+  },
+  {
+    "arxiv_id": "2612.22932",
+    "title": "FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search",
+    "authors": [
+      "Xiaohua Qi",
+      "Zan Li",
+      "Xiaoze Jiang",
+      "Jingwei Zhuo",
+      "Kaiqiao Zhan",
+      "Xuanping Li"
+    ],
+    "summary": "Short-video search pre-ranking must score thousands of candidate videos per query under strict latency constraints. The prevailing two-tower architecture, though efficient, lacks early cross-side interaction and struggles to capture query-conditioned matching signals. Existing interaction-enhanced methods mostly follow a discriminative alignment paradigm that fits one tower toward averaged representations, which weakens fine-grained supervision and obscures the inherent semantic diversity among relevant videos. We propose FiGen, a Fine-grained Generative alignment framework that reformulates cross-tower alignment as conditional generation. FiGen employs bidirectional Q2V and V2Q generators to synthesize fine-grained candidate-level representations with Inter-Level semantics and Intra-Level variations, together with target-aware cross-attention to aggregate the most informative generated semantics for late interaction, injecting rich cross-side information without compromising two-tower efficiency. Experiments on public and industry benchmarks, as well as online A/B testing on Kuaishou Search, show that FiGen significantly outperforms strong baselines. It consistently improves user satisfaction and has been deployed to serve hundreds of millions of active users daily.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.22932",
+    "pdf_url": "https://arxiv.org/pdf/2612.22932.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Kuaishou"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对短视频搜索粗排场景，提出基于生成式对齐的新架构解决双塔模型交互缺失问题，且已在快手大规模部署，属于核心领域高优先级创新。",
+    "translation": "FiGen：面向短视频搜索交互增强粗排的细粒度生成方法",
+    "summary_zh": "提出 FiGen 框架，将跨塔对齐重构为条件生成任务，利用双向生成器合成细粒度候选表示并注入交叉侧信息，在保持双塔效率的同时增强查询与视频的细粒度匹配信号。",
+    "key_points": [
+      "提出 FiGen 框架，将跨塔对齐重构为条件生成任务，利用双向生成器合成细粒度候选表示并注入交叉侧信息，在保持双塔效率的同时增强查询与视频的细粒度匹配信号"
+    ]
+  },
+  {
+    "arxiv_id": "2612.41843",
+    "title": "GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation",
+    "authors": [
+      "Dezhao Yang",
+      "Jingnan Bai",
+      "Xiping Ni",
+      "Yinxiao Yu",
+      "Xiaoshuang Chen"
+    ],
+    "summary": "Long-term user retention is a critical objective in short-video recommendation. However, accurately optimizing retention remains challenging because users exhibit diverse behavioral patterns with different pathways toward long-term engagement. The same interaction signal may reflect different levels of long-term value for different users, making retention attribution difficult under a unified modeling paradigm. Moreover, reliable retention outcomes require a delayed observation window, whereas real-time interactions provide fresh but incomplete feedback, creating an inherent trade-off between label completeness and model responsiveness. To address these challenges, we propose GR-MARC (Group-Robust Multi-Attribution Reward Calibration), a unified framework for long-term retention optimization. GR-MARC leverages a delayed-feedback offline data stream with mature revisit labels to train a multi-attribution reward model, capturing complementary dimensions of long-term user value. To model behavioral heterogeneity, we introduce behavior-based user grouping and group-specific Meta adaptation for personalized reward estimation. Furthermore, group $χ^2$-DRO improves robustness across heterogeneous groups by emphasizing under-optimized populations, while contrastive teacher-student transfer enables knowledge sharing across related groups. To bridge delayed supervision and real-time decision making, GR-MARC calibrates the online policy with offline long-term rewards and optimizes session-level objectives through a GRPO-based calibration mechanism. Offline evaluations on a public benchmark dataset demonstrate improved model performance under chronological replay. Online A/B testing in a production short-video recommendation system further achieves a 0.048% relative improvement in user retention, validating the effectiveness of GR-MARC for real-world long-term value optimization.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.41843",
+    "pdf_url": "https://arxiv.org/pdf/2612.41843.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "Meta"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对短视频推荐系统中的长期用户留存优化问题，提出了结合多属性奖励校准与群体鲁棒性的具体架构，属于核心推荐系统业务场景的高价值研究。",
+    "translation": "GR-MARC：面向短视频推荐长期用户留存的群体鲁棒多属性奖励校准方法",
+    "summary_zh": "提出一种统一框架，通过基于行为的用户分组、元适应及对比蒸馏技术建模行为异质性，并利用离线长周期回报校准在线策略以解决延迟反馈与实时决策的权衡难题。",
+    "key_points": [
+      "提出一种统一框架，通过基于行为的用户分组、元适应及对比蒸馏技术建模行为异质性，并利用离线长周期回报校准在线策略以解决延迟反馈与实时决策的权衡难题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.42006",
+    "title": "Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems",
+    "authors": [
+      "Jing Gao",
+      "Zhi Cai",
+      "Ji-ao Zhang",
+      "Fangyuan Luo",
+      "Heng Deng",
+      "Fuzhen Li",
+      "Zhixiang Yang",
+      "Youru Li"
+    ],
+    "summary": "Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Meanwhile, accurately capturing the evolution of user interests remains challenging, as heterogeneous interactions may obscure stage-specific preferences, and evidence supporting individual interest states does not necessarily justify their transitions. To address these issues, we propose a noise-tolerant interest-chain distillation framework for LLM-based recommendation systems. Specifically, a Heterogeneous Evidence Profiling method is developed to organize interaction histories into temporal stages by jointly considering temporal, semantic, and feedback cues. Furthermore, a Noise-tolerant Interest-Chain Distillation method is proposed to decouple stage-specific interest inference from inter-stage evolution reasoning, while employing recommendation-guided assessment and uncertainty-aware local refinement to obtain reliable interest chains. Moreover, a Lightweight Interest-Chain Reasoning module is designed to distill the teacher LLM's reasoning capabilities into compact state and edge generators, enabling efficient interest-chain generation without repeated teacher reasoning. Extensive experiments and further analyses on MovieLens-1M and Amazon-Book demonstrate consistent improvements over existing competitive baselines.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.42006",
+    "pdf_url": "https://arxiv.org/pdf/2612.42006.pdf",
+    "prerank_score": 9,
+    "relevance_score": 10,
+    "reasoning": "该论文直接针对 LLM 在推荐系统中的应用，提出了兴趣链蒸馏框架以解决用户兴趣演化建模问题，属于核心领域的高优先级创新；且来自中国公司，按规定额外 +1 分（基础 9 分 +1 分）。",
+    "translation": "基于异构证据的噪声容忍兴趣链蒸馏用于 LLM 推荐系统",
+    "summary_zh": "提出一种噪声容忍的兴趣链蒸馏框架，通过异构证据剖析和轻量级推理模块，将大模型的用户兴趣演化推理能力蒸馏至紧凑生成器，以实现高效且准确的序列推荐。",
+    "key_points": [
+      "提出一种噪声容忍的兴趣链蒸馏框架，通过异构证据剖析和轻量级推理模块，将大模型的用户兴趣演化推理能力蒸馏至紧凑生成器，以实现高效且准确的序列推荐"
+    ]
+  },
+  {
+    "arxiv_id": "2601.21986",
+    "title": "SpecTran: Spectral-Aware Transformer-based Adapter for LLM-Enhanced Sequential Recommendation",
+    "authors": [
+      "Yu Cui",
+      "Feng Liu",
+      "Zhaoxiang Wang",
+      "Changwang Zhang",
+      "Jun Wang",
+      "Can Wang",
+      "Jiawei Chen"
+    ],
+    "summary": "Traditional sequential recommendation (SR) models learn low-dimensional item ID embeddings from user-item interactions, often overlooking textual information such as item titles or descriptions. Recent advances in Large Language Models (LLMs) have inspired a surge of research that encodes item textual information with high-dimensional semantic embeddings, and designs transformation methods to inject such embeddings into SR models. These embedding transformation strategies can be categorized into two types, both of which exhibits notable drawbacks: 1) adapter-based methods suffer from pronounced dimension collapse, concentrating information into a few dominant dimensions; 2) SVD-based methods are rigid and manual, considering only a few principal spectral components while discarding rich information in the remaining spectrum.\n  To address these limitations, we propose SpecTran, a spectral-aware transformer-based adapter that operates in the spectral domain, attending to the full spectrum to select and aggregates informative components. A learnable spectral-position encoding injects singular-value cues as an inductive bias, guiding attention toward salient spectral components and promoting diversity across embedding dimensions. Across four real-world datasets and three SR backbones, it consistently outperforms strong baselines, achieving an average improvement of 9.17%.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2601.21986",
+    "pdf_url": "https://arxiv.org/pdf/2601.21986.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对序列推荐（RecSys）中的核心问题，提出了一种结合 LLM 语义嵌入与谱感知 Transformer 的新架构，属于 LLM 在推荐系统中的直接且高价值应用。",
+    "translation": "SpecTran：用于 LLM 增强序列推荐的谱感知 Transformer 适配器",
+    "summary_zh": "提出一种谱感知 Transformer 适配器，通过在谱域操作并利用可学习的谱位置编码，解决现有方法将 LLM 文本嵌入注入推荐模型时出现的维度坍塌和信息丢失问题。",
+    "key_points": [
+      "提出一种谱感知 Transformer 适配器，通过在谱域操作并利用可学习的谱位置编码，解决现有方法将 LLM 文本嵌入注入推荐模型时出现的维度坍塌和信息丢失问题"
+    ]
+  },
+  {
+    "arxiv_id": "2608.25370",
+    "title": "CRAMER: Control via Request-Aware Masking for Editing Recommenders",
+    "authors": [
+      "Zhiyuan Julian Su",
+      "Naihe Feng",
+      "Zhen Luther Qin",
+      "Ga Wu"
+    ],
+    "summary": "Sequential recommendation models, while powerful, have limited flexibility in responding to immediate user requests, making it difficult to adapt their recommendations to the user's timely interests. Unfortunately, existing user request adaptation methods often incur high computational overhead due to either 1) retraining the entire backbone network or 2) leveraging the inference ability of large language models (a.k.a. prompt engineering), limiting their applicability in large-scale recommendation services. This paper presents Control via Request-Aware Masking for Editing Recommenders (CRAMER), a framework that takes users' natural-language requests to immediately change sequential recommendation models' behavior. Specifically, inspired by the model control theory, CRAMER treats user requests as control signals to modulate frozen sequential recommender backbone parameters through masking, from the hidden weight matrices to the item-embedding matrix, achieving instant adaptation to diverse requests while avoiding costly retraining. Experiments on four benchmark datasets show that CRAMER achieves the best result in 48 of 48 comparisons with four request-aware baselines while adding only a small overhead. Moreover, control experiments attribute these gains to the content of the request, establishing a practical paradigm for request-aware sequential recommendation.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2608.25370",
+    "pdf_url": "https://arxiv.org/pdf/2608.25370.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接解决序列推荐中响应用户即时自然语言请求的核心痛点，提出了一种无需重训的高效控制框架，属于 LLM/自然语言在推荐系统中的直接高价值应用。",
+    "translation": "CRAMER：通过请求感知掩码控制编辑推荐系统",
+    "summary_zh": "提出 CRAMER 框架，将用户自然语言请求视为控制信号，通过对冻结的推荐模型参数进行掩码调制，实现无需重训即可即时适应多样化用户需求的序列推荐。",
+    "key_points": [
+      "提出 CRAMER 框架，将用户自然语言请求视为控制信号，通过对冻结的推荐模型参数进行掩码调制，实现无需重训即可即时适应多样化用户需求的序列推荐"
+    ]
+  },
+  {
+    "arxiv_id": "2612.42165",
+    "title": "Exposure-Aware Generative Creator Ranking",
+    "authors": [
+      "Niloufar Naeeni",
+      "Shayan Alipour",
+      "Mehdi Kargar",
+      "Morteza Zihayat"
+    ],
+    "summary": "LLM-based generative rankers can produce ordered creator identifiers from project descriptions, but standard next-token prediction provides little control over how exposure is allocated across creators with different levels of prior visibility. We propose \\textsc{REDS}, an exposure-aware distribution shaping framework for generative creator ranking. \\textsc{REDS} regularizes the project-local creator distribution using KL-based objectives over visibility-aware group and creator-level exposure targets. Experiments on two creator leaderboards show that \\textsc{REDS} improves ranking relevance, shifts exposure toward less visible but relevant creators, and reduces visibility concentration across creator groups and individual creators.",
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.42165",
+    "pdf_url": "https://arxiv.org/pdf/2612.42165.pdf",
+    "prerank_score": 9,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对推荐/搜索系统中的创作者排序与曝光分配问题，提出利用 LLM 进行生成式排序并控制曝光分布的新方法，属于核心业务场景创新。",
+    "translation": "曝光感知的生成式创作者排序",
+    "summary_zh": "提出 REDS 框架，通过基于 KL 散度的正则化目标约束生成式排序模型的输出分布，以在保持相关性的同时优化不同能见度创作者的曝光分配。",
+    "key_points": [
+      "提出 REDS 框架，通过基于 KL 散度的正则化目标约束生成式排序模型的输出分布，以在保持相关性的同时优化不同能见度创作者的曝光分配"
+    ]
+  },
+  {
+    "arxiv_id": "2312.09602",
+    "title": "Multi-Modality is All You Need for Transferable Recommender Systems",
+    "authors": [
+      "Youhua Li",
+      "Hanwen Du",
+      "Yongxin Ni",
+      "Pengpeng Zhao",
+      "Qi Guo",
+      "Fajie Yuan",
+      "Xiaofang Zhou"
+    ],
+    "summary": "ID-based Recommender Systems (RecSys), where each item is assigned a unique identifier and subsequently converted into an embedding vector, have dominated the designing of RecSys. Though prevalent, such ID-based paradigm is not suitable for developing transferable RecSys and is also susceptible to the cold-start issue. In this paper, we unleash the boundaries of the ID-based paradigm and propose a Pure Multi-Modality based Recommender system (PMMRec), which relies solely on the multi-modal contents of the items (e.g., texts and images) and learns transition patterns general enough to transfer across domains and platforms. Specifically, we design a plug-and-play framework architecture consisting of multi-modal item encoders, a fusion module, and a user encoder. To align the cross-modal item representations, we propose a novel next-item enhanced cross-modal contrastive learning objective, which is equipped with both inter- and intra-modality negative samples and explicitly incorporates the transition patterns of user behaviors into the item encoders. To ensure the robustness of user representations, we propose a novel noised item detection objective and a robustness-aware contrastive learning objective, which work together to denoise user sequences in a self-supervised manner. PMMRec is designed to be loosely coupled, so after being pre-trained on the source data, each component can be transferred alone, or in conjunction with other components, allowing PMMRec to achieve versatility under both multi-modality and single-modality transfer learning settings. Extensive experiments on 4 sources and 10 target datasets demonstrate that PMMRec surpasses the state-of-the-art recommenders in both recommendation performance and transferability. Our code and dataset is available at: https://github.com/ICDE24/PMMRec.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2312.09602",
+    "pdf_url": "https://arxiv.org/pdf/2312.09602.pdf",
+    "prerank_score": 8,
+    "relevance_score": 9,
+    "reasoning": "该论文直接针对推荐系统中的冷启动和跨域迁移问题，提出纯多模态架构替代传统 ID 范式，属于核心推荐算法创新。",
+    "translation": "多模态即所需：面向可迁移推荐系统的纯多模态方法",
+    "summary_zh": "提出一种仅依赖物品多模态内容的纯多模态推荐架构，通过引入下一项增强的跨模态对比学习和去噪目标，实现无需物品 ID 的跨域迁移与冷启动解决。",
+    "key_points": [
+      "提出一种仅依赖物品多模态内容的纯多模态推荐架构，通过引入下一项增强的跨模态对比学习和去噪目标，实现无需物品 ID 的跨域迁移与冷启动解决"
+    ]
+  },
+  {
+    "arxiv_id": "2612.42157",
+    "title": "Who Gets Seen? Creator Visibility from Ranking to Generation",
+    "authors": [
+      "Niloufar Naeeni",
+      "Shayan Alipour",
+      "Mehdi Kargar",
+      "Morteza Zihayat"
+    ],
+    "summary": "Generative search increasingly shapes online visibility by deciding not only which sources are retrieved and ranked, but also which of them are ultimately selected and presented in generated responses. We study this problem in creator search, where prior attention is accumulated at the creator level while relevance varies across queries. This creates a visibility challenge: highly prominent creators may also be highly relevant, so exposure cannot be controlled by treating prominence itself as undesirable. We introduce Exposure-Aware Ranking (EAR), a pairwise learning framework that incorporates prior attention relative to query-specific ranking prominence while preserving relevance as the primary ranking signal. We then study how the resulting visibility patterns propagate through downstream generation. Our findings show that ranking-stage exposure can be controlled without necessarily sacrificing relevance, but generation remains an independent visibility-allocation stage that can reshape upstream effects. Creator visibility in generative search should therefore be evaluated across the full ranking--generation pipeline rather than from ranking alone.",
+    "categories": [
+      "cs.IR",
+      "cs.CY"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.42157",
+    "pdf_url": "https://arxiv.org/pdf/2612.42157.pdf",
+    "prerank_score": 9,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对生成式搜索（Generative Search）中的创作者可见性问题，提出了感知曝光的排序框架（EAR），属于搜索核心环节与 LLM 生成的结合应用，非纯 LLM 研究。",
+    "translation": "谁被看见？从排序到生成的创作者可见性研究",
+    "summary_zh": "提出一种感知曝光的成对学习排序框架，在保持相关性信号的同时整合先验注意力以控制创作者曝光，并揭示了排序阶段的曝光控制需结合下游生成阶段进行全链路评估。",
+    "key_points": [
+      "提出一种感知曝光的成对学习排序框架，在保持相关性信号的同时整合先验注意力以控制创作者曝光，并揭示了排序阶段的曝光控制需结合下游生成阶段进行全链路评估"
+    ]
+  },
+  {
+    "arxiv_id": "2601.20391",
+    "title": "When Should Retrieval Trust Its Imagination? From Generated Visual Queries to Retrieval Utility",
+    "authors": [
+      "Zijun Long",
+      "Kangheng Liang",
+      "Yixiao Liu",
+      "Zhuocheng Zhang",
+      "Xingwu Zhang",
+      "Guanxuan Li",
+      "Paul Henderson",
+      "Richard McCreadie"
+    ],
+    "summary": "Interactive text-to-image retrieval refines queries over dialogue turns to locate a target photo. Generation-augmented systems render each dialogue into a visual proxy, yet per-turn synthesis is nearly 2,000-fold slower than text search (9.5-10.1 s vs. 5 ms) and invents unstated details that can boost similar gallery photos ahead of the target. Prior work assumes that faithful proxies improve retrieval and every turn warrants synthesis, leaving open whether faithfulness predicts utility and when generation pays off. To test both assumptions, we construct GA-VisDial with per-turn proxies across 123,287 VisDial dialogues (1.36M triples) and introduce multi-view alignment across text, proxy, and fused queries alongside a high-capacity Text-Anchored Residual Fusion model (TARFuSE). Across unweighted addition, lightweight gated fusion (ADaFuSE), and TARFuSE, we compare fused-only and multi-view training alongside post-generation routing (choosing fused or text rankings) and pre-generation schedules. First, faithfulness poorly predicts utility: fusion lifts top-10 competing candidates nearly as much as the target (94-97%), so faithful proxies can hurt ranking while conflicting ones often help. Second, strengthening the text-only branch via multi-view training removes most post-generation routing gains and, with ADaFuSE's gating, avoids addition's early-turn degradation while matching TARFuSE. Third, post-generation routing saves no rendering time, whereas late-round synthesis skips over half of generations within 0.3 points of every-turn recall. Reliable, low-latency retrieval thus hinges on multi-view training, lightweight gating, and late-round synthesis rather than fidelity filtering or every-turn generation. Beyond releasing GA-VisDial, these findings shift generative retrieval design and evaluation from isolated image fidelity toward gallery-competitive utility and cost-aware scheduling.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2601.20391",
+    "pdf_url": "https://arxiv.org/pdf/2601.20391.pdf",
+    "prerank_score": 6,
+    "relevance_score": 8,
+    "reasoning": "该论文直接针对多模态检索（图文搜索）中的生成式查询优化问题，提出了降低延迟和提升排序效用的具体架构，属于核心搜索技术范畴。",
+    "translation": "检索何时应信任其想象：从生成视觉查询到检索效用",
+    "summary_zh": "本文提出通过多视图对齐训练、轻量级门控融合及后期合成调度策略，解决交互式图文检索中生成代理成本高且忠实度与效用不匹配的问题。",
+    "key_points": [
+      "本文提出通过多视图对齐训练、轻量级门控融合及后期合成调度策略，解决交互式图文检索中生成代理成本高且忠实度与效用不匹配的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.41879",
+    "title": "Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval",
+    "authors": [
+      "Noriyuki Yamamoto"
+    ],
+    "summary": "Reducing embedding dimensionality can preserve candidate retrieval while changing which document ranks first. We examine this difference in three embedding models using prefix truncation, document-fit principal component analysis (PCA), and Gaussian random projection. On the BEIR SciFact and NFCorpus collections, truncation from full width to 32 dimensions reduces Success@1 by 50-66% relative to its original value, compared with 13-27% for Success@100. Among queries with positive full-width relevance margins, smaller margins are associated with more frequent failures after truncation. On NFCorpus, where multiple documents can be relevant, the relevance margin predicts these failures better than the label-free top-1/top-2 score gap. At equal dimensionality, PCA retains more rank-1 success than truncation or random projection on SciFact. A separate synthetic stress test illustrates how designated-target ordering varies with dimensionality and competitor count. These results provide a query-level account of aggressive dimensionality reduction on two small collections. They support evaluating rank-1 success separately from candidate coverage and using full-width relevance margins to stratify that evaluation. The study does not compare quantization or retrieval pipelines at equal memory budgets.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.41879",
+    "pdf_url": "https://arxiv.org/pdf/2612.41879.pdf",
+    "prerank_score": 8,
+    "relevance_score": 6,
+    "reasoning": "该论文直接研究稠密检索（Dense Retrieval）中降维对排序结果的影响，属于搜索核心召回/排序环节的基础研究，但缺乏具体业务场景或新架构创新。",
+    "translation": "Rank-1 率先失效：降维稠密检索中的下尾边距问题",
+    "summary_zh": "本文研究了在稠密检索中进行激进降维时，嵌入维度的减少如何导致原本排名第一的相关文档失效，并揭示了相关性边距与排序失败之间的关联机制。",
+    "key_points": [
+      "本文研究了在稠密检索中进行激进降维时，嵌入维度的减少如何导致原本排名第一的相关文档失效，并揭示了相关性边距与排序失败之间的关联机制"
+    ]
+  },
+  {
+    "arxiv_id": "2612.41899",
+    "title": "Geo-Scenic Affect Coding: A Music Recommendation Method That Estimates the Atmosphere of a Scene from Location and Time",
+    "authors": [
+      "Riku Hayashi",
+      "Asako Uraki",
+      "Yusuke Takahashi"
+    ],
+    "summary": "People sense the atmosphere of a time and place from its landscape, weather, time of day, and season and imagine music that fits it. However, current maps mostly hold static attributes, making it difficult to quantify the dynamically changing atmosphere and link it to music. We propose Geo-Scenic Affect Coding, a music recommendation method that estimates the atmosphere of a scene from location and time alone through five maps: 1) constructing a scene of landscape, weather, time of day, and season from a landscape map and weather data; 2) placing the scene on the pleasure-arousal plane based on the affective quality of places; 3) computing the strengths of Hevner's eight adjective clusters placed on the same plane; 4) generating a target point in a space of Hevner's musical elements; and 5) selecting the song closest to the target point among songs represented by audio-extracted musical elements. In a 12-participant evaluation, songs selected by the method were judged to fit more often than those from the reversed scene direction (61% vs. 29%), indicating that the estimated direction agrees with human judgments, whereas the difference from random selection (51%) was not significant; improving song selection remains future work.",
+    "categories": [
+      "cs.IR",
+      "cs.HC",
+      "cs.MM"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.41899",
+    "pdf_url": "https://arxiv.org/pdf/2612.41899.pdf",
+    "prerank_score": 8,
+    "relevance_score": 6,
+    "reasoning": "该论文提出了一种基于地理位置和时间场景氛围的音乐推荐方法，属于多模态/情境感知推荐系统范畴，虽非深度学习核心架构创新但直接解决推荐问题；因来自中国公司（Gree）额外加 1 分。",
+    "translation": "地理景观情感编码：一种仅凭位置与时间估算场景氛围的音乐推荐方法",
+    "summary_zh": "该方法通过整合景观、天气及时间数据构建动态场景，利用情感效价 - 唤醒度平面映射场景氛围至音乐元素空间，从而实现基于场景氛围匹配的歌曲推荐。",
+    "key_points": [
+      "该方法通过整合景观、天气及时间数据构建动态场景，利用情感效价 - 唤醒度平面映射场景氛围至音乐元素空间，从而实现基于场景氛围匹配的歌曲推荐"
+    ]
+  },
+  {
+    "arxiv_id": "2612.41543",
+    "title": "AGE: Aggregating Generations as Evidence for Composed Image Retrieval",
+    "authors": [
+      "Yizheng Huang",
+      "Yueting Chen",
+      "Jimmy X. Huang"
+    ],
+    "summary": "Zero-shot composed image retrieval (ZS-CIR) retrieves a target image from a reference image and modification text without task-specific training. A common training-free pipeline asks a multimodal large language model (MLLM) to generate a target description and then retrieves images by CLIP similarity. This pipeline has two sources of error. A single stochastic description may omit or misinterpret details required by the modification. Global CLIP similarity may also misorder retrieved candidates because it does not directly verify the requested change. We propose AGE (Aggregating Generations as Evidence) for Composed Image Retrieval, a training-free sample-and-aggregate MLLM inference pipeline. AGE treats each MLLM generation as partial evidence rather than a final decision. At the query stage, it samples target descriptions and pools their embeddings to retrieve a candidate set. At the candidate stage, the same MLLM produces repeated relevance grades for small candidate groups. Graded Evidence Aggregation (GEA) accumulates these grades with a bounded Beta pseudo-count representation. Adaptive Challenger Sampling (ACS) directs later assessments toward candidates that could still become top-ranked. AGE then fuses the candidate-stage relevance estimate with query-stage CLIP similarity. Across four standard ZS-CIR benchmarks, AGE delivers consistently strong retrieval performance, matching or surpassing prior methods while using a single open-source MLLM without task-specific training.",
+    "categories": [
+      "cs.CV",
+      "cs.IR"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.41543",
+    "pdf_url": "https://arxiv.org/pdf/2612.41543.pdf",
+    "prerank_score": 8,
+    "relevance_score": 4,
+    "reasoning": "该文聚焦于纯计算机视觉任务（组合图像检索），虽涉及多模态大模型应用，但未直接解决推荐系统或搜索引擎中的核心业务问题（如排序、个性化、广告），属于弱相关的通用 CV 研究。",
+    "translation": "AGE：聚合生成结果作为组合图像检索的证据",
+    "summary_zh": "提出一种无需训练的采样与聚合推理框架，通过将多模态大模型的多次生成视为部分证据并进行分级累积，以解决组合图像检索中单次描述偏差和全局相似度排序不准的问题。",
+    "key_points": [
+      "提出一种无需训练的采样与聚合推理框架，通过将多模态大模型的多次生成视为部分证据并进行分级累积，以解决组合图像检索中单次描述偏差和全局相似度排序不准的问题"
+    ]
+  },
+  {
+    "arxiv_id": "2612.30512",
+    "title": "FlyAudit: Joint Auditing of E-commerce Images with a Decoy-Aware Data Flywheel",
+    "authors": [
+      "Chenxiao Liu",
+      "Jianhu Zhang",
+      "Tengteng Kong",
+      "Jie Tang"
+    ],
+    "summary": "A product image often forms a shopper's first impression, and a defective one turns the shopper away, so e-commerce platforms check each image against fine-grained visual rules before displaying it. The audit must assess multiple visual dimensions quickly and cheaply, yet both natural designs fall short: one call per rule multiplies inference cost, and one joint call over-reports, flagging every suspected violation and rejecting benign images. Supervision adds a second obstacle: annotators label only the failed rule, so labels arrive one rule at a time while the deployed decision is joint. We present \\mbox{FlyAudit}, which audits every rule in one structured call: it lists suspected violations, verifies each with visual evidence, and emits a fixed-key JSON, while a decoy reward credits verifying and clearing benign suspects. A data flywheel stratifies rollout uncertainty into SFT and GRPO layers, anchors the joint task on a fixed set, and mines per-rule badcases. We formalize when such badcases transfer via a risk decomposition and two conditions that isolate where transfer holds. On \\mbox{EMIA-Fine} and \\mbox{EMIA-Coarse}, \\mbox{FlyAudit} reaches reject F1 of 0.9166 and 0.9090, outperforming baselines across model sizes; ablations confirm that the decoy term and on-policy updates each add measurable gain.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.30512",
+    "pdf_url": "https://arxiv.org/pdf/2612.30512.pdf",
+    "prerank_score": 6,
+    "relevance_score": 4,
+    "reasoning": "该论文聚焦于电商平台的图像内容审核（合规性检查），属于运营风控范畴，而非直接优化召回、排序或个性化推荐的算法核心，且主要依赖纯视觉规则判断。",
+    "translation": "FlyAudit：基于诱饵感知数据飞轮的电商图像联合审核",
+    "summary_zh": "提出一种单结构调用机制，通过列出疑似违规项并辅以视觉证据验证，结合诱饵奖励策略解决多规则联合审核中的成本与误报问题。",
+    "key_points": [
+      "提出一种单结构调用机制，通过列出疑似违规项并辅以视觉证据验证，结合诱饵奖励策略解决多规则联合审核中的成本与误报问题"
+    ]
+  },
+  {
+    "arxiv_id": "2610.27606",
+    "title": "Ask to Learn: Query-Based Collaborative Reinforcement Learning",
+    "authors": [
+      "Kaicheng Zhang",
+      "Hongqian Niu",
+      "Laixi Shi",
+      "Didong Li",
+      "Guannan Qu",
+      "Zhun Deng"
+    ],
+    "summary": "Offline reinforcement learning is fundamentally limited by the coverage of the available data, while collecting additional trajectories through online exploration may be costly, unsafe, or infeasible. We study whether this limitation can be overcome without directly interacting with the underlying environment. Motivated by practical settings such as collaborator-mediated simulation, where a collaborator can provide information complementary to the offline data, we introduce query-based collaborative reinforcement learning to study how to acquire this information efficiently. The learner starts with a fixed offline dataset and adaptively queries state-time pairs; the collaborator samples an action according to a fixed, possibly suboptimal policy, and the simulator returns the corresponding reward and next state. For finite-horizon tabular problems, we derive an instance-dependent information-theoretic lower bound on the additional queries required to identify an $ε$-optimal policy and develop a local quadratic approximation. Guided by this characterization, we develop an adaptive query-allocation algorithm whose query complexity nearly matches the local benchmark under suitable conditions. Experiments on synthetic environments, a semi-synthetic drug-response application, and a taxi navigation task for an LLM agent demonstrate the query efficiency of our approach.",
+    "categories": [
+      "stat.ML",
+      "cs.LG"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2610.27606",
+    "pdf_url": "https://arxiv.org/pdf/2610.27606.pdf",
+    "prerank_score": 6,
+    "relevance_score": 3,
+    "reasoning": "该文主要研究离线强化学习中的查询机制，虽在实验中提及 LLM 代理，但核心是通用 RL 方法而非直接针对推荐/搜索系统的创新，属于纯 RL 研究。",
+    "translation": "Ask to Learn：基于查询的协作强化学习",
+    "summary_zh": "提出一种基于查询的协作强化学习框架，使智能体能在不直接与环境交互的情况下，通过向协作者自适应查询状态 - 时间对来高效获取补充信息以优化策略。",
+    "key_points": [
+      "提出一种基于查询的协作强化学习框架，使智能体能在不直接与环境交互的情况下，通过向协作者自适应查询状态 - 时间对来高效获取补充信息以优化策略"
+    ]
+  },
+  {
+    "arxiv_id": "2511.22809",
+    "title": "AI summaries in online search influence users' attitudes",
+    "authors": [
+      "Yiwei Xu",
+      "Saloni Dash",
+      "Sungha Kang",
+      "Wang Liao",
+      "Emma S. Spiro"
+    ],
+    "summary": "This study examined how AI-generated summaries, which have become visually prominent in online search results, affect how users think about different issues. In a preregistered randomized controlled experiment, participants (N = 2,004) viewed mock search result pages varying in the presence (vs. absence), placement (top vs. middle), and stance (benefit-framed vs. harm-framed) of AI-generated summaries across four publicly debated topics. Compared to a no-summary control group, participants exposed to AI-generated summaries reported issue attitudes, behavioral intentions, and policy support that aligned more closely with the AI summary stance. The summaries placed at the top of the page produced stronger shifts in users' issue attitudes (but not behavioral intentions or policy support) than those placed at the middle of the page. We also observed moderating effects from issue familiarity and general trust toward AI. In addition, users perceived the AI summaries more useful when it emphasized health harms versus benefits. These findings suggest that AI-generated search summaries can significantly shape public perceptions, raising important implications for the design and regulation of AI-integrated information ecosystems.",
+    "categories": [
+      "cs.HC",
+      "cs.AI",
+      "cs.CY"
+    ],
+    "published": "2025-12-04",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2511.22809",
+    "pdf_url": "https://arxiv.org/pdf/2511.22809.pdf",
+    "prerank_score": 9,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯社会科学/人机交互研究，探讨 AI 摘要对用户态度的影响，未提出任何推荐或搜索系统的核心算法、架构或技术改进。",
+    "translation": "在线搜索中的 AI 摘要影响用户态度",
+    "summary_zh": "本研究通过随机对照实验，揭示了搜索结果中 AI 生成摘要的存在、位置及立场如何显著塑造用户对公共议题的态度和行为意图。",
+    "key_points": [
+      "本研究通过随机对照实验，揭示了搜索结果中 AI 生成摘要的存在、位置及立场如何显著塑造用户对公共议题的态度和行为意图"
+    ]
+  },
+  {
+    "arxiv_id": "2612.42011",
+    "title": "What Stays the Same in Generative Search? A 103-Day Study of Answer Content, Entity Rankings, and Cited Sources",
+    "authors": [
+      "Ruoyi Song"
+    ],
+    "summary": "Suppose two answers a week apart list the same ten singers in exactly the same order. How informative is that agreement if two lists drawn at random from the same pool of answers often agree just as closely? We followed DeepSeek, Qwen, and Tencent Yuanbao for 103 days, scheduling eight observations per day for each of 12 fixed Chinese prompts. Screening retained 27,304 responses, including 27,303 at scheduled times.\n  We compared answer features across time lags and calendar windows. On all three platforms, the overlap between sets of contiguous 12-character strings was lower at four weeks than at one week. The pattern held whether we compared responses from a common start or worked backward from a common endpoint. Across 1,823 common starts for list prompts, entity overlap fell from 59.9% at 3 hours to 56.2% at 28 days, the probability of a change in the first listed item rose from 36.3% to 52.0%, and cited URL overlap fell from 28.4% to 7.9%.\n  We examined pairs where both responses cited the same retrospective and each contained one complete, numbered top-ten list. Of 210 DeepSeek pairs a week apart, 205 listed all ten singers in the same order (97.62%), against 97.64% expected under independent draws from the two marginal distributions. In 42 of 148 Qwen pairs (28.38%), only one response matched wording from the article excerpt. Independent draws from the full period predicted a switch rate of 49.68%. Restricting alternative endpoints to within seven days of the actual endpoint yielded observed and expected switch rates of 28.57% and 28.72% across 147 eligible pairs.\n  High repetition rates can reflect either a dominant ordering or the concentration of particular wording within a short window. Interpreting stability requires specifying what is compared, how far apart observations are, and which dates define the baseline.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2612.42011",
+    "pdf_url": "https://arxiv.org/pdf/2612.42011.pdf",
+    "is_industry": true,
+    "matched_companies": [
+      "AWS",
+      "Tencent"
+    ],
+    "prerank_score": 9,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 研究，专注于分析生成式搜索输出的稳定性和一致性，未涉及推荐/搜索系统的核心架构（如召回、排序）或用户建模，且无电商/社交业务场景应用。",
+    "translation": "生成式搜索中什么保持不变？一项为期 103 天的答案内容、实体排名及引用来源研究",
+    "summary_zh": "本文通过长期观测多个大模型平台，量化分析了生成式搜索回答在实体排序、文本内容及引用来源上的时间稳定性与随机波动特征。",
+    "key_points": [
+      "本文通过长期观测多个大模型平台，量化分析了生成式搜索回答在实体排序、文本内容及引用来源上的时间稳定性与随机波动特征"
+    ]
+  },
+  {
+    "arxiv_id": "2606.14047",
+    "title": "Knowledge Graph Enhanced Memory-Augmented Retrieval for Long Context Modeling",
+    "authors": [
+      "Ghadir Alselwi",
+      "Basem Suleiman",
+      "Hao Xue",
+      "Shoaib Jameel",
+      "Hakim Hacid",
+      "Flora D. Salim",
+      "Imran Razzak"
+    ],
+    "summary": "Long-context language modeling requires not only extending context windows but maintaining coherent understanding of entity states and relationships across thousands of tokens -- a challenge that semantic similarity alone cannot address. KGERMAR addresses this by constructing dynamic, context-specific knowledge graphs from input text during inference, enabling domain-adaptive retrieval that leverages both semantic similarity and explicit entity relationships. The framework performs real-time entity and relation extraction to build contextual knowledge graphs, then integrates graph-structural embeddings with textual semantics through a multi-component memory architecture. Three memory banks -- contextual, semantic, and structural -- are maintained with retrieval signals fused via learned weights to capture both surface-level semantics and deeper relational patterns. Evaluated on SlimPajama (84.7K training examples), WikiText-103 (4,358 examples), PG-19 (100 examples), and Proof-pile (46.3K examples), KGERMAR achieves up to 8.5\\% lower perplexity and 2--2.5x better memory efficiency than memory-augmented baselines across context lengths from 1K to 32K tokens, with superior in-context learning performance across five NLU tasks. The dynamic knowledge graph construction approach advances memory-augmented language modeling by enabling domain-specific knowledge representation that adapts to input contexts rather than relying on fixed knowledge bases.",
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG",
+      "cs.PF"
+    ],
+    "published": "2026-06-12",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2606.14047",
+    "pdf_url": "https://arxiv.org/pdf/2606.14047.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 LLM 长上下文建模研究，专注于通用 NLU 任务和语言建模，未涉及推荐或搜索系统的任何应用场景。",
+    "translation": "知识图谱增强的记忆增强检索用于长上下文建模",
+    "summary_zh": "该论文提出通过在推理时动态构建上下文特定的知识图谱，结合语义相似性与显式实体关系，利用多组件记忆架构来增强长文本的语言理解能力。",
+    "key_points": [
+      "该论文提出通过在推理时动态构建上下文特定的知识图谱，结合语义相似性与显式实体关系，利用多组件记忆架构来增强长文本的语言理解能力"
+    ]
+  },
+  {
+    "arxiv_id": "2608.29753",
+    "title": "PAGE-RAG: Path-Aware Graph-Enhanced Context Selection for Retrieval-Augmented Generation",
+    "authors": [
+      "Haokun Deng",
+      "Xunkai Li",
+      "Hongchao Qin",
+      "Rong-Hua Li"
+    ],
+    "summary": "Multi-hop question answering requires combining facts across multiple text units. Under a limited context budget, ranking candidates by individual relevance can omit complementary facts needed across reasoning steps. Graphs expose connections among candidates, but connectivity alone does not establish whether a path supports the answer. We propose PAGE-RAG, a Path-Aware Graph-Enhanced context selection plugin with three steps: (i) graph construction connects retrieved units in a local graph; (ii) path scoring assesses how complete paths support the question using a compact ranker; and (iii) unit scoring combines aggregated path assessments with unit features and semantic relevance through a second ranker to select the reader context. By operating on the upstream candidate pool and accepting semantic relevance as a separate input, PAGE can enhance diverse retrieval systems with an independently chosen semantic scorer. Experiments on three multi-hop QA benchmarks show that PAGE improves both retrieval and answer quality across six paired rerankers, including task-fine-tuned models. As a plugin, it enhances six retrieval and compression backends, with average absolute gains of 8.13% in weighted Support F1 and 6.88% in weighted Answer F1.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-29",
+    "url": "https://arxiv.org/abs/2608.29753",
+    "pdf_url": "https://arxiv.org/pdf/2608.29753.pdf",
+    "prerank_score": 6,
+    "relevance_score": 2,
+    "reasoning": "这是一篇纯 NLP/LLM 研究论文，专注于多跳问答（Multi-hop QA）任务中的上下文选择，未涉及推荐系统或搜索引擎的核心业务场景。",
+    "translation": "PAGE-RAG：用于检索增强生成的路径感知图增强上下文选择方法",
+    "summary_zh": "提出一种基于路径感知的图增强插件，通过构建局部图并评估完整推理路径的支持度，优化检索增强生成中的上下文选择过程。",
+    "key_points": [
+      "提出一种基于路径感知的图增强插件，通过构建局部图并评估完整推理路径的支持度，优化检索增强生成中的上下文选择过程"
+    ]
+  }
+]
